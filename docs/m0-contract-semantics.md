@@ -1,0 +1,120 @@
+# Contract v1 semantics and M0 decisions
+
+These requirements govern future implementations of `src/types/recovery.ts`.
+Type declarations do not enforce runtime validation, freezing or browser safety.
+
+## Parser boundary
+
+Support plain JSON and the exact Mozilla raw-LZ4 wrapper initially. Identify the
+known encryption wrapper as unsupported; unknown bytes are not automatically
+classified as encryption. Use strict UTF-8 and explicit collection adapters.
+Each group key and each tab key is unique within its respective import namespace.
+Ordinals are zero-based. Preserve current history selection and URL duplicates.
+Never infer open-window lifecycle solely from the `windows` collection.
+
+Default budgets are exported from `src/types/limits.ts`:
+
+| Budget | Initial limit | Enforcement |
+| --- | --- | --- |
+| Input | 32 MiB | Check File.size before reading, then actual buffer length |
+| Expanded/plain JSON bytes | 128 MiB | Check header before allocation; bound every decompressor output write; check plain input too |
+| Groups | 2,000 | Global encountered candidates, before eligibility filtering |
+| Tabs | 20,000 | Global encountered serialized candidates, once each |
+| History entries | 200,000 | Global entries across visited histories |
+| Nesting | 128 | Object/array depth, root 1; enforce before unbounded JSON object construction |
+| Time | 10 seconds | Supervisor deadline from invocation; terminate worker on expiry |
+
+These are conservative starting policy choices, not measured performance claims.
+Expanded bytes are not a bound on JS heap usage. A syntax-aware bounded scanner
+or equivalent bounded JSON reader must guard depth before object construction;
+regex nesting checks are unsuitable. Enforce size and structural work limits as
+processing proceeds, with global counters rather than per-group resets. Worker
+termination complements, and does not replace, allocation checks. Benchmark and
+review these budgets during M1 before making capacity claims.
+
+Invalid limit configurations reject as programmer errors. Malformed input yields
+classified results. Whole-input invalid/unsupported/limit/cancel results contain
+no groups; valid siblings can be returned as partial only after supported parsing.
+Elapsed deadline is limit-exceeded; explicit caller cancellation is cancelled.
+Whichever supervisor terminal condition wins first remains authoritative.
+
+## Restore plan and operation lifetime
+
+The full extension page owns the controller and parser worker in memory. There is
+one mutating operation at a time. No URL-bearing ledger or raw backup persistence
+is permitted. Prepare validates selected occurrence keys (unknown or repeated keys
+are errors), nonempty selection, current URL using runtime URL parsing with exact
+http:/https: allowlisting, and explicit consent for each non-default container.
+It sorts selection by source order, not checkbox click order. Invalid requests
+cause no browser mutation. Unsupported selected tabs reject the request rather
+than being silently dropped. Plan IDs resolve to defensive immutable controller
+copies; callers cannot supply browser IDs or substitute a modified plan.
+
+A plan is consumed by its first accepted restore command. Retry uses the same
+exclusive lock and an operation ID plus expected revision. It rejects running,
+stale, cleared or unknown operations. Reconcile presence and grouping before
+retrying. Only confirmed failed creations with confirmed absence may be recreated;
+grouping and metadata retry reuse surviving objects. Uncertain outcomes block
+mutation. Moved/deleted tabs are conflicts requiring a future explicit user
+resolution design, not automatic replacement. Contract v1 does not resume
+never-attempted cancelled tabs; the UI must state that limitation.
+
+Check cancellation immediately before and after every awaited browser mutation.
+Record fulfilled in-flight effects before stopping; cancellation never implies
+rollback. No subsequent mutation (including grouping or metadata) is issued after
+cancellation is observed. Read-only reconciliation and bookkeeping may complete.
+Destination loss stops further creation. Anchor loss stops further mutations and
+reports a conflict: no replacement anchor or unloaded-tab guarantee is assumed.
+Never close created tabs automatically to clean up failure.
+
+`complete` requires every planned occurrence still owned in the intended group,
+requested metadata applied, and no unresolved conflicts or cancellation. The
+settled snapshot accounts for every planned occurrence. Per-field metadata tracks
+omitted fields as not-requested. Observer exceptions must not corrupt the ledger.
+
+Clear first blocks new commands, requests cancellation and drains any in-flight
+bookkeeping. It then invalidates plans/retry authority and releases imported
+references; the application also terminates its parser worker and clears UI state.
+It never removes browser tabs/windows. This is not secure memory erasure.
+
+Closing/reloading the page can terminate its controller before an in-flight call
+settles. Already-created browser state is retained; on reopen there is no automatic
+resume or retry authority. The UI must warn before starting about keeping the page
+open, and explain this interruption boundary. Do not rely on unload handlers to
+await work or claim exactly-once behavior after teardown. Test this in M1.
+
+## Isolation and permissions
+
+Use explicit destination IDs for all mutation paths. Track tab/window/group moves
+and closures; reconcile ownership around mutations and never reclaim objects
+moved elsewhere. These measures do not supply an atomic expected-window guard.
+The query/mutation race remains a blocking product acceptance question. M0 does
+not weaken the requirement that unrelated windows remain unchanged.
+
+No production manifest is introduced in M0. M1 must justify each permission
+against actual API calls; avoid host permissions and broad browsing-data access
+unless demonstrated necessary. Test-harness observation privileges must not leak
+into the production manifest. Use no remote assets, imported favicons, telemetry
+or remote backup services. Render imported text using text nodes. Diagnostics are
+application-authored codes/messages and structural paths, not raw exception text,
+URLs, form/history content or credentials.
+
+## Read-only design review dispositions
+
+The parser and Firefox reviewers found no structural contract blockers after the
+semantics above. The security reviewer identified three medium design gaps:
+
+| Finding | Owner | M0 disposition |
+| --- | --- | --- |
+| URL validation insufficiently explicit | Architect/integrator | Exact runtime http:/https: check specified independently of parser eligibility |
+| Retry revision alone is not a lock | Architect/integrator | Shared exclusive operation lock and reconciliation required |
+| URL-bearing plans lacked disposal lifecycle | Architect/integrator/UI | Added clear() invalidation/draining contract and page-close boundary |
+
+These dispositions resolve specification gaps, not implementation vulnerabilities.
+Implementation enforcement and browser evidence remain pending M1. Numerical
+budgets require worker/memory testing; concurrency isolation remains unresolved.
+
+TypeScript checking uses strict mode, exact optional properties and unchecked-index
+checks; see the official [strict](https://www.typescriptlang.org/tsconfig/strict.html)
+and [exact optional property](https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html)
+documentation. None of these flags substitutes for validation of imported data.

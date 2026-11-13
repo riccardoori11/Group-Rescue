@@ -177,6 +177,11 @@ export interface RestoreOptions {
 }
 
 export interface GroupRestorer {
+  /** Returns a detached readonly snapshot of the latest controller-known state,
+   * including events after settlement. Unknown/cleared IDs return undefined.
+   * Does not mutate browser state or replace retry's ownership reconciliation.
+   */
+  getSnapshot(operationId: string): RestoreSnapshot | undefined;
   /** Pure browser-wise: parses URLs and allows only http:/https:, independent of
    * parser eligibility. Validates unique keys, consent and order before mutation.
    * Stores a defensive frozen copy under an opaque planId; never trusts UI live IDs.
@@ -184,7 +189,9 @@ export interface GroupRestorer {
   prepare(request: RestoreRequest): PlanValidationResult;
   /** Consumes a known plan once. Duplicate starts and simultaneous operations reject. */
   restore(planId: string, options?: RestoreOptions): Promise<RestoreSnapshot>;
-  /** Controller-owned ledger is authoritative. Unknown/stale/running requests reject.
+  /** Controller-owned ledger is authoritative. Unknown/stale/running/cancelled
+   * operation requests reject. Cancellation is terminal in contract v1; retain
+   * the last snapshot and never reset its cancellation history for a retry.
    * Uses the same exclusive operation lock as restore. Reconcile first; no mutation
    * of lost/uncertain objects, nor adoption/recreation of moved or deleted tabs.
    */

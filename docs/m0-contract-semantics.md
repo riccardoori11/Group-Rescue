@@ -57,7 +57,17 @@ retrying. Only confirmed failed creations with confirmed absence may be recreate
 grouping and metadata retry reuse surviving objects. Uncertain outcomes block
 mutation. Moved/deleted tabs are conflicts requiring a future explicit user
 resolution design, not automatic replacement. Contract v1 does not resume
-never-attempted cancelled tabs; the UI must state that limitation.
+never-attempted cancelled tabs; the UI must state that limitation. Cancelled
+operations are terminal: reject all retries with a safe application-authored
+reason and preserve the last snapshot, including cancellation history and all
+completed side effects. Do not reset cancellation.requested, create an implicit
+new attempt, or automatically start a replacement recovery.
+
+The controller exposes `getSnapshot(operationId)` so the page can retrieve the
+latest revision after browser events change a settled ledger. It returns a
+detached readonly snapshot or undefined for unknown/cleared IDs, without browser
+mutation. The caller fetches it before submitting retry; retry still reconciles
+ownership and rejects stale revisions. An accessor is not an atomic reservation.
 
 Check cancellation immediately before and after every awaited browser mutation.
 Record fulfilled in-flight effects before stopping; cancellation never implies

@@ -1,0 +1,40 @@
+{
+  "mozillaRevision": "e924f94175311819d7b549a732d0d8ee1263b31d",
+  "browserVersion": "147.0.4",
+  "browserBuildId": "20260213221455",
+  "downloadedAndInstalledSourceSha256": {
+    "IOUtils.h": "2f8db69aebcacf67b9e9fae8ece5edd8af70b2db452db95e5828490921dbb32c",
+    "IOUtils.cpp": "4257db24a09935a31031b18e6f2d02fb0cf4ddef69861e69114cbfc20f0e6dcf",
+    "SessionFile.sys.mjs": "044b4ae44233b5bf7ea095b6293514d8c2dc3ef3fb03b71f3e790f9bda5a27d7",
+    "SessionWriter.sys.mjs": "5c25cfc043964df1e5c0e8f3628cd6b3da77c07d4beeb74919867d46a32886a3",
+    "SessionStore.sys.mjs": "8ce3d2f21382eb7abbfe6cca3afe0f9dce557ba1c0452f3a379dc5be6d25ca30",
+    "SessionSaver.sys.mjs": "c8fdabec16621fe7a04807548f87ce8faaf526711a56521807081a7b06bb1412",
+    "TabState.sys.mjs": "650c137325bc4156bf71b3d251d3a606a730bae4e798438ad021e8404faeaed4",
+    "TabGroupState.sys.mjs": "bbc1f14df85c6ecef46a79ca0b94040697788d944235fe5126b0c46449a6d9dd",
+    "session.schema.json": "0562bb445a9aa0ff30e747f059f33442f8b89a7c7d673bec35d59ef64066496c",
+    "ext-tabs.js": "4d449c49fa5f261bdc718d6b606a6a6c90a3f1af87aaf6b9b240d94253779a79",
+    "ext-tabGroups.js": "a6d776fadb35741941f301dc62c6e5361ff75550dcb372d0ae49f18311adf272",
+    "ext-windows.js": "799cc44bc5edf7e16cf75f7a5dceae8ea6fd65a1e3a13750b2203cce5b1a0883",
+    "Tabbrowser.sys.mjs": "b29d7145ee509b851b92781f3b9436e12a0320328f6533402114e41acc9884ac",
+    "firefox.js": "eaf6894e3fadc1ccd342191d375ceaad2a699a818e3989f0c83db6601f6303a9",
+    "tabGroups.json": "e46b0ef1668b81a5b29b99e45f914a5c41410082e8d713af09650ca90111c8ea",
+    "tabs.json": "dd4a2b611d4e5fd41de615ffef419b2629969a5cc767b054e584ca5f552ffa01",
+    "sessions.json": "1117f2abbf1e94072aa9186963c8262776b42f77babb33853ebf88c2c27722f3",
+    "ext-sessions.js": "8b63f973ffb28f9b58e6f86cd8564f0453502b41dc03015e5e0f410906f31188",
+    "bcd-tabs.json": "06ade4b4423aba4e076932d77432c9fae5f5aeb135f53b102f5c939932f70077",
+    "bcd-tabGroups.json": "31d6db4f0ce4078069d13af1a35e3fe52186c23ee5c9c306571a76d5966ce494",
+    "installed147-ext-tabs.js": "2d95b93f35fcd5f080889932f18d36e5ad288ee57cb76d4904334d5c96972e39",
+    "installed147-tabbrowser.js": "a282422144fcd283bc4a0e52f5b6d290e7734267bb5baab6e1a6a818699abb8a",
+    "installed147-SessionStore.sys.mjs": "f18133a2db93b80ed6bbe2281e56fd3c07d7b3bc684e8d6ecdbd0a15699adfce",
+    "installed147-SessionSaver.sys.mjs": "c542e5d51cbf50bd27ffae0e294174444c87cbc8162eb2d51542ac72434ea374"
+  },
+  "reviewedRepositoryFilesSha256": {
+    "docs/session-format-investigation.md": "fd65faed096d4a201013edffd03533d07274e989195dc1403a7bdef19fb49c86",
+    "docs/firefox-api-investigation.md": "6a6e457693aa14c86acc0bee4c311c93f7fb1c5dbafb7b3cd1c6d3602ab8422d",
+    "docs/feasibility-plan.md": "884d13a1732444aa1ce271be60d11a2bf081c2a4f6a5e08f8ce08f0e72f31223",
+    "src/types/recovery.ts": "7ce591d6dafd76dd7d4485627b8c851e91bac30418005212db724a594f4d604e",
+    "experiments/native-group/restore.mjs": "1ae8ebb50b85742975f7e7ab6529a9522e467c007128c1f49968a56fbe456818",
+    "experiments/native-group/manifest.json": "0afd587271ae1810ed65266beacfcb759c6133eb7c9d3373fec7b1a32c90efa3",
+    "tests/restore-probe.test.mjs": "32db66d486deef0af074adba50d1551779ddfe1686254b7c7e0fe27b8bb58405"
+  }
+}

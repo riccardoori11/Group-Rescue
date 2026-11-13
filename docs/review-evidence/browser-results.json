@@ -1,0 +1,866 @@
+{
+  "capabilities": {
+    "sessionId": "512b0756-d863-48d9-8a4f-2a4280955c49",
+    "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "firefox",
+      "browserVersion": "147.0.4",
+      "platformName": "linux",
+      "setWindowRect": true,
+      "unhandledPromptBehavior": "dismiss and notify",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0",
+      "moz:buildID": "20260213221455",
+      "moz:headless": true,
+      "moz:platformVersion": "6.18.12-200.fc43.x86_64",
+      "moz:processID": 494514,
+      "moz:profile": "/tmp/group-rescue-review/profile",
+      "moz:shutdownTimeout": 60000,
+      "pageLoadStrategy": "normal",
+      "timeouts": {
+        "implicit": 0,
+        "pageLoad": 300000,
+        "script": 30000
+      },
+      "strictFileInteractability": false,
+      "moz:accessibilityChecks": false,
+      "moz:webdriverClick": true,
+      "moz:windowless": false,
+      "proxy": {}
+    }
+  },
+  "result": {
+    "permission": "tabGroups only",
+    "started": 1793570806073,
+    "before": [
+      {
+        "id": 1,
+        "windowId": 1,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 2,
+        "windowId": 28,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 3,
+        "windowId": 34,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 4,
+        "windowId": 28,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 5,
+        "windowId": 34,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570558914028,
+        "discarded": false
+      },
+      {
+        "id": 6,
+        "windowId": 52,
+        "index": 0,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 7,
+        "windowId": 52,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": false
+      },
+      {
+        "id": 8,
+        "windowId": 52,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 9,
+        "windowId": 52,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 10,
+        "windowId": 52,
+        "index": 4,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 11,
+        "windowId": 52,
+        "index": 5,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 12,
+        "windowId": 72,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 13,
+        "windowId": 78,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 14,
+        "windowId": 72,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 15,
+        "windowId": 78,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661765034,
+        "discarded": false
+      },
+      {
+        "id": 16,
+        "windowId": 96,
+        "index": 0,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 17,
+        "windowId": 96,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": false
+      },
+      {
+        "id": 18,
+        "windowId": 96,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 19,
+        "windowId": 96,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 20,
+        "windowId": 96,
+        "index": 4,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 21,
+        "windowId": 96,
+        "index": 5,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 22,
+        "windowId": 116,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 23,
+        "windowId": 122,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 24,
+        "windowId": 116,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 25,
+        "windowId": 122,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806361018,
+        "discarded": false
+      }
+    ],
+    "focusBefore": 122,
+    "windowId": 140,
+    "anchorId": 26,
+    "focusAfterCreate": 140,
+    "created": [
+      {
+        "id": 27,
+        "index": 1,
+        "windowId": 140,
+        "highlighted": false,
+        "active": false,
+        "attention": false,
+        "pinned": false,
+        "status": "complete",
+        "hidden": false,
+        "discarded": true,
+        "incognito": false,
+        "width": 1366,
+        "height": 682,
+        "lastAccessed": 1793570806502,
+        "audible": false,
+        "autoDiscardable": true,
+        "mutedInfo": {
+          "muted": false
+        },
+        "sharingState": {
+          "camera": false,
+          "microphone": false
+        },
+        "successorTabId": -1,
+        "groupId": -1,
+        "cookieStoreId": "firefox-default"
+      },
+      {
+        "id": 28,
+        "index": 2,
+        "windowId": 140,
+        "highlighted": false,
+        "active": false,
+        "attention": false,
+        "pinned": false,
+        "status": "complete",
+        "hidden": false,
+        "discarded": true,
+        "incognito": false,
+        "width": 1366,
+        "height": 682,
+        "lastAccessed": 1793570806513,
+        "audible": false,
+        "autoDiscardable": true,
+        "mutedInfo": {
+          "muted": false
+        },
+        "sharingState": {
+          "camera": false,
+          "microphone": false
+        },
+        "successorTabId": -1,
+        "groupId": -1,
+        "cookieStoreId": "firefox-default"
+      },
+      {
+        "id": 29,
+        "index": 3,
+        "windowId": 140,
+        "highlighted": false,
+        "active": false,
+        "attention": false,
+        "pinned": false,
+        "status": "complete",
+        "hidden": false,
+        "discarded": true,
+        "incognito": false,
+        "width": 1366,
+        "height": 682,
+        "lastAccessed": 1793570806516,
+        "audible": false,
+        "autoDiscardable": true,
+        "mutedInfo": {
+          "muted": false
+        },
+        "sharingState": {
+          "camera": false,
+          "microphone": false
+        },
+        "successorTabId": -1,
+        "groupId": -1,
+        "cookieStoreId": "firefox-default"
+      }
+    ],
+    "groupId": 1793570806519076,
+    "group": {
+      "collapsed": true,
+      "color": "grey",
+      "id": 1793570806519076,
+      "title": "Independent review",
+      "windowId": 140
+    },
+    "beforeActivation": [
+      {
+        "id": 26,
+        "windowId": 140,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 27,
+        "windowId": 140,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      },
+      {
+        "id": 28,
+        "windowId": 140,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      },
+      {
+        "id": 29,
+        "windowId": 140,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      }
+    ],
+    "unrelatedAfter": [
+      {
+        "id": 1,
+        "windowId": 1,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 2,
+        "windowId": 28,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 3,
+        "windowId": 34,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 4,
+        "windowId": 28,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 5,
+        "windowId": 34,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570558914028,
+        "discarded": false
+      },
+      {
+        "id": 6,
+        "windowId": 52,
+        "index": 0,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 7,
+        "windowId": 52,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": false
+      },
+      {
+        "id": 8,
+        "windowId": 52,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 9,
+        "windowId": 52,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 10,
+        "windowId": 52,
+        "index": 4,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570559085024,
+        "discarded": true
+      },
+      {
+        "id": 11,
+        "windowId": 52,
+        "index": 5,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 12,
+        "windowId": 72,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 13,
+        "windowId": 78,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 14,
+        "windowId": 72,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 15,
+        "windowId": 78,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661765034,
+        "discarded": false
+      },
+      {
+        "id": 16,
+        "windowId": 96,
+        "index": 0,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 17,
+        "windowId": 96,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": false
+      },
+      {
+        "id": 18,
+        "windowId": 96,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 19,
+        "windowId": 96,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 20,
+        "windowId": 96,
+        "index": 4,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570661916032,
+        "discarded": true
+      },
+      {
+        "id": 21,
+        "windowId": 96,
+        "index": 5,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 22,
+        "windowId": 116,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 23,
+        "windowId": 122,
+        "index": 0,
+        "active": true,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 24,
+        "windowId": 116,
+        "index": 0,
+        "active": false,
+        "pinned": true,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 25,
+        "windowId": 122,
+        "index": 1,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806361018,
+        "discarded": false
+      }
+    ],
+    "unrelatedUnchanged": true,
+    "colors": [
+      {
+        "collapsed": true,
+        "color": "blue",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "cyan",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "grey",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "green",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "orange",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "pink",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "purple",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "red",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      },
+      {
+        "collapsed": true,
+        "color": "yellow",
+        "id": 1793570806519076,
+        "title": "",
+        "windowId": 140
+      }
+    ],
+    "invalidCreates": [
+      {
+        "options": {
+          "active": true
+        },
+        "error": "Error: Active tabs cannot be created and discarded."
+      },
+      {
+        "options": {
+          "pinned": true
+        },
+        "error": "Error: Pinned tabs cannot be created and discarded."
+      },
+      {
+        "options": {
+          "url": "about:blank"
+        },
+        "error": "Error: Cannot create a discarded new tab or \"about\" urls."
+      }
+    ],
+    "extraId": 30,
+    "focusForRetry": 116,
+    "currentForRetry": 116,
+    "existingRetry": 1793570806519076,
+    "activationAt": 1793570807559,
+    "afterActivation": [
+      {
+        "id": 26,
+        "windowId": 140,
+        "index": 0,
+        "active": false,
+        "pinned": false,
+        "groupId": -1,
+        "discarded": false
+      },
+      {
+        "id": 27,
+        "windowId": 140,
+        "index": 1,
+        "active": true,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": false
+      },
+      {
+        "id": 28,
+        "windowId": 140,
+        "index": 2,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      },
+      {
+        "id": 29,
+        "windowId": 140,
+        "index": 3,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      },
+      {
+        "id": 30,
+        "windowId": 140,
+        "index": 4,
+        "active": false,
+        "pinned": false,
+        "groupId": 1793570806519076,
+        "discarded": true
+      }
+    ],
+    "activeCollapsedGroup": {
+      "collapsed": true,
+      "color": "grey",
+      "id": 1793570806519076,
+      "title": "Independent review",
+      "windowId": 140
+    },
+    "ownershipBeforeMove": {
+      "id": 31,
+      "index": 5,
+      "windowId": 140,
+      "highlighted": false,
+      "active": false,
+      "attention": false,
+      "pinned": false,
+      "status": "complete",
+      "hidden": false,
+      "discarded": true,
+      "incognito": false,
+      "width": 0,
+      "height": 0,
+      "lastAccessed": 1793570808320,
+      "audible": false,
+      "autoDiscardable": true,
+      "mutedInfo": {
+        "muted": false
+      },
+      "sharingState": {
+        "camera": false,
+        "microphone": false
+      },
+      "successorTabId": -1,
+      "groupId": -1,
+      "cookieStoreId": "firefox-default"
+    },
+    "ownershipAfterMove": {
+      "id": 31,
+      "index": 2,
+      "windowId": 116,
+      "highlighted": false,
+      "active": false,
+      "attention": false,
+      "pinned": false,
+      "status": "complete",
+      "hidden": false,
+      "discarded": true,
+      "incognito": false,
+      "width": 0,
+      "height": 0,
+      "lastAccessed": 1793570808320,
+      "audible": false,
+      "autoDiscardable": true,
+      "mutedInfo": {
+        "muted": false
+      },
+      "sharingState": {
+        "camera": false,
+        "microphone": false
+      },
+      "successorTabId": -1,
+      "groupId": -1,
+      "cookieStoreId": "firefox-default"
+    },
+    "staleGroupId": 1793570808334057,
+    "ownershipAfterStaleGroup": {
+      "id": 31,
+      "index": 5,
+      "windowId": 140,
+      "highlighted": false,
+      "active": false,
+      "attention": false,
+      "pinned": false,
+      "status": "complete",
+      "hidden": false,
+      "discarded": true,
+      "incognito": false,
+      "width": 0,
+      "height": 0,
+      "lastAccessed": 1793570808320,
+      "audible": false,
+      "autoDiscardable": true,
+      "mutedInfo": {
+        "muted": false
+      },
+      "sharingState": {
+        "camera": false,
+        "microphone": false
+      },
+      "successorTabId": -1,
+      "groupId": 1793570808334057,
+      "cookieStoreId": "firefox-default"
+    },
+    "completed": 1793570808346
+  },
+  "networkRequests": [
+    {
+      "path": "/a",
+      "at": 1793570807577
+    },
+    {
+      "path": "/favicon.ico",
+      "at": 1793570807620
+    }
+  ]
+}

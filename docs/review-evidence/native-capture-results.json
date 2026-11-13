@@ -1,0 +1,327 @@
+{
+  "value": {
+    "source": "https://hg.mozilla.org/releases/mozilla-release/rev/fc43c97c72749b9e222d68e0d37e7c696ae933e2",
+    "version": "147.0.4",
+    "build": "20260213221455",
+    "savedId": "1793570559085-24",
+    "closedId": "1793570806519-76",
+    "summaries": [
+      {
+        "label": "firefox147-saved-and-closed",
+        "version": [
+          "sessionrestore",
+          1
+        ],
+        "savedGroups": [
+          {
+            "id": "1793570559085-24",
+            "name": "Independent review",
+            "color": "gray",
+            "tabCount": 4,
+            "firstTabKeys": [
+              "state",
+              "title",
+              "image",
+              "pos",
+              "closedAt",
+              "closedInTabGroupId",
+              "sourceWindowId",
+              "closedId"
+            ],
+            "stateKeys": [
+              "entries",
+              "lastAccessed",
+              "hidden",
+              "groupId",
+              "searchMode",
+              "userContextId",
+              "attributes",
+              "index",
+              "requestedIndex",
+              "image"
+            ]
+          }
+        ],
+        "windows": [
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570558914-28",
+                "name": "",
+                "color": "blue",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570661765-34",
+                "name": "",
+                "color": "purple",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570661916-32",
+                "name": "Independent review",
+                "color": "gray",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570808334-57",
+                "name": "",
+                "color": "orange",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": [
+              {
+                "id": "1793570806519-76",
+                "name": "Independent review",
+                "color": "gray",
+                "tabCount": 4,
+                "firstTabKeys": [
+                  "state",
+                  "title",
+                  "image",
+                  "pos",
+                  "closedAt",
+                  "closedInTabGroupId",
+                  "sourceWindowId",
+                  "closedId"
+                ],
+                "stateKeys": [
+                  "entries",
+                  "lastAccessed",
+                  "hidden",
+                  "groupId",
+                  "searchMode",
+                  "userContextId",
+                  "attributes",
+                  "index",
+                  "image",
+                  "requestedIndex"
+                ]
+              }
+            ]
+          }
+        ],
+        "closedWindows": []
+      },
+      {
+        "label": "firefox147-closed-window",
+        "version": [
+          "sessionrestore",
+          1
+        ],
+        "savedGroups": [
+          {
+            "id": "1793570559085-24",
+            "name": "Independent review",
+            "color": "gray",
+            "tabCount": 4,
+            "firstTabKeys": [
+              "state",
+              "title",
+              "image",
+              "pos",
+              "closedAt",
+              "closedInTabGroupId",
+              "sourceWindowId",
+              "closedId"
+            ],
+            "stateKeys": [
+              "entries",
+              "lastAccessed",
+              "hidden",
+              "groupId",
+              "searchMode",
+              "userContextId",
+              "attributes",
+              "index",
+              "requestedIndex",
+              "image"
+            ]
+          },
+          {
+            "id": "1793570808334-57",
+            "name": "",
+            "color": "orange",
+            "tabCount": 1,
+            "firstTabKeys": [
+              "state",
+              "title",
+              "image",
+              "closedAt",
+              "closedId"
+            ],
+            "stateKeys": [
+              "entries",
+              "lastAccessed",
+              "hidden",
+              "groupId",
+              "searchMode",
+              "userContextId",
+              "attributes",
+              "index",
+              "image",
+              "requestedIndex"
+            ]
+          }
+        ],
+        "windows": [
+          {
+            "groups": [
+              {
+                "id": "1793570808334-57",
+                "name": "",
+                "color": "orange",
+                "tabCount": 1,
+                "firstTabKeys": [
+                  "state",
+                  "title",
+                  "image",
+                  "closedAt",
+                  "closedId"
+                ],
+                "stateKeys": [
+                  "entries",
+                  "lastAccessed",
+                  "hidden",
+                  "groupId",
+                  "searchMode",
+                  "userContextId",
+                  "attributes",
+                  "index",
+                  "image",
+                  "requestedIndex"
+                ]
+              }
+            ],
+            "closedGroups": [
+              {
+                "id": "1793570806519-76",
+                "name": "Independent review",
+                "color": "gray",
+                "tabCount": 4,
+                "firstTabKeys": [
+                  "state",
+                  "title",
+                  "image",
+                  "pos",
+                  "closedAt",
+                  "closedInTabGroupId",
+                  "sourceWindowId",
+                  "closedId"
+                ],
+                "stateKeys": [
+                  "entries",
+                  "lastAccessed",
+                  "hidden",
+                  "groupId",
+                  "searchMode",
+                  "userContextId",
+                  "attributes",
+                  "index",
+                  "image",
+                  "requestedIndex"
+                ]
+              }
+            ]
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570558914-28",
+                "name": "",
+                "color": "blue",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570661765-34",
+                "name": "",
+                "color": "purple",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          },
+          {
+            "groups": [
+              {
+                "id": "1793570661916-32",
+                "name": "Independent review",
+                "color": "gray",
+                "tabCount": null,
+                "firstTabKeys": [],
+                "stateKeys": []
+              }
+            ],
+            "closedGroups": []
+          }
+        ],
+        "closedWindows": []
+      }
+    ]
+  }
+}

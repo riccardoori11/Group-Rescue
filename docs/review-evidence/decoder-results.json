@@ -1,0 +1,66 @@
+{
+  "decoder": "system liblz4 LZ4_decompress_safe via Python ctypes",
+  "captures": [
+    {
+      "file": "firefox147-closed-window-after-interaction.jsonlz4",
+      "sha256": "bc36b6a8742ee5973b065ee6ad71914976cb8c2e9ec3a6cc531867f2ee475d85",
+      "compressedBytes": 10451,
+      "expandedBytes": 96215,
+      "matchedFirefoxDecoder": true,
+      "version": [
+        "sessionrestore",
+        1
+      ],
+      "windowCount": 9,
+      "closedWindowCount": 1
+    },
+    {
+      "file": "firefox147-closed-window.jsonlz4",
+      "sha256": "e79a5bb944a650c78eeb24224074907cad7b3c56417dd925601c86eb1a5ff0f1",
+      "compressedBytes": 9438,
+      "expandedBytes": 92458,
+      "matchedFirefoxDecoder": true,
+      "version": [
+        "sessionrestore",
+        1
+      ],
+      "windowCount": 8,
+      "closedWindowCount": 0
+    },
+    {
+      "file": "firefox147-recovery.jsonlz4",
+      "sha256": "b806c48f57d7fea8dde599a39c82b695034fbf5b50b2af0255859e7ae29a3f97",
+      "compressedBytes": 7365,
+      "expandedBytes": 54979,
+      "matchedFirefoxDecoder": null,
+      "version": [
+        "sessionrestore",
+        1
+      ],
+      "windowCount": 8,
+      "closedWindowCount": 0
+    },
+    {
+      "file": "firefox147-saved-and-closed.jsonlz4",
+      "sha256": "36d06c261d9fe71a5f235397dcf5548a3af1e0a3c1dad8a81422d249011eed83",
+      "compressedBytes": 7682,
+      "expandedBytes": 56820,
+      "matchedFirefoxDecoder": true,
+      "version": [
+        "sessionrestore",
+        1
+      ],
+      "windowCount": 8,
+      "closedWindowCount": 0
+    }
+  ],
+  "closedGroupUrls": [
+    "http://127.0.0.1:34685/a",
+    "http://127.0.0.1:34685/b",
+    "http://127.0.0.1:34685/a",
+    "http://127.0.0.1:34685/retry"
+  ],
+  "closedWindowGroupDirectTabCount": 1,
+  "crossCollectionCopyObserved": true,
+  "allAssertionsPassed": true
+}

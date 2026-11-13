@@ -1,0 +1,70 @@
+{
+  "value": {
+    "path": "/tmp/group-rescue-review/profile/sessionstore-backups/recovery.jsonlz4",
+    "header": [
+      109,
+      111,
+      122,
+      76,
+      122,
+      52,
+      48,
+      0,
+      195,
+      214,
+      0,
+      0
+    ],
+    "version": [
+      "sessionrestore",
+      1
+    ],
+    "windows": 8,
+    "groups": [
+      {
+        "id": "1793570558914-28",
+        "name": "",
+        "color": "blue",
+        "collapsed": false,
+        "saveOnWindowClose": true
+      },
+      {
+        "id": "1793570559085-24",
+        "name": "Independent review",
+        "color": "gray",
+        "collapsed": true,
+        "saveOnWindowClose": true
+      },
+      {
+        "id": "1793570661765-34",
+        "name": "",
+        "color": "purple",
+        "collapsed": false,
+        "saveOnWindowClose": true
+      },
+      {
+        "id": "1793570661916-32",
+        "name": "Independent review",
+        "color": "gray",
+        "collapsed": true,
+        "saveOnWindowClose": true
+      },
+      {
+        "id": "1793570806519-76",
+        "name": "Independent review",
+        "color": "gray",
+        "collapsed": true,
+        "saveOnWindowClose": true
+      },
+      {
+        "id": "1793570808334-57",
+        "name": "",
+        "color": "orange",
+        "collapsed": false,
+        "saveOnWindowClose": true
+      }
+    ],
+    "savedGroups": [],
+    "methods": "undefined"
+  }
+}

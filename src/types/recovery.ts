@@ -1,5 +1,5 @@
-/** Contract v2. Raw Firefox state never crosses into restoration. */
-export const RECOVERY_CONTRACT_VERSION = 2 as const;
+/** Contract v3. Raw Firefox state never crosses into restoration. */
+export const RECOVERY_CONTRACT_VERSION = 3 as const;
 
 export type GroupColor =
   | 'grey' | 'blue' | 'red' | 'yellow' | 'green'
@@ -24,6 +24,10 @@ export interface GroupProvenance {
   /** Collection location alone does not prove whether a window was open. */
   readonly windowLifecycle: 'unknown' | 'open' | 'closed';
   readonly windowOrdinal?: number; // zero-based
+  /** Tabs retain a known group reference but its serialized definition is
+   * missing/ambiguous. sourcePath is a real source array, never an invented node.
+   */
+  readonly inferred?: true;
 }
 
 export interface RecoverableTab {
@@ -64,6 +68,8 @@ export interface ParseLimits {
   readonly maxExpandedBytes: number;
   /** Count serialized candidates once globally before eligibility filtering.
    * Include invalid/unsupported occurrences; do not recount tabs per adapter.
+   * maxGroups/maxTabs ALSO cap emitted normalized records using independent
+   * counters, including inferred groups, checked before normalization/allocation.
    */
   readonly maxGroups: number;
   readonly maxTabs: number;

@@ -7,6 +7,10 @@ export const DEFAULT_PARSE_LIMITS: Readonly<ParseLimits> = Object.freeze({
   maxGroups: 2_000,
   maxTabs: 20_000,
   maxHistoryEntries: 200_000,
+  maxJsonValues: 2_000_000,
+  maxJsonMembers: 1_000_000,
+  maxWindows: 2_000,
+  maxDiagnostics: 10_000,
   maxNestingDepth: 128,
   maxDurationMs: 10_000,
 });

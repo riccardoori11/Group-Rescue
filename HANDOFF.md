@@ -273,3 +273,20 @@ Malformed-context/diagnostic security regressions were NOT added before stopping
 Contractadc624c NOT merged into tester branch. All active implementation/review
 specialists have now acknowledged safe stop. No further implementation authorized
 by this checkpoint. All changes preserved, no shutdown merges/pushes/installs.
+
+## Resumed — 2026-11-15
+
+The user explicitly resumed work and requested notifying the specialists. The safe
+stop instructions above are historical; current authorized work continues without
+resetting/discarding saved artifacts. All four app-task specialists were notified.
+Master was a2f5552 (user committed this handoff); worktree source remains preserved.
+
+Architect decision: contract v2 adds required sourceContext discriminator and
+invalid-context eligibility; malformed context must remain visible and fail closed
+in both parser and planner. New global maxJsonValues=2,000,000,
+maxJsonMembers=1,000,000, maxWindows=2,000 and maxDiagnostics=10,000 supplement byte,
+depth/domain/time limits. See updated contract semantics for exact enforcement.
+Parser + integrator implement in their exclusive source areas; tester adds
+independent regression coverage; auditor rechecks fixes. No old finding is closed
+by a specification change. The isolation violation remains a product blocker;
+integrator is researching alternate public API sequences without weakening scope.

@@ -1,4 +1,4 @@
-# Contract v1 semantics and M0 decisions
+# Shared contract semantics and M0 decisions
 
 These requirements govern future implementations of `src/types/recovery.ts`.
 Type declarations do not enforce runtime validation, freezing or browser safety.
@@ -21,6 +21,10 @@ Default budgets are exported from `src/types/limits.ts`:
 | Groups | 2,000 | Global encountered candidates, before eligibility filtering |
 | Tabs | 20,000 | Global encountered serialized candidates, once each |
 | History entries | 200,000 | Global entries across visited histories |
+| JSON values | 2,000,000 | Every value including root, containers, primitives and unknown fields; pre-object construction |
+| JSON object members | 1,000,000 | Every member globally before storing a decoded key in scanner sets |
+| Windows | 2,000 | All windows/_closedWindows candidates, including malformed values, before JSON.parse |
+| Diagnostics | 10,000 | Global total across result, group and tab diagnostics, checked before accumulation/postMessage |
 | Nesting | 128 | Object/array depth, root 1; enforce before unbounded JSON object construction |
 | Time | 10 seconds | Supervisor deadline from invocation; terminate worker on expiry |
 
@@ -37,6 +41,36 @@ classified results. Whole-input invalid/unsupported/limit/cancel results contain
 no groups; valid siblings can be returned as partial only after supported parsing.
 Elapsed deadline is limit-exceeded; explicit caller cancellation is cancelled.
 Whichever supervisor terminal condition wins first remains authoritative.
+
+## Security revision — contract v2, 2026-11-15
+
+Two implementation findings require breaking normalized-record/budget changes;
+RECOVERY_CONTRACT_VERSION is now 2. Cancellation/retry lifecycle rules below are
+retained from v1. Consumers must build against the same contract revision.
+
+Every normalized tab has required sourceContext: default, container or invalid.
+Absent native userContextId or integer zero means default; a positive safe integer
+means container and must be preserved as sourceContainerId. Explicit malformed
+values, including null, strings, negatives, fractions or unsafe integers, mean
+invalid, never default. Unreadable tab state also has invalid context.
+Invalid-context tabs retain any independently recoverable current URL/title and
+are visible but ineligible. Do not cast/parse/coerce malformed identities.
+
+Restore preparation validates context independently of URL eligibility: missing,
+unknown or invalid sourceContext rejects even when consent was supplied; default
+permits only absent/numeric-zero sourceContainerId; container requires a positive
+safe integer and per-occurrence default-context acknowledgement. Inconsistent
+representations reject. Invalid context cannot be repaired with generic consent.
+
+JSON values and object members are counted globally, including unknown/padding
+data, not only extraction layouts. Value root depth/structure budgets are checked
+before JSON.parse allocates its graph; window counts include malformed candidates.
+Diagnostic capacity includes every top-level/group/tab diagnostic. Exceeding any
+budget returns limit-exceeded with no groups and one safe limit diagnostic; never
+truncate diagnostics or valid records to fabricate a partial success. A terminal
+limit diagnostic replaces accumulated output; it does not append beyond the cap.
+Numbers remain provisional; passing Node checks does not establish browser memory
+capacity. Re-review both security findings after implementation and regressions.
 
 ## Restore plan and operation lifetime
 

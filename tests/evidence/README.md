@@ -1,0 +1,38 @@
+# Verification evidence
+
+Reports describe specific source bytes and environments. A passing mock/core
+suite does not establish browser isolation or completion of M1.
+
+| Artifact | Result | Scope |
+| --- | --- | --- |
+| `m1-v2-verification.json` | 136 passed, zero skipped; implementation fingerprints unchanged during execution | Contract v2: fixture 4, synchronous parser 58, Node worker 10, mocked restorer 22, security 42 |
+| `m1-v2-lz4-reference.json` | 10 archive/encoding vectors and 4,120 seeded differential comparisons passed | System liblz4 compared with exact output/acceptance; generated unit inputs, not browser evidence |
+| `m1-verification.json` | Historical 91 passing checks | Earlier contract v1 run; superseded for current test coverage |
+| `m1-controller-browser.json` | Ten ordinary checks passed; **isolation failed** | Actual disposable Firefox 147.0.4 build 20260213221455 Linux headless controller test extension |
+| `integrator-controller-initial.json` | Historical native observations, including retry collapse conflict and isolation failure | Delegated controller experiment |
+| `integrator-controller-corrected.json` | Native retry fixed; isolation still failed | Delegated corrected controller experiment |
+
+The v2 aggregate report identifies parser commit `04808df` and restorer commit
+`ad9c6da`, plus hashes for compiled modules, TypeScript source, shared contracts,
+test source and fixture inputs. It was run with both implementations required.
+The runner rejects missing/empty TAP output, failures/cancellation and changed
+implementation fingerprints. Use the report's full hashes when comparing builds;
+commit IDs alone cannot describe an uncommitted build.
+
+Contract v2 security checks explicitly cover malformed native contexts, independent
+planner validation, large malformed-window input, pre-JSON values/members/windows
+limits, and diagnostic capacity across root/group/tab output. These are tests of
+the agreed safety rules, not benchmarks or browser memory-capacity guarantees.
+
+The browser report remains historical after the v2 planner/scanner changes.
+It is retained as an honest reproduction of a product blocker: native grouping
+can reclaim a tab that was moved to another window between ownership query and
+mutation. A conflict reported afterward does not reverse that mutation. No new
+browser run or packaged backup importer/preview/selection acceptance is claimed
+by the v2 reports.
+
+`integrator-scratch-controller-smoke.py` and `.mjs` are preserved handoff scripts
+with hardcoded paths. They are archival material; use the configurable
+`tests/browser/run-controller.py` for future runs. The current browser harness
+accepts v2 normalized records; its historical reports retain the actual hashes
+of the earlier code that ran.

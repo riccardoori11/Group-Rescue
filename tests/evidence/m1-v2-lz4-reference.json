@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "evidenceBoundary": "System liblz4 comparisons, no Firefox or UI execution.",
+  "decoderSha256": "3ba4abb3a1e0ac30d96e9e4fbc11a56bfa6251b94bc07fc70c9ff628506730d0",
+  "archiveVectors": {
+    "decoder": "system liblz4 LZ4_decompress_safe",
+    "library": "liblz4.so.1",
+    "results": [
+      {
+        "name": "native-saved-lz4",
+        "compressedBytes": 477,
+        "expandedBytes": 1078,
+        "passed": true
+      },
+      {
+        "name": "literal-only-session",
+        "compressedBytes": 1096,
+        "expandedBytes": 1078,
+        "passed": true
+      },
+      {
+        "name": "overlapping-offset-one",
+        "compressedBytes": 68,
+        "expandedBytes": 69,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-0",
+        "compressedBytes": 13,
+        "expandedBytes": 0,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-14",
+        "compressedBytes": 27,
+        "expandedBytes": 14,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-15",
+        "compressedBytes": 29,
+        "expandedBytes": 15,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-16",
+        "compressedBytes": 30,
+        "expandedBytes": 16,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-269",
+        "compressedBytes": 283,
+        "expandedBytes": 269,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-270",
+        "compressedBytes": 285,
+        "expandedBytes": 270,
+        "passed": true
+      },
+      {
+        "name": "literal-boundary-525",
+        "compressedBytes": 541,
+        "expandedBytes": 525,
+        "passed": true
+      }
+    ]
+  },
+  "differential": {
+    "reference": "liblz4.so.1",
+    "validSeed": 1,
+    "mutationSeed": 4,
+    "validCases": 120,
+    "mutationCases": 4000,
+    "comparison": {
+      "decoder": "decodeMozLz4",
+      "comparisons": 4120,
+      "passed": true
+    }
+  }
+}

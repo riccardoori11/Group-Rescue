@@ -1,0 +1,34 @@
+{
+  "title": "M1 synthetic recovery",
+  "color": "gray",
+  "collapsed": true,
+  "tabs": [
+    {
+      "entries": [
+        { "url": "http://127.0.0.1:43119/history-old", "title": "Old history" },
+        { "url": "http://127.0.0.1:43119/duplicate", "title": "Duplicate first" },
+        { "url": "http://127.0.0.1:43119/history-forward", "title": "Forward history" }
+      ],
+      "index": 2
+    },
+    {
+      "entries": [{ "url": "http://127.0.0.1:43119/unselected", "title": "Unselected valid" }],
+      "index": 1
+    },
+    {
+      "entries": [{ "url": "http://127.0.0.1:43119/middle", "title": "Selected middle" }],
+      "index": 1
+    },
+    {
+      "entries": [{ "url": "http://127.0.0.1:43119/duplicate", "title": "Duplicate second" }],
+      "index": 1
+    },
+    {
+      "entries": [
+        { "url": "http://127.0.0.1:43119/safe-history", "title": "Safe previous history" },
+        { "url": "about:config", "title": "Unsupported current" }
+      ],
+      "index": 2
+    }
+  ]
+}

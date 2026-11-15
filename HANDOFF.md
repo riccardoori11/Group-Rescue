@@ -1,5 +1,40 @@
 # Group Rescue — safe-stop handoff
 
+## Packaged preview checkpoint — 2026-11-15
+
+Later user request authorized continuing implementation. A local preview extension
+is now built at dist/manifest.json. New src/app controller/bootstrap/background,
+src/types/application.ts and src/ui implement file import, preview, search,
+individual selection, container consent, progress/results, cancellation and Clear.
+Normal bootstrap hardcodes restoreAllowed:false, manifest permissions[]; no URL,
+storage or UI bypass. A separate test-only clone can restore in a disposable
+profile; that capability is not written into the shipped package.
+
+Full npm run check passed 165 cases: previous 144 plus 21 application lifecycle
+checks. Independent app/UI security review has no new confirmed blocker:
+docs/security-reviews/preview-app.md. Exact source hashes identify reviewed bytes.
+
+Actual Firefox 147.0.4 build20260213221455 Linux headless passed 15 packaged-import
+checks, using real local File input + packaged module worker/CSP + preview UI.
+The isolated test clone restored selected ordinals0,2,3, distinct duplicates,
+order/metadata/discarded tabs, unchanged ordinary sentinels, Clear retention and
+bounded activation loading. Results/screenshot:
+tests/evidence/packaged-import-preview.{json,png}.
+Harness: tests/browser/run-import.py + import-scenario.mjs; test plan alongside.
+Reproduce with a NEW output directory; fixture port43119 must be free.
+All disposable processes from final run exited/cleaned up.
+
+Initial harness observers incorrectly assumed lazy tabs had browsingContext or
+linkedPanel IDs; corrected with optional context handling and distinct actual
+tab DOM identities plus unique public ledger IDs. No app workaround or weakened
+duplicate requirement. Only the corrected final run is reported as passing.
+
+Restore remains OFF in normal build; strict isolation race is unresolved and
+no scope relaxation was approved. Other group collections, broader lifecycle/
+platform coverage and capacity measurements remain. See docs/preview-testing.md
+for how to load/test preview, docs/m1-integration-status.md for exact gate status.
+No push, signing, publishing or installation in the user's regular Firefox.
+
 ## Current resumed checkpoint — 2026-11-15
 
 The user explicitly resumed work; the historical safe-stop instructions below

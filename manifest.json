@@ -1,0 +1,11 @@
+{
+  "manifest_version": 2,
+  "name": "Group Rescue Preview",
+  "version": "0.1.0",
+  "description": "Inspect saved Firefox groups from a local session backup. Recovery remains an experimental test-only feature.",
+  "permissions": [],
+  "browser_action": { "default_title": "Open Group Rescue" },
+  "background": { "page": "app/background.html", "persistent": false },
+  "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'",
+  "browser_specific_settings": { "gecko": { "id": "group-rescue-preview@example.invalid" } }
+}

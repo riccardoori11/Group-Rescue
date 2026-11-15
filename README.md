@@ -3,8 +3,11 @@
 A Firefox extension project for selectively recovering native groups from local
 session backups. The repository contains a bounded saved-group parser, an
 experimental recovery controller, shared contracts and independent test fixtures.
-It is not yet an installable recovery extension. The demonstrated concurrent
-tab-movement isolation failure remains a product acceptance blocker.
+The local extension preview imports backups and lets you inspect/select tabs.
+Restore is disabled in that build: the demonstrated concurrent-tab-movement
+isolation failure remains a product acceptance blocker.
+
+See [how to load and try the preview](docs/preview-testing.md).
 
 ## Development
 
@@ -16,7 +19,7 @@ npm run check
 ```
 
 `check` runs strict TypeScript checking (including compile-time contract cases),
-builds the modules, then runs probe and M1 tests. The M1 runner requires both
+builds the extension directory, then runs probe, M1 and application tests. The M1 runner requires both
 implementations and fails on skipped checks. Individual commands:
 
 ```sh
@@ -26,7 +29,8 @@ npm test
 ```
 
 The build emits browser-compatible ES modules and declarations from `src/` into
-ignored `dist/`. It does not package an extension or run a browser. TypeScript is
+ignored `dist/` and copies the local manifest, HTML and CSS there. Load
+`dist/manifest.json` as a temporary Firefox extension; building does not launch a browser. TypeScript is
 pinned in `package-lock.json`; the components use no runtime npm dependencies.
 
 ## Architecture and milestones

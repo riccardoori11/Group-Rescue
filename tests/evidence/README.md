@@ -11,6 +11,8 @@ suite does not establish browser isolation or completion of M1.
 | `m1-controller-browser.json` | Ten ordinary checks passed; **isolation failed** | Actual disposable Firefox 147.0.4 build 20260213221455 Linux headless controller test extension |
 | `integrator-controller-initial.json` | Historical native observations, including retry collapse conflict and isolation failure | Delegated controller experiment |
 | `integrator-controller-corrected.json` | Native retry fixed; isolation still failed | Delegated corrected controller experiment |
+| `packaged-import-preview.json` | 15 packaged-browser checks passed | Actual permission-free preview with real worker/file input; separate disposable test-only clone restores selected subset; isolation remains blocked |
+| `packaged-import-preview.png` | Screenshot from the same run | Ordinary preview UI with synthetic fixture, default restore gate closed |
 
 The v2 aggregate report identifies parser commit `04808df` and restorer commit
 `ad9c6da`, plus hashes for compiled modules, TypeScript source, shared contracts,
@@ -30,6 +32,14 @@ can reclaim a tab that was moved to another window between ownership query and
 mutation. A conflict reported afterward does not reverse that mutation. No new
 browser run or packaged backup importer/preview/selection acceptance is claimed
 by the v2 reports.
+
+The later packaged preview report DOES exercise the real import/preview/selection
+flow on Firefox 147.0.4 build 20260213221455 Linux headless. It records exact
+package/harness hashes and distinguishes the shipped permission-free, restore-off
+bootstrap from a separate temporary test-only restore-on clone. It proves an
+ordinary integrated recovery scenario in that isolated clone, not resolution of
+the separately reproduced arbitrary-concurrent-move isolation failure. Bounded
+local HTTP observations do not establish a universal no-network guarantee.
 
 `integrator-scratch-controller-smoke.py` and `.mjs` are preserved handoff scripts
 with hardcoded paths. They are archival material; use the configurable

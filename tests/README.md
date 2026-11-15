@@ -1,5 +1,11 @@
 # Group Rescue verification
 
+The assembled preview also runs `tests/application.test.mjs` (21 controller
+lifecycle/gate cases) through `npm run check`. For the actual packaged Firefox
+file-input/worker/UI test, see [the import test plan](browser/import-test-plan.md)
+and [the resulting evidence](evidence/packaged-import-preview.json). The ordinary
+extension stays restore-off; the test-only clone is never shipped in dist.
+
 Tests own independent fixture expectations and failure injection. Production
 source stays in its specialist worktree until the architect integrates it.
 Baseline probe tests characterize a JavaScript experiment; they do not certify

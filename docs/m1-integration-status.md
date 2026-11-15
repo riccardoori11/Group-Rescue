@@ -27,9 +27,9 @@ establish Firefox heap guarantees or compatibility beyond recorded builds.
 | Updated parser and planner implement contract v2 | Reviewed parser04808df and restorerad9c6da |
 | Malformed-context parse-to-plan regressions | Independent security re-review: resolved for reviewed revisions |
 | Structural/diagnostic amplification regressions | Independent security re-review: resolved for reviewed revisions |
-| Main integrated typecheck/build/Node suites | Passed: 136 M1 checks plus 8 probe checks, zero skips |
-| Packaged Firefox module-worker loading/CSP | Not executed |
-| Actual backup → preview → tab selection → native group | Not executed |
+| Main integrated typecheck/build/Node suites | Passed: 165 checks including 21 application checks, zero skips |
+| Packaged Firefox module-worker loading/CSP | Passed on Firefox 147.0.4 Linux headless, build 20260213221455 |
+| Actual backup → preview → tab selection → native group | Passed in separate disposable test-only recovery clone; normal preview keeps restore disabled |
 | Page-close/reload and broader browser matrix | Not executed |
 | Arbitrary concurrent-user-move isolation | FAILED in recorded controller browser test |
 
@@ -51,6 +51,45 @@ The check builds before testing and requires the production modules; test-only
 missing-module skips cannot make the integrated gate pass. These fixes do not
 close any of the unexecuted browser gates above. No new browser test was performed
 in this integration turn; preserved browser results identify historical builds.
+
+## Packaged preview implementation
+
+The subsequent preview implementation adds a permission-free temporary extension,
+full-page import/preview/selection UI, and an application controller for import
+cancellation, stale result suppression, Clear/draining and operation progress.
+The normal bootstrap hardcodes restoration off; it has no URL/storage/user toggle.
+The application/UI [security review](security-reviews/preview-app.md) records exact
+source hashes and independent lifecycle checks with no new confirmed blocker.
+
+The full preview `npm run check` passed 165 checks: previous 144 plus 21 application
+tests. Log: `/tmp/group-rescue-preview-check.log`. Build now assembles the local
+extension at `dist/manifest.json`; see [preview testing](preview-testing.md).
+
+An actual Firefox 147.0.4 build 20260213221455 Linux headless run passed all 15
+packaged-import harness checks. [Results](../tests/evidence/packaged-import-preview.json)
+record browser capabilities and exact package/harness hashes; the
+[screenshot](../tests/evidence/packaged-import-preview.png) shows the ordinary preview.
+The unmodified permission-free extension used the real file input and module
+worker under its CSP. A separate disposable extension clone added tabGroups and
+an explicit test-only true bootstrap to restore ordinals 0, 2, 3 from the archived
+compressed fixture. No test bootstrap was written into the production package.
+
+Observed: correct selected current URLs/order, distinct duplicate tab occurrences,
+metadata, discarded state, unchanged sentinels, Clear retaining created tabs, and
+only the activated occurrence loading its local instrumented page in the bounded
+observation. No fixture-server requests occurred during preview or before activation.
+These are bounded local HTTP observations, not global network or compatibility guarantees.
+
+Initial harness iterations incorrectly assumed lazy discarded tabs already had
+browsingContext/panel IDs. The final observer handles absent contexts and verifies
+distinct native tab object identities plus unique public ledger IDs; no application
+source change was needed for those observer failures. Only the corrected run is
+reported as passing. Reproduce with `tests/browser/run-import.py` using a new output
+directory; no prior profile or run is required.
+
+This establishes the ordinary integrated recovery proof in a disposable test
+environment. It does not resolve the separately reproduced concurrent-move race,
+enable normal restoration, cover remaining collection adapters, or qualify release.
 
 ## Isolation finding and scope boundary
 

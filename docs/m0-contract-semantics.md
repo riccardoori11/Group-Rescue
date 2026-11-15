@@ -61,6 +61,8 @@ unknown or invalid sourceContext rejects even when consent was supplied; default
 permits only absent/numeric-zero sourceContainerId; container requires a positive
 safe integer and per-occurrence default-context acknowledgement. Inconsistent
 representations reject. Invalid context cannot be repaired with generic consent.
+An invalid-context eligibility marker also rejects, even if a caller changes the
+context discriminant to default; contradictory normalized records are not plans.
 
 JSON values and object members are counted globally, including unknown/padding
 data, not only extraction layouts. Value root depth/structure budgets are checked

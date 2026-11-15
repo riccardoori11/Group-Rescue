@@ -1,0 +1,27 @@
+{
+  "origin": "synthetic-unit-specification",
+  "contractVersion": 2,
+  "contractRevision": "350fa2a",
+  "browserCapture": false,
+  "invalidNativeContexts": [
+    { "name": "numeric-string", "value": "4" },
+    { "name": "zero-string", "value": "0" },
+    { "name": "null", "value": null },
+    { "name": "negative", "value": -1 },
+    { "name": "fractional", "value": 1.5 },
+    { "name": "object", "value": {} },
+    { "name": "array", "value": [] },
+    { "name": "boolean", "value": true },
+    { "name": "unsafe-integer", "value": 9007199254740992 }
+  ],
+  "amplification": {
+    "windowCandidates": 500000,
+    "allowedWindows": 16,
+    "unknownPaddingValues": 2000,
+    "allowedJsonValues": 128,
+    "unknownObjectMembers": 2000,
+    "allowedJsonMembers": 128,
+    "allowedDiagnostics": 2
+  },
+  "expectation": "Malformed contexts preserve visible URL/title but cannot enter a plan, including with generic consent. Structural budgets apply before JSON graph construction. Diagnostic overflow replaces accumulated output with no groups and one safe limit diagnostic."
+}

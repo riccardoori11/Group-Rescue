@@ -1,0 +1,26 @@
+{
+  "contractVersion": 2,
+  "status": "ok",
+  "collection": "savedGroups",
+  "sourcePath": "savedGroups[0]",
+  "windowLifecycle": "unknown",
+  "sourceGroupId": "m1-saved",
+  "metadata": { "title": "M1 synthetic recovery", "color": "grey", "collapsed": true },
+  "sourceColor": "gray",
+  "tabs": [
+    { "sourcePath": "savedGroups[0].tabs[0]", "ordinal": 0, "url": "http://127.0.0.1:43119/duplicate", "title": "Duplicate first", "eligibility": "http-https", "sourceContext": "default" },
+    { "sourcePath": "savedGroups[0].tabs[1]", "ordinal": 1, "url": "http://127.0.0.1:43119/unselected", "title": "Unselected valid", "eligibility": "http-https", "sourceContext": "default" },
+    { "sourcePath": "savedGroups[0].tabs[2]", "ordinal": 2, "url": "http://127.0.0.1:43119/middle", "title": "Selected middle", "eligibility": "http-https", "sourceContext": "default" },
+    { "sourcePath": "savedGroups[0].tabs[3]", "ordinal": 3, "url": "http://127.0.0.1:43119/duplicate", "title": "Duplicate second", "eligibility": "http-https", "sourceContext": "default" },
+    { "sourcePath": "savedGroups[0].tabs[4]", "ordinal": 4, "url": "about:config", "title": "Unsupported current", "eligibility": "unsupported-url", "sourceContext": "default" }
+  ],
+  "selectionClickOrdinals": [3, 0, 2],
+  "selectedSourceOrdinals": [0, 2, 3],
+  "selectedUrls": ["http://127.0.0.1:43119/duplicate", "http://127.0.0.1:43119/middle", "http://127.0.0.1:43119/duplicate"],
+  "neverOpenUrls": ["http://127.0.0.1:43119/history-old", "http://127.0.0.1:43119/history-forward", "http://127.0.0.1:43119/unselected", "http://127.0.0.1:43119/safe-history", "about:config"],
+  "diagnostics": {
+    "requireUnsupportedTabDiagnostic": true,
+    "requireApplicationAuthoredMessages": true,
+    "codes": "Implementation-defined; assert classification, structural path and accounting, not invented codes."
+  }
+}

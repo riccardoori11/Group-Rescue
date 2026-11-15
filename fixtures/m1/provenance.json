@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "origin": "firefox-generated-sanitized",
+  "scenario": "M1 saved native group; five occurrences, selected subset 0/2/3",
+  "browser": {
+    "version": "147.0.4",
+    "buildId": "20260213221455",
+    "os": "Linux",
+    "abi": "x86_64-gcc3",
+    "source": "https://hg.mozilla.org/releases/mozilla-release/rev/fc43c97c72749b9e222d68e0d37e7c696ae933e2"
+  },
+  "hostPlatform": "Linux-6.18.12-200.fc43.x86_64-x86_64-with-glibc2.42",
+  "preferences": {
+    "browser.shell.checkDefaultBrowser": false,
+    "browser.startup.page": 0,
+    "browser.startup.homepage": "about:blank",
+    "browser.startup.homepage_override.mstone": "ignore",
+    "browser.sessionstore.restore_on_demand": true,
+    "browser.sessionstore.encryption.enabled": false,
+    "browser.tabs.groups.enabled": true,
+    "datareporting.policy.dataSubmissionEnabled": false,
+    "toolkit.telemetry.enabled": false,
+    "app.update.auto": false
+  },
+  "command": "python3 tests/fixtures/capture-saved-group.py --output /tmp/group-rescue-m1-capture",
+  "generatorSha256": {
+    "capture-saved-group.py": "1ede2cd6fa9793e45b86faa6edae8fff70eb443e1c911e89f54082d7e8f5704e",
+    "capture-saved-group.js": "d8fe30c6bb21ed12a3615f98e478e85fbd37092269ed22f0f9f498b74c6e6508",
+    "m1-scenario.json": "0b984b91a38b354699b7c7e2f2bf1bbd82a9ebd1e5c2fa823510b74bb04f2d73"
+  },
+  "rawCaptureSha256": "b46527faf7485785690c9445ad8ee5449cc70bada5ed8cf35cca5748b42c3d6a",
+  "rawCapturePersisted": false,
+  "sanitization": "Allowlist version, saved group metadata and history url/title/index; normalize group IDs; omit windows, cookies, storage, forms, principals, timestamps, paths and images. Recompress with Firefox IOUtils.writeJSON(compress:true).",
+  "nativeHistoryVerified": true,
+  "firefoxRoundtripVerified": true,
+  "files": {
+    "saved-group.json": {
+      "sha256": "9f00766e6b416a9d0114ace42a78a7adcd349d74dbacf19e437b63749378584b",
+      "bytes": 2251
+    },
+    "saved-group.jsonlz4": {
+      "sha256": "4e9622ece013c3b1067b2d9f40ec7bd81fcada15e4f2767c9de6bde6139d7398",
+      "bytes": 477
+    }
+  },
+  "evidenceBoundary": "Native fixture capture only; no production importer, restoration, isolation or network-loading test."
+}

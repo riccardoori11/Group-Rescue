@@ -1,0 +1,651 @@
+{
+  "capabilities": {
+    "sessionId": "bb779234-8865-49df-a4f2-6cf47cd4e963",
+    "capabilities": {
+      "acceptInsecureCerts": false,
+      "browserName": "firefox",
+      "browserVersion": "147.0.4",
+      "platformName": "linux",
+      "setWindowRect": true,
+      "unhandledPromptBehavior": "dismiss and notify",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:147.0) Gecko/20100101 Firefox/147.0",
+      "moz:buildID": "20260213221455",
+      "moz:headless": true,
+      "moz:platformVersion": "6.18.12-200.fc43.x86_64",
+      "moz:processID": 418083,
+      "moz:profile": "/tmp/group-rescue-controller-kfrhkq1_/profile",
+      "moz:shutdownTimeout": 60000,
+      "pageLoadStrategy": "normal",
+      "timeouts": {
+        "implicit": 0,
+        "pageLoad": 300000,
+        "script": 30000
+      },
+      "strictFileInteractability": false,
+      "moz:accessibilityChecks": false,
+      "moz:webdriverClick": true,
+      "moz:windowless": false,
+      "proxy": {}
+    }
+  },
+  "install": {
+    "value": {
+      "id": "controller-smoke@example.invalid"
+    }
+  },
+  "result": {
+    "started": 1794602189580,
+    "cases": [
+      {
+        "name": "success",
+        "result": {
+          "operationId": "f94910b0-f5eb-474b-8a8f-502fc63c8d2d",
+          "planId": "f2413034-723a-477e-9271-34ddb82436d0",
+          "revision": 41,
+          "stage": "settled",
+          "status": "complete",
+          "grouping": "applied",
+          "metadata": {
+            "title": "applied",
+            "color": "applied",
+            "collapsed": "applied"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 5
+            },
+            {
+              "key": "t-1",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 6
+            },
+            {
+              "key": "t-2",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 7
+            }
+          ],
+          "diagnostics": [],
+          "destination": {
+            "id": 38,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 3,
+            "ownership": "owned"
+          },
+          "group": {
+            "id": 1794602189936023,
+            "ownership": "owned"
+          }
+        },
+        "tabs": [
+          {
+            "id": 3,
+            "windowId": 38,
+            "index": 0,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 5,
+            "windowId": 38,
+            "index": 1,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602189936023,
+            "discarded": true
+          },
+          {
+            "id": 6,
+            "windowId": 38,
+            "index": 2,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602189936023,
+            "discarded": true
+          },
+          {
+            "id": 7,
+            "windowId": 38,
+            "index": 3,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602189936023,
+            "discarded": true
+          }
+        ],
+        "group": {
+          "collapsed": true,
+          "color": "purple",
+          "id": 1794602189936023,
+          "title": "Controller smoke",
+          "windowId": 38
+        },
+        "sentinelBefore": [
+          {
+            "id": 2,
+            "windowId": 26,
+            "index": 0,
+            "pinned": true,
+            "active": false,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 1,
+            "windowId": 26,
+            "index": 1,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          }
+        ],
+        "sentinelAfter": [
+          {
+            "id": 2,
+            "windowId": 26,
+            "index": 0,
+            "pinned": true,
+            "active": false,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 1,
+            "windowId": 26,
+            "index": 1,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          }
+        ]
+      },
+      {
+        "name": "failed-middle-retry",
+        "first": {
+          "operationId": "8ee9621d-f6e4-4f19-8bb3-9eb81c5bef98",
+          "planId": "86338c8b-54c4-4ebe-b66a-fdf9ae680197",
+          "revision": 41,
+          "stage": "settled",
+          "status": "partial",
+          "grouping": "applied",
+          "metadata": {
+            "title": "applied",
+            "color": "applied",
+            "collapsed": "applied"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 9
+            },
+            {
+              "key": "t-1",
+              "creation": "failed",
+              "presence": "not-created",
+              "grouping": "pending",
+              "retryableCreation": true,
+              "diagnostics": [
+                {
+                  "code": "tab-create-rejected",
+                  "severity": "warning",
+                  "sourcePath": "restore",
+                  "message": "Tab creation was rejected; its effects require reconciliation."
+                }
+              ]
+            },
+            {
+              "key": "t-2",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 10
+            }
+          ],
+          "diagnostics": [],
+          "destination": {
+            "id": 48,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 8,
+            "ownership": "owned"
+          },
+          "group": {
+            "id": 1794602190683077,
+            "ownership": "owned"
+          }
+        },
+        "before": [
+          {
+            "id": 8,
+            "windowId": 48,
+            "index": 0,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 9,
+            "windowId": 48,
+            "index": 1,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602190683077,
+            "discarded": true
+          },
+          {
+            "id": 10,
+            "windowId": 48,
+            "index": 2,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602190683077,
+            "discarded": true
+          }
+        ],
+        "second": {
+          "operationId": "8ee9621d-f6e4-4f19-8bb3-9eb81c5bef98",
+          "planId": "86338c8b-54c4-4ebe-b66a-fdf9ae680197",
+          "revision": 57,
+          "stage": "settled",
+          "status": "complete",
+          "grouping": "applied",
+          "metadata": {
+            "title": "applied",
+            "color": "applied",
+            "collapsed": "applied"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 9
+            },
+            {
+              "key": "t-1",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [
+                {
+                  "code": "tab-create-rejected",
+                  "severity": "warning",
+                  "sourcePath": "restore",
+                  "message": "Tab creation was rejected; its effects require reconciliation."
+                }
+              ],
+              "browserTabId": 11
+            },
+            {
+              "key": "t-2",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "grouped",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 10
+            }
+          ],
+          "diagnostics": [],
+          "destination": {
+            "id": 48,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 8,
+            "ownership": "owned"
+          },
+          "group": {
+            "id": 1794602190683077,
+            "ownership": "owned"
+          }
+        },
+        "after": [
+          {
+            "id": 8,
+            "windowId": 48,
+            "index": 0,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 9,
+            "windowId": 48,
+            "index": 1,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602190683077,
+            "discarded": true
+          },
+          {
+            "id": 11,
+            "windowId": 48,
+            "index": 2,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602190683077,
+            "discarded": true
+          },
+          {
+            "id": 10,
+            "windowId": 48,
+            "index": 3,
+            "pinned": false,
+            "active": false,
+            "groupId": 1794602190683077,
+            "discarded": true
+          }
+        ],
+        "creates": 4
+      },
+      {
+        "name": "anchor-loss",
+        "result": {
+          "operationId": "515f929e-ccc2-4b10-a493-e6b63f1aecab",
+          "planId": "7d72af99-9e63-43a0-b13e-4dcddbfcea8f",
+          "revision": 13,
+          "stage": "settled",
+          "status": "conflicted",
+          "grouping": "pending",
+          "metadata": {
+            "title": "pending",
+            "color": "pending",
+            "collapsed": "pending"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "pending",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 13
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "anchor-lost",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "A tracked browser object was removed or moved; it will not be reclaimed."
+            },
+            {
+              "code": "tab-changed",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "A recovered tab was activated or pinned during recovery."
+            }
+          ],
+          "destination": {
+            "id": 58,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 12,
+            "ownership": "lost"
+          }
+        },
+        "last": {
+          "operationId": "515f929e-ccc2-4b10-a493-e6b63f1aecab",
+          "planId": "7d72af99-9e63-43a0-b13e-4dcddbfcea8f",
+          "revision": 13,
+          "stage": "settled",
+          "status": "conflicted",
+          "grouping": "pending",
+          "metadata": {
+            "title": "pending",
+            "color": "pending",
+            "collapsed": "pending"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "owned",
+              "grouping": "pending",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 13
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "anchor-lost",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "A tracked browser object was removed or moved; it will not be reclaimed."
+            },
+            {
+              "code": "tab-changed",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "A recovered tab was activated or pinned during recovery."
+            }
+          ],
+          "destination": {
+            "id": 58,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 12,
+            "ownership": "lost"
+          }
+        },
+        "tabs": [
+          {
+            "id": 13,
+            "windowId": 58,
+            "index": 0,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          }
+        ]
+      },
+      {
+        "name": "query-mutation-race",
+        "result": {
+          "operationId": "6e432b84-e8d7-4cfa-bee5-7925a698af5d",
+          "planId": "f1d01bfd-eba7-4bab-adfd-fe735be084d2",
+          "revision": 19,
+          "stage": "settled",
+          "status": "conflicted",
+          "grouping": "failed",
+          "metadata": {
+            "title": "pending",
+            "color": "pending",
+            "collapsed": "pending"
+          },
+          "cancellation": {
+            "requested": false
+          },
+          "outcomes": [
+            {
+              "key": "t-0",
+              "creation": "created",
+              "presence": "moved",
+              "grouping": "failed",
+              "retryableCreation": false,
+              "diagnostics": [],
+              "browserTabId": 15
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "tab-moved",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "A tracked browser object was removed or moved; it will not be reclaimed."
+            },
+            {
+              "code": "foreign-group-member",
+              "severity": "warning",
+              "sourcePath": "restore",
+              "message": "The native group contains a tab not owned by this operation."
+            }
+          ],
+          "destination": {
+            "id": 70,
+            "ownership": "owned"
+          },
+          "anchor": {
+            "id": 14,
+            "ownership": "owned"
+          },
+          "group": {
+            "id": 1794602191113035,
+            "ownership": "owned"
+          }
+        },
+        "moved": 15,
+        "sentinelBefore": [
+          {
+            "id": 2,
+            "windowId": 26,
+            "index": 0,
+            "pinned": true,
+            "active": false,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 1,
+            "windowId": 26,
+            "index": 1,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          }
+        ],
+        "sentinelAfter": [
+          {
+            "id": 2,
+            "windowId": 26,
+            "index": 0,
+            "pinned": true,
+            "active": false,
+            "groupId": -1,
+            "discarded": false
+          },
+          {
+            "id": 1,
+            "windowId": 26,
+            "index": 1,
+            "pinned": false,
+            "active": true,
+            "groupId": -1,
+            "discarded": false
+          }
+        ],
+        "movedTab": {
+          "id": 15,
+          "windowId": 70,
+          "index": 1,
+          "pinned": false,
+          "active": false,
+          "groupId": 1794602191113035,
+          "discarded": true
+        },
+        "acceptance": "Unresolved: native grouping can reclaim a tab after the final query. Detection cannot undo issued effects."
+      }
+    ]
+  },
+  "networkRequests": [
+    {
+      "path": "/anchor-loss/0",
+      "at": 1794602190.928637
+    },
+    {
+      "path": "/favicon.ico",
+      "at": 1794602190.9696345
+    }
+  ],
+  "manifest": {
+    "manifest_version": 2,
+    "name": "Group Rescue controller smoke",
+    "version": "0.0.1",
+    "permissions": [
+      "tabGroups"
+    ],
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "controller-smoke@example.invalid"
+      }
+    },
+    "background": {
+      "page": "background.html"
+    }
+  },
+  "preferences": {
+    "marionette.port": 60809,
+    "browser.shell.checkDefaultBrowser": false,
+    "browser.startup.page": 0,
+    "browser.startup.homepage": "about:blank",
+    "browser.startup.homepage_override.mstone": "ignore",
+    "browser.sessionstore.restore_on_demand": true,
+    "browser.sessionstore.encryption.enabled": false,
+    "browser.tabs.groups.enabled": true,
+    "datareporting.policy.dataSubmissionEnabled": false,
+    "toolkit.telemetry.enabled": false,
+    "app.update.auto": false
+  },
+  "sourceHashes": {
+    "restore/group-restorer.js": "8a60f82533f06a07fe439259d1a8b6b4598a6b377914d173bcddb1cae5e04eb2",
+    "restore/plan.js": "11ca60ce2f9dc51053491073f90e310d88840edb47d74d74b8511a023814f48f",
+    "restore/index.js": "16ba78cadafa3696828688563f745736d86af0b7958d98f8b7dc35ed36cca739",
+    "restore/firefox-api.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+  }
+}

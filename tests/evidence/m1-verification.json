@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-13T20:35:53.962Z",
+  "node": "v22.22.0",
+  "evidenceBoundary": "Fixture integrity, synchronous parser, Node worker transport and mocked public-API restoration; no packaged-extension recovery browser acceptance.",
+  "missingImplementations": [],
+  "implementations": {
+    "parser": {
+      "available": true,
+      "module": "/home/riccardo/project/.worktrees/session_parser/dist/session/index.js",
+      "gitRevision": "357149e966cd93f91c80f05b1480b4c67816e940",
+      "compiledSha256": {
+        "decode.js": "3ba4abb3a1e0ac30d96e9e4fbc11a56bfa6251b94bc07fc70c9ff628506730d0",
+        "failure.js": "5ce028b047156589b9ea58432f7b96a39d006869df2eefaaf5de43e5b24dba72",
+        "index.js": "ca77f1dd2aa8e5ae26d202114d844016c281da779fac7ba644aa982a4a496ed6",
+        "parse.js": "8cba72ee6a53854ba96853f22627788745a94d032a34d2127dd09fb96bcedabf",
+        "parser.js": "5c058c38c025f62ebc7cab924d5ab6455a15b29db7ee19febf2b6b4659484926",
+        "protocol.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "scan.js": "ad94c905cb1979870c8cbf5f348cd78720cd342c8cfcd210174fa05ed51ec773",
+        "worker.js": "8d9d7cacf54ebd004fa7ccfb4c42ff7a5108d51d718412ab2fe80539cd4ad344"
+      },
+      "sourceSha256": {
+        "decode.ts": "56421b70f96a1e84874df883236afae4c022e3f299544a420cc7f94ca5b08e64",
+        "failure.ts": "9489922c6930af1d1e125c20002c7d77e9aca3ad82fb786ef737fda479ee0704",
+        "index.ts": "919228ac08cf0aa7ad3a51b3435f657597f46cd410e476ce1fd049185f4085ae",
+        "parse.ts": "37810187ab03570d8d097e1ee60b970ae23313414b19f8c7c0fb2174f0db31cb",
+        "parser.ts": "f5a932a64c14adb790e9f25a283b51962b5c28d76715b3204b35d50a40807eb9",
+        "protocol.ts": "acd7cfa9fea0f0397474481dc4ee8cac655de8f06f79d4458a20eeb32810675b",
+        "scan.ts": "598ee098186d47a70a0b74d95c1dcdd3f5b7d73a9985ebb8860d2a3654e9997e",
+        "worker.ts": "9b3a5d94234c58780a9fcd18f92de98172113264737254df7eaf8b80451edbbf"
+      },
+      "contractSha256": {
+        "limits.ts": "6738b7698a4a97538c15badc16bebd76cbf7cca059dbd79b1523aac0ef642718",
+        "recovery.ts": "7cd4ad980610da45a07268ed3d0df70d7f8fe238f92eac20c46098250dc4e3b0"
+      }
+    },
+    "restorer": {
+      "available": true,
+      "module": "/home/riccardo/project/.worktrees/firefox_integrator/dist/restore/index.js",
+      "gitRevision": "506f070207afeaeee9f061e4c921debb1344eb65",
+      "compiledSha256": {
+        "firefox-api.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+        "group-restorer.js": "9c8f64e147c6cb4239422f808738a5007d90d282c282d549bd33de48be538aea",
+        "index.js": "16ba78cadafa3696828688563f745736d86af0b7958d98f8b7dc35ed36cca739",
+        "plan.js": "11ca60ce2f9dc51053491073f90e310d88840edb47d74d74b8511a023814f48f"
+      },
+      "sourceSha256": {
+        "firefox-api.ts": "60cadd36e08212cd12da7654213d8b6e00e83f316c08dc5ab86e6b92561caf4f",
+        "group-restorer.ts": "602fbbdd7dfa77b70bcb718f2b4f222e3447bb13b26472319449abfeebde45bc",
+        "index.ts": "286a956cdb6deb0d4083f19eb04086e04861aaf7be6f16f5ec4078af40661c28",
+        "plan.ts": "ee5138f322afdee209bbb79b4c8de45ef95f2cd0a50093575aaa773b27eb5d45"
+      },
+      "contractSha256": {
+        "limits.ts": "6738b7698a4a97538c15badc16bebd76cbf7cca059dbd79b1523aac0ef642718",
+        "recovery.ts": "7cd4ad980610da45a07268ed3d0df70d7f8fe238f92eac20c46098250dc4e3b0"
+      }
+    }
+  },
+  "results": [
+    {
+      "file": "tests/m1-fixtures.test.mjs",
+      "exitCode": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tests/m1-parser.test.mjs",
+      "exitCode": 0,
+      "tests": 56,
+      "pass": 56,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tests/m1-worker.test.mjs",
+      "exitCode": 0,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "file": "tests/m1-restore.test.mjs",
+      "exitCode": 0,
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "passed": true
+}

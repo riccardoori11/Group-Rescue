@@ -1,0 +1,44 @@
+{
+  "checked": "2026-11-15",
+  "sourceRevision": "5866b3015de8fc803012d8ab800d8c38df1ea5e8",
+  "committedAt": "2026-11-15T04:31:01Z",
+  "evidenceBoundary": "Documentation and downloaded official-source inspection only; no new browser test.",
+  "files": [
+    {
+      "path": "browser/components/extensions/schemas/tabs.json",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/extensions/schemas/tabs.json",
+      "bytes": 75064,
+      "sha256": "cd037d0e4a18ca0d01a5fe5edb6ebeb74699c1b67f771addcac693b6a747e078"
+    },
+    {
+      "path": "browser/components/extensions/schemas/tabGroups.json",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/extensions/schemas/tabGroups.json",
+      "bytes": 6492,
+      "sha256": "e46b0ef1668b81a5b29b99e45f914a5c41410082e8d713af09650ca90111c8ea"
+    },
+    {
+      "path": "browser/components/extensions/schemas/windows.json",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/extensions/schemas/windows.json",
+      "bytes": 19747,
+      "sha256": "1e57c42100f351109f179d84a8680e50cfa48050040a94f74d6a955a49477a47"
+    },
+    {
+      "path": "browser/components/extensions/parent/ext-tabs.js",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/extensions/parent/ext-tabs.js",
+      "bytes": 66059,
+      "sha256": "4d449c49fa5f261bdc718d6b606a6a6c90a3f1af87aaf6b9b240d94253779a79"
+    },
+    {
+      "path": "browser/components/extensions/parent/ext-tabGroups.js",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/extensions/parent/ext-tabGroups.js",
+      "bytes": 9249,
+      "sha256": "a6d776fadb35741941f301dc62c6e5361ff75550dcb372d0ae49f18311adf272"
+    },
+    {
+      "path": "browser/components/tabbrowser/Tabbrowser.sys.mjs",
+      "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/5866b3015de8fc803012d8ab800d8c38df1ea5e8/browser/components/tabbrowser/Tabbrowser.sys.mjs",
+      "bytes": 366062,
+      "sha256": "688c455532593998169f1a95c35f325921e8cf26e66499f6e5dd367de768f8f0"
+    }
+  ]
+}

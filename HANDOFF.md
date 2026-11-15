@@ -1,5 +1,45 @@
 # Group Rescue — safe-stop handoff
 
+## Current resumed checkpoint — 2026-11-15
+
+The user explicitly resumed work; the historical safe-stop instructions below
+were superseded for this continuation. All four specialist app tasks were told.
+Main now integrates reviewed parser04808df, restorerad9c6da and test submission
+3ff0663. Contract-v2 decisions are committed350fa2a. No push/release was performed.
+
+Both original medium security findings are fixed and independently re-reviewed;
+see docs/security-reviews/m1-v2.md for exact source hashes and findings. Required
+sourceContext prevents silent invalid-container fallback; global JSON values,
+members, windows and diagnostics have caps. Independent tests preserve both
+exploits and exact bounds, including500k malformed windows and unknown padding.
+
+Main `npm run check` PASSED after integration: strict typecheck/build,136 M1
+checks(4 fixture+58 parser+10 Node-worker+22 controller+42 security), plus8 probe
+checks, zero skips. Initial sandbox subprocess restrictions caused a failed
+attempt; the full rerun outside that restriction exited0. Log preserved at
+/tmp/group-rescue-main-check-20261115.log. `check` now builds before tests and
+requires implementations so missing modules cannot create false success.
+
+M1 remains INCOMPLETE: actual packaged Firefox worker/CSP loading, full
+backup→preview→selection→restoration, lifecycle/platform coverage and isolation
+remain open. No new browser run during resumed integration. The old actual
+isolationFAIL evidence stays checked in. Current API investigation in
+src/restore/isolation-api-options.md found no complete prevention sequence.
+
+Architect asked the user whether to retain strict isolation as a release blocker
+or explicitly accept a weaker best-effort policy/interaction restriction.
+NO ANSWER RECEIVED at this checkpoint; strict requirement remains in force.
+Do not interpret integration of experimental source as approval for release or
+weaker guarantees. Next action depends on that scope decision for restoration;
+packaging/lifecycle validation remains independently unfinished.
+
+Specialists' local pre-resume handoffs were preserved in /tmp when merging the
+now-tracked main handoff; no artifacts discarded. Tester kept its local handoff
+and generated pycache untracked; pycache is now ignored in main. Source branch
+submissions are complete; always inventory worktrees before continuing.
+
+## Historical safe-stop checkpoint
+
 Checkpoint: 2026-11-13. User requested a safe stop due to usage limits.
 Do not resume implementation automatically. No merges, pushes, installs, resets,
 or discarded changes were performed during shutdown. Specialists were sent explicit

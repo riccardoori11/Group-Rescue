@@ -27,6 +27,7 @@ establish Firefox heap guarantees or compatibility beyond recorded builds.
 | Updated parser and planner implement contract v2 | Reviewed parser04808df and restorerad9c6da |
 | Malformed-context parse-to-plan regressions | Independent security re-review: resolved for reviewed revisions |
 | Structural/diagnostic amplification regressions | Independent security re-review: resolved for reviewed revisions |
+| Main integrated typecheck/build/Node suites | Passed: 136 M1 checks plus 8 probe checks, zero skips |
 | Packaged Firefox module-worker loading/CSP | Not executed |
 | Actual backup → preview → tab selection → native group | Not executed |
 | Page-close/reload and broader browser matrix | Not executed |
@@ -38,8 +39,18 @@ is part of this checkpoint.
 
 The [read-only security re-review](security-reviews/m1-v2.md) records exact hashes,
 11 targeted audit scenarios and independently executed parser/worker/security
-tests. Integration still requires a full check in the assembled main checkout.
-These fixes do not close any of the unexecuted browser gates above.
+tests. The assembled main checkout passed `npm run check` on Node22.22.0 with
+TypeScript7.0.2: fixture4, parser58, worker10, controller22 and security42, plus
+the original6 probe tests and2 known-defect characterizations. Subprocess
+restrictions prevented the first sandboxed run from executing the M1 files;
+the full check was rerun outside that restriction and exited0. No skipped tests
+were counted as passes. Log: `/tmp/group-rescue-main-check-20261115.log`.
+
+Integrated submissions are parser04808df, restorerad9c6da and tests3ff0663.
+The check builds before testing and requires the production modules; test-only
+missing-module skips cannot make the integrated gate pass. These fixes do not
+close any of the unexecuted browser gates above. No new browser test was performed
+in this integration turn; preserved browser results identify historical builds.
 
 ## Isolation finding and scope boundary
 

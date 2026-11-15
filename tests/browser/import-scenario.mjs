@@ -50,6 +50,40 @@ function appForTestPage() {
     check(result.violations.length === 0, 'Packaged worker or UI violated CSP');
     return result;
   }
+  if (action === 'collections') {
+    await waitFor(() => document.querySelectorAll('[data-testid="group-card"]').length === parameters.expected.groups.length
+      && rows().length === parameters.expected.counts.emittedTabs, 'all collection candidates to render');
+    const labels = { savedGroups: 'Saved groups', 'windows.groups': 'Window-associated groups',
+      '_closedWindows.groups': 'Groups in closed-window records', 'windows.closedGroups': 'Closed groups in window records',
+      '_closedWindows.closedGroups': 'Closed groups in closed-window records' };
+    const seen = [];
+    for (const wanted of parameters.expected.groups) {
+      const card = [...document.querySelectorAll('[data-testid="group-card"]')].find(item => item.dataset.groupKey === wanted.key);
+      check(card, `Missing candidate ${wanted.key}`);
+      check(card.querySelector('h3').textContent === wanted.title, `Wrong title for ${wanted.key}`);
+      check(card.textContent.includes(labels[wanted.collection]), `Missing source label for ${wanted.key}`);
+      const visible = [...card.querySelectorAll('[data-testid="tab-row"]')];
+      check(visible.length === wanted.tabs.length, `Wrong tab count for ${wanted.key}`);
+      for (const [index, expectedTab] of wanted.tabs.entries()) {
+        const checkbox = visible[index].querySelector('[data-testid="tab-checkbox"]');
+        check(checkbox.dataset.tabKey === expectedTab.key, `Wrong occurrence key for ${wanted.key}`);
+        check(visible[index].querySelector('.tab-url').textContent === expectedTab.url, `Wrong current URL for ${wanted.key}`);
+        check(checkbox.disabled === (expectedTab.eligibility !== 'http-https'), `Wrong eligibility for ${wanted.key}`);
+      }
+      seen.push({ key: wanted.key, label: labels[wanted.collection], title: wanted.title, tabs: visible.length });
+    }
+    check(required('#restore-button').disabled, 'Multi-collection preview bypassed production gate');
+    check(required('#file-input').files.length === 0, 'Multi-collection import retained FileList');
+    return { candidates: seen, groups: seen.length, emittedTabs: rows().length };
+  }
+  if (action === 'inferred') {
+    await waitFor(() => [...document.querySelectorAll('[data-testid="group-card"]')].some(item => item.dataset.groupKey === parameters.key), 'inferred association candidate');
+    const card = [...document.querySelectorAll('[data-testid="group-card"]')].find(item => item.dataset.groupKey === parameters.key);
+    check(/recovered|reliable|inferred/i.test(card.textContent), 'Missing inferred-provenance label');
+    check(card.querySelectorAll('[data-testid="tab-row"]').length === parameters.tabs, 'Orphan tabs were duplicated or dropped');
+    check(required('#restore-button').disabled, 'Inferred preview bypassed production gate');
+    return { key: parameters.key, tabs: parameters.tabs, text: card.textContent };
+  }
   if (action === 'subset') {
     const desired = new Set(parameters.keys);
     // Each change rerenders the rows, so resolve the current element each time.

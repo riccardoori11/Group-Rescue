@@ -19,14 +19,23 @@ In Firefox:
 5. Inspect groups, search titles/URLs, and change individual selections. Clear
    loaded backup when finished. Reimporting the same file starts a fresh preview.
 
+For a hand-authored synthetic example covering all five collection locations,
+select `/home/riccardo/project/fixtures/collections/session.json`. This additional
+fixture is generated test data, not a Firefox capture.
+
 This follows Mozilla's [temporary installation instructions](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
 The temporary extension is removed when Firefox restarts. Use **Reload** on the
 about:debugging entry after rebuilding. Preserve the compiled directory tree;
 the worker is a local packaged module, not a remote or inline script.
 
-The current adapter reads savedGroups from supported unencrypted Firefox
-sessionrestore-v1 backups. Other collections/layouts are diagnosed explicitly;
-an unsupported layout is not reported as an ordinary empty backup. Filenames
+The adapters read savedGroups and the groups/closedGroups collections in windows
+and _closedWindows from supported unencrypted Firefox sessionrestore-v1 backups.
+Window records do not necessarily describe windows still open at backup time.
+Missing or conflicting definitions produce clearly marked inferred groups where
+valid tab references survive. Direct and embedded tab-state copies are shown as
+separate candidates with warnings; they are not silently combined or deduplicated.
+Unknown layouts are diagnosed explicitly; an unsupported layout is not reported
+as an ordinary empty backup. Filenames
 are not used to infer format, including dated upgrade backups. Imported data
 stays in memory; no raw file is persisted or sent to a server, and preview does
 not load favicons or imported pages. Clearing releases application/UI references,

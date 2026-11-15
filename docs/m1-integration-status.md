@@ -1,4 +1,4 @@
-# M1 integration status — 2026-11-15
+# Implementation status — 2026-11-16
 
 M1 remains incomplete. This checkpoint resumes the 2026-11-13 handoff and records
 security remediation and the distinction between component evidence and acceptance
@@ -24,13 +24,14 @@ establish Firefox heap guarantees or compatibility beyond recorded builds.
 
 | Gate | Status |
 | --- | --- |
-| Updated parser and planner implement contract v2 | Reviewed parser04808df and restorerad9c6da |
+| Native collection adapters / shared contract | All five collections implemented in parser 1cadd93, contract v3; targeted security re-review passed |
 | Malformed-context parse-to-plan regressions | Independent security re-review: resolved for reviewed revisions |
 | Structural/diagnostic amplification regressions | Independent security re-review: resolved for reviewed revisions |
-| Main integrated typecheck/build/Node suites | Passed: 165 checks including 21 application checks, zero skips |
+| Main integrated typecheck/build/Node suites | Passed: 187 checks including 18 collection and 23 application checks, zero skips |
 | Packaged Firefox module-worker loading/CSP | Passed on Firefox 147.0.4 Linux headless, build 20260213221455 |
 | Actual backup → preview → tab selection → native group | Passed in separate disposable test-only recovery clone; normal preview keeps restore disabled |
-| Page-close/reload and broader browser matrix | Not executed |
+| Page-close/reload | Passed 31 bounded lifecycle checks with explicit test-only holds |
+| Broader browser/platform matrix and maximum capacity | Not established beyond recorded Firefox 147.0.4 Linux headless observations |
 | Arbitrary concurrent-user-move isolation | FAILED in recorded controller browser test |
 
 The current architecture owner remains responsible for integration; specialist
@@ -89,7 +90,51 @@ directory; no prior profile or run is required.
 
 This establishes the ordinary integrated recovery proof in a disposable test
 environment. It does not resolve the separately reproduced concurrent-move race,
-enable normal restoration, cover remaining collection adapters, or qualify release.
+enable normal restoration or qualify release. The following section records the
+later collection and lifecycle work.
+
+## Collection and lifecycle follow-up
+
+Contract v3 policy 10f170d and reviewed parser 1cadd93 add all four remaining native
+collection adapters. Direct window states are associated within their own window;
+embedded wrapped copies remain separate, diagnosed candidates. Missing/conflicting
+definitions produce explicitly inferred groups without discarding associated tabs
+or multiplying their copies. Independent normalized group/tab caps supplement
+serialized-input budgets. The UI identifies inferred details and window records.
+See [the adapter policy](collection-adapter-policy.md) and
+[targeted security review](security-reviews/collections-lifecycle.md).
+
+The lifecycle review also found a real same-import progress bug: an older settled
+operation's retained observer could overwrite a newer operation's displayed state.
+Commit d0052c4 adds a per-run token, retaining valid current-settled updates while
+rejecting old-run callbacks. Independent before/after reproductions and persistent
+restore/retry regressions validate the fix.
+
+The assembled `npm run check` passed 187 cases, zero skips: 8 probe, 4 fixture,
+60 parser, 10 Node worker, 22 restore, 42 security, 18 collection and 23 application.
+Log: `/tmp/group-rescue-collections-check-main-20261116.log`. The collection fixture
+is explicitly hand-authored synthetic data; it is not a new Firefox capture.
+
+Actual Firefox 147.0.4 build 20260213221455 Linux headless runs passed:
+
+- [31 document-lifecycle checks](../tests/evidence/document-lifecycle.json): real
+  production import/Clear/reload/reopen; held real worker results; held responses
+  after native window/tab creation has already fulfilled. Created native IDs are
+  retained, reopened pages have fresh empty authority, old commands reject, and
+  no automatic continuation or imported endpoint requests were observed.
+- [18 preview/recovery checks](../tests/evidence/collections-preview.json): all
+  five collection labels, exact occurrences and inferred provenance through the
+  real file input/packaged worker/UI, followed by the archived compressed saved
+  group's selected-subset recovery in the separate test-only clone.
+
+Both reports identify exact browser/package/harness hashes, verified against the
+assembled files. Lifecycle holds exist only in the disposable test clone. The
+first lifecycle harness attempt stopped on a protocol-wrapper parsing error; the
+corrected runner completed all checks without changing product code or assertions.
+The evidence is bounded teardown behavior, not secure erasure, OS worker-shutdown
+proof, crash recovery, or arbitrary concurrent-mutation isolation. Native captures
+for every historical format, additional platforms/builds and maximum-capacity
+benchmarks remain incomplete. Normal restore stays disabled.
 
 ## Isolation finding and scope boundary
 

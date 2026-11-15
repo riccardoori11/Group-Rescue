@@ -1,0 +1,52 @@
+{
+  "version": ["sessionrestore", 1],
+  "savedGroups": [
+    { "id": "shared", "name": "Saved candidate", "color": "purple", "collapsed": false, "tabs": [
+      { "state": { "entries": [{ "url": "https://collections.example.invalid/saved", "title": "Saved current" }], "index": 1 } }
+    ] }
+  ],
+  "windows": [
+    {
+      "groups": [
+        { "id": "shared", "name": "Window A shared", "color": "gray", "collapsed": true },
+        { "id": "other", "name": "Window A other", "color": "blue", "collapsed": false }
+      ],
+      "tabs": [
+        { "entries": [{ "url": "https://collections.example.invalid/ungrouped" }], "index": 1 },
+        { "groupId": "shared", "entries": [
+          { "url": "https://collections.example.invalid/old", "title": "Old" },
+          { "url": "https://collections.example.invalid/duplicate", "title": "Window A current" },
+          { "url": "https://collections.example.invalid/forward", "title": "Forward" }
+        ], "index": 2, "userContextId": 0 },
+        { "groupId": "other", "entries": [{ "url": "https://collections.example.invalid/other", "title": "Other current" }], "index": 1 },
+        { "groupId": "shared", "entries": [{ "url": "https://collections.example.invalid/duplicate", "title": "Container duplicate" }], "index": 1, "userContextId": 7 },
+        { "groupId": "shared", "entries": [
+          { "url": "https://collections.example.invalid/safe-history" },
+          { "url": "javascript:alert(1)", "title": "Unsupported current" }
+        ], "index": 2 }
+      ],
+      "closedGroups": [
+        { "id": "shared", "name": "Closed in window A", "color": "green", "collapsed": false, "tabs": [
+          { "state": { "entries": [{ "url": "https://collections.example.invalid/closed-a", "title": "Closed A first" }], "index": 1 } },
+          { "state": { "entries": [{ "url": "https://collections.example.invalid/closed-a", "title": "Closed A duplicate" }], "index": 1 } }
+        ] }
+      ]
+    },
+    {
+      "groups": [{ "id": "shared", "name": "Window B shared", "color": "orange", "collapsed": false }],
+      "tabs": [{ "groupId": "shared", "entries": [{ "url": "https://collections.example.invalid/window-b", "title": "Window B current" }], "index": 1 }]
+    }
+  ],
+  "_closedWindows": [
+    {
+      "groups": [{ "id": "shared", "name": "Closed window shared", "color": "red", "collapsed": true }],
+      "tabs": [
+        { "groupId": "shared", "entries": [{ "url": "https://collections.example.invalid/closed-window", "title": "Closed window current" }], "index": 1 },
+        { "entries": [{ "url": "https://collections.example.invalid/closed-ungrouped" }], "index": 1 }
+      ],
+      "closedGroups": [{ "id": "shared", "name": "Closed in closed window", "color": "cyan", "collapsed": false, "tabs": [
+        { "state": { "entries": [{ "url": "https://collections.example.invalid/saved", "title": "Separate cross-collection copy" }], "index": 1 } }
+      ] }]
+    }
+  ]
+}

@@ -23,14 +23,19 @@ URLs, and checks native order/metadata/discarded state and sentinel preservation
 Clear must retain created native state; activating the first recovered tab must
 load only its instrumented endpoint in the bounded observation.
 
-Discarded tabs may have neither a browsing context nor a linked panel yet. The
-observer tolerates these absent properties and counts distinct native tab DOM
-objects, native group members and unique public ledger IDs to verify duplicate
-occurrences without activating them. Panel IDs alone are not this identity oracle.
-
 ```sh
 python3 tests/browser/run-import.py --dist /absolute/main-worktree/dist --fixtures /absolute/main-worktree/fixtures/m1 --output /tmp/group-rescue-import-new-run
 ```
+
+After collection-adapter integration, add
+`--collections /absolute/main-worktree/fixtures/collections`. This extra production
+preview stage imports the hand-authored plain JSON fixture through the real file
+input and worker, verifies all five source labels, seven group candidates, ten
+emitted occurrences, exact per-candidate keys/URLs/order, and Clear. A separately
+derived synthetic file removes one definition to verify the explicit inferred
+provenance label and unduplicated orphan tabs. Their origins and hashes are
+recorded as synthetic data, not native captures. The archived compressed fixture
+and its selected-subset restoration stage remain unchanged.
 
 Firefox headless, Python 3 and local sockets are required. Port 43119 is reserved
 for the fixture's exact URLs; a busy port causes failure rather than accidental

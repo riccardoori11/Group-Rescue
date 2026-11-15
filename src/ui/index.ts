@@ -75,7 +75,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   const importHeading = make('h2', '1. Choose a backup copy');
   importHeading.id = 'import-heading';
   const guidance = make('p', 'First copy a backup from your Firefox profile’s sessionstore-backups folder. Select the copy so Firefox can continue managing the original files.');
-  const localNote = make('p', 'Files stay on this device. This preview reads saved groups from supported, unencrypted Firefox backups. Other collections are reported in the import warnings.', 'muted');
+  const localNote = make('p', 'Files stay on this device. This preview reads saved, window-associated and closed groups from supported, unencrypted Firefox backups. Recovered groups with missing or conflicting details are clearly marked.', 'muted');
   const fileLabel = make('label', 'Firefox session backup');
   fileLabel.htmlFor = 'file-input';
   const fileInput = make('input');

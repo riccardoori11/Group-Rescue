@@ -99,8 +99,10 @@ export function corpus() {
       retainedOrdinals: [0, 2, 3, 4], diagnosedPath: 'savedGroups[0].tabs[1]',
     }),
     jsonCase('container-tagged', variant(s => s.savedGroups[0].tabs[2].state.userContextId = 7), 'ok', { containerOrdinal: 2 }),
-    jsonCase('deferred-window-layout-is-not-empty-success', { ...base, windows: [{ groups: [{ id: 'future-window-group' }], tabs: [] }] }, 'unsupported'),
-    jsonCase('saved-plus-deferred-window-layout', variant(s => s.windows = [{ groups: [{ id: 'future-window-group' }], tabs: [] }]), 'partial', { groupCount: 1, tabCount: 5 }),
+    jsonCase('window-definition-with-no-matching-tabs', { ...base, windows: [{ groups: [{ id: 'window-group', name: 'Window group', color: 'blue', collapsed: false }], tabs: [] }] }, 'ok', { groupCount: 1, tabCount: 0 }),
+    jsonCase('saved-plus-window-collection', variant(s => s.windows = [{ groups: [{ id: 'window-group', name: 'Window group', color: 'blue', collapsed: false }], tabs: [] }]), 'ok', { groupCount: 2, tabCount: 5 }),
+    jsonCase('damaged-window-definition-remains-visible', { ...base, windows: [{ groups: [{ id: 'future-window-group' }], tabs: [] }] }, 'partial', { groupCount: 1, tabCount: 0 }),
+    jsonCase('saved-plus-damaged-window-definition', variant(s => s.windows = [{ groups: [{ id: 'future-window-group' }], tabs: [] }]), 'partial', { groupCount: 2, tabCount: 5 }),
     jsonCase('malicious-text-and-keys', JSON.parse(JSON.stringify(variant(s => {
       s.savedGroups[0].name = '<img src="https://m1.example.invalid/icon" onerror="SYNTHETIC_PRIVATE_MARKER">';
       s.savedGroups[0].tabs[0].state.entries[1].title = '<script>SYNTHETIC_PRIVATE_MARKER</script>';

@@ -13,6 +13,9 @@ suite does not establish browser isolation or completion of M1.
 | `integrator-controller-corrected.json` | Native retry fixed; isolation still failed | Delegated corrected controller experiment |
 | `packaged-import-preview.json` | 15 packaged-browser checks passed | Actual permission-free preview with real worker/file input; separate disposable test-only clone restores selected subset; isolation remains blocked |
 | `packaged-import-preview.png` | Screenshot from the same run | Ordinary preview UI with synthetic fixture, default restore gate closed |
+| `collections-verification.json` | 156 component checks, zero skips | Extended parser and all five collection locations, before the integrated application suite |
+| `collections-preview.json` | 18 actual Firefox checks passed | All collection/inferred labels through real preview/worker, plus isolated saved-group subset restoration |
+| `document-lifecycle.json` | 31 actual Firefox checks passed | Clear/reload/close with explicit test-only response holds; created state retained, fresh authority on reopen |
 
 The v2 aggregate report identifies parser commit `04808df` and restorer commit
 `ad9c6da`, plus hashes for compiled modules, TypeScript source, shared contracts,
@@ -46,3 +49,12 @@ with hardcoded paths. They are archival material; use the configurable
 `tests/browser/run-controller.py` for future runs. The current browser harness
 accepts v2 normalized records; its historical reports retain the actual hashes
 of the earlier code that ran.
+
+The collection/lifecycle reports use Firefox147.0.4 build20260213221455 Linux
+headless and record exact package/harness hashes. The multi-collection fixture
+is explicitly synthetic; no new historical-layout native capture is implied.
+Lifecycle native effects were already fulfilled before test wrappers held their
+responses. The observer owns no controller/continuation. These are bounded
+teardown observations, not a claim of parent-side pre-effect cancellation,
+crash-resume, secure erasure or proof of OS worker shutdown. The older isolation
+counterexample remains a blocker, and normal restoration remains disabled.

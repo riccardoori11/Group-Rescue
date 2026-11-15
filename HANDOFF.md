@@ -1,5 +1,54 @@
 # Group Rescue — safe-stop handoff
 
+## Collection/lifecycle checkpoint — 2026-11-16
+
+User authorized continuing from the packaged preview. Shared policy10f170d bumps
+contract to v3 with provenance.inferred and independent emitted group/tab caps.
+Reviewed parser1cadd93 is merged: savedGroups, windows.groups, _closedWindows.groups,
+windows.closedGroups and _closedWindows.closedGroups. Strict per-window IDs,
+actual source paths and stable occurrence keys; inferred groups preserve orphan/
+ambiguous references once, without fanout or arbitrary metadata selection.
+Direct+embedded copies remain separate warned candidates; lifecycle stays unknown.
+Policy: docs/collection-adapter-policy.md. Source audit:
+docs/security-reviews/collections-lifecycle.md (exact final hashes).
+
+Real lifecycle/integrity bug fixed in d0052c4: an old settled operation observer
+could overwrite a newer operation in the same import. src/app/controller.ts now
+guards progress/final/error handlers with a separate run token. Independent
+before/after reproductions and restore/retry regression tests verify it while
+current settled ownership updates remain visible.
+
+Main full check PASSED187, zero skips: probe8, fixture4, parser60, worker10,
+restore22, security42, collections18, application23. Log:
+/tmp/group-rescue-collections-check-main-20261116.log.
+Actual Firefox147.0.4 build20260213221455 Linux headless:
+- document-lifecycle.json:31 checks pass (Clear/reload/close during held real
+  worker results and fulfilled native window/tab responses, fresh authority,
+  retained native IDs, no automatic continuation).
+- collections-preview.json:18 checks pass (all5collections+inferred labels via
+  real file/worker/UI, archived compressed selected-subset restoration in the
+  separate temporary test clone).
+Reports in tests/evidence/ have exact package/harness hashes, verified against
+final files. No active owned Firefox/server process remains. Initial lifecycle
+runner had protocol-wrapper parsing errors; fixed harness, no app workaround or
+weakened assertions. One browser owner at a time is essential; future agents
+produce scripts, architect executes unless a single explicit owner is established.
+
+New collection fixture is HAND-AUTHORED synthetic, not a new native capture.
+Broader historical input/build/platform coverage and max-capacity measurement
+remain unfinished. The strict grouping race remains an actual release blocker;
+normal preview still restoreAllowed:false and permissions[]. No user scope
+waiver, push, signing or publication. Preview instructions now include collections
+fixture and inferred-group behavior. Unrelated untracked tool.md appeared during
+work: deliberately untouched/uncommitted; preserve it.
+
+Specialist tests were integrated by explicit reviewed file copy because the old
+tester branch predates main's app/browser files (avoids add/add conflicts). Worker
+worktrees/artifacts/HANDOFF/cache preserved; no reset/discard. Final tester list:
+4fixtures/collections files, collections.test, M1corpus, runM1, application.test,
+3lifecycle harness files, 3updated import harness files, unit evidence. Existing
+two malformed window corpus inputs retained in addition to new valid cases.
+
 ## Packaged preview checkpoint — 2026-11-15
 
 Later user request authorized continuing implementation. A local preview extension

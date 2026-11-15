@@ -43,6 +43,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dist', type=pathlib.Path, default=ROOT / 'dist')
     parser.add_argument('--fixtures', type=pathlib.Path, default=ROOT / 'fixtures/m1')
+    parser.add_argument('--collections', type=pathlib.Path, help='Optional hand-authored multi-collection fixture directory')
     parser.add_argument('--output', type=pathlib.Path, required=True)
     parser.add_argument('--firefox', default='firefox')
     args = parser.parse_args()
@@ -113,6 +114,22 @@ def main():
         malicious['savedGroups'][0]['tabs'][0]['state']['image'] = 'http://127.0.0.1:43119/remote-icon'
         markup_file = root / 'synthetic-markup.json'
         markup_file.write_text(json.dumps(malicious))
+        collections_expected = None
+        if args.collections:
+            collection_file = (args.collections / 'session.json').resolve()
+            collections_expected = json.loads((args.collections / 'expected.json').read_text())
+            collections_provenance = json.loads((args.collections / 'provenance.json').read_text())
+            if collections_provenance.get('browserCapture') is not False:
+                raise RuntimeError('The optional collection fixture must explicitly identify its synthetic origin')
+            inferred = json.loads(collection_file.read_text())
+            inferred['windows'][0]['groups'] = inferred['windows'][0]['groups'][1:]
+            inferred_file = root / 'synthetic-inferred.json'
+            inferred_file.write_text(json.dumps(inferred))
+            report['collectionFixture'] = {'origin': collections_provenance['origin'], 'browserCapture': False,
+                'sha256': hashlib.sha256(collection_file.read_bytes()).hexdigest(),
+                'expectedSha256': hashlib.sha256((args.collections / 'expected.json').read_bytes()).hexdigest(),
+                'provenanceSha256': hashlib.sha256((args.collections / 'provenance.json').read_bytes()).hexdigest(),
+                'derivedInferredSha256': hashlib.sha256(inferred_file.read_bytes()).hexdigest()}
         with (output / 'firefox.log').open('w') as log:
             process = subprocess.Popen([args.firefox, '--headless', '--no-remote', '--profile', str(profile),
                                         '--marionette', '--remote-allow-system-access', 'about:blank'], stdout=log, stderr=subprocess.STDOUT)
@@ -160,14 +177,14 @@ def main():
                 connection.call('WebDriver:Navigate', {'url': url})
                 scenario('setup')
 
-            def import_file(path):
+            def import_file(path, check_preview=True):
                 context('content')
                 element = connection.call('WebDriver:FindElement', {'using': 'css selector', 'value': '#file-input'})['value']
                 element_id = element.get('element-6066-11e4-a52e-4f735466cecf', element.get('ELEMENT'))
                 if not element_id:
                     raise RuntimeError('File input WebDriver element missing')
                 connection.call('WebDriver:ElementSendKeys', {'id': element_id, 'text': str(path)})
-                return scenario('preview')
+                return scenario('preview') if check_preview else None
 
             context('chrome')
             if pathlib.Path(execute('return PathUtils.profileDir;')).resolve() != profile.resolve():
@@ -190,6 +207,17 @@ def main():
             report['markupPreview'] = import_file(markup_file)
             scenario('markup', {'marker': marker})
             report['productionClear'] = scenario('clear', {'marker': marker})
+            if collections_expected:
+                before_collections = native()
+                import_file(collection_file, check_preview=False)
+                report['collectionsPreview'] = scenario('collections', {'expected': collections_expected})
+                report['checks']['allCollectionLabelsAndOccurrences'] = True
+                report['collectionsClear'] = scenario('clear', {'marker': 'Saved candidate'})
+                import_file(inferred_file, check_preview=False)
+                report['inferredPreview'] = scenario('inferred', {'key': 'windows[0].tabs[1]::inferred-group', 'tabs': 3})
+                report['checks']['inferredProvenanceVisible'] = True
+                report['inferredClear'] = scenario('clear', {'marker': 'Saved candidate'})
+                report['checks']['collectionsPreviewNoBrowserMutation'] = native() == before_collections
             report['checks']['noPreviewRequests'] = len(requests) == 0
             isolated = install(clone)
             navigate(isolated['url'] + 'ui/test-recovery.html')

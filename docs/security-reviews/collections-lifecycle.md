@@ -22,7 +22,7 @@ ad2955073ea3785b800415112afe06ce016551f091bccc721f670e16cabdf908 src/session/ext
 c201be0e51a6c57b0097606078c7a651f2a68d48331bfb6530bc82af1981427d src/session/failure.ts
 a4710a5ce0ed919b4abbd0c434f025660cbdf0d59aa4ec666e1b713ed0110bd9 src/types/recovery.ts (both worktrees)
 368a9d25c80e1b52e2473ca29f5b1ae8639e5f87d5f8d4dbc38e2506895671c1 src/app/controller.ts
-85d2c501bd3b2c4bb73ebbfdeaa020f613baa6fde9e9c366db6f7d0af736ff8d src/ui/index.ts
+b61f6cd19dafb0ef08a1f92f73e0a4271267cc5465e397d5855524449a281abb src/ui/index.ts (final coverage-copy addendum below)
 82bd13a3d5a23c335b70612cc2457b248f873c1d867a8f6652651b9eadf81c2f src/app/main.ts
 e06e1e55fb666e22c172f0bfb8070e91839e786428be770b5b26ef051da0d841 manifest.json
 ```
@@ -146,5 +146,29 @@ The final normalize.ts hash is recorded in the table above. The auditor verified
 this byte-level relationship; no functional source change or repeated test run
 is claimed. Parser verdict applies to this final commit and is unchanged.
 
-Application lifecycle fix remains pinned by controller source hash `368a9d25...`
-until its architect-owned commit is recorded separately.
+Application lifecycle fix is pinned to architect commit `d0052c4`; its committed
+controller source matches the full `368a9d25...` hash recorded above.
+
+## Final UI copy and application commit addendum — 2026-11-16
+
+Independently verified committed `d0052c4:src/app/controller.ts` has SHA256
+`368a9d25c80e1b52e2473ca29f5b1ae8639e5f87d5f8d4dbc38e2506895671c1`,
+exactly matching the tested fix. Main's observed integration HEAD was `93bba36`.
+
+The final UI working source has SHA256
+`b61f6cd19dafb0ef08a1f92f73e0a4271267cc5465e397d5855524449a281abb`.
+Reviewed its complete delta against `ccbb9de`: only coverage guidance copy,
+window-record ordinal text and a fixed inferred-details callout were added.
+All use the existing textContent helper, with fixed attribute/class names; no
+HTML parsing, URL loading or capability changes were introduced. The prior
+review's window/inferred additions were already covered; the coverage-copy
+update adds no security finding. Bootstrap and manifest hashes remain unchanged.
+
+Architect reports additional 187-unit, 31-lifecycle-browser and
+18-expanded-preview-browser passes, with evidence under tests/evidence. These
+are separately executed results, not browser runs or additional unit reruns by
+this auditor, and do not change the source-level scope of this review.
+
+The targeted verdict is unchanged. Strict isolation remains a product blocker;
+normal restoration stays disabled with no requested permissions. No new tests,
+browser runs, source edits or scope relaxation were performed for this addendum.

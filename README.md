@@ -1,7 +1,8 @@
 # Group Rescue
 
 A Firefox extension project for selectively recovering native groups from local
-session backups. The repository contains a bounded saved-group parser, an
+session backups. The repository contains bounded saved, window-associated and
+closed-group parsing, an
 experimental recovery controller, shared contracts and independent test fixtures.
 The local extension preview imports backups and lets you inspect/select tabs.
 Restore is disabled in that build: the demonstrated concurrent-tab-movement
@@ -45,7 +46,7 @@ pinned in `package-lock.json`; the components use no runtime npm dependencies.
 
 The main worktree owns contracts, build setup and integration. Specialist worktrees
 live under ignored `.worktrees/`; changes there do not automatically update this
-checkout. Merge the shared baseline before implementing against contract v2.
+checkout. Merge the shared baseline before implementing against contract v3.
 
 The existing JavaScript probe and its mock tests are experimental. Known-defect
 characterizations intentionally describe unsafe probe behavior; passing them is

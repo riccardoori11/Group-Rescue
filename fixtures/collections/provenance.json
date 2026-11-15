@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "origin": "hand-authored synthetic unit fixture",
+  "browserCapture": false,
+  "contractVersion": 3,
+  "policyRevision": "10f170d",
+  "scenario": "All five native collection locations, exact same-window associations and independent repeated IDs/URLs; no cross-collection deduplication.",
+  "privateData": "None. Reserved example.invalid URLs, invented titles and IDs only.",
+  "expectedResults": "Authored independently of parser output; checked serialized counts are recorded in expected.json.",
+  "files": {
+    "session.json": {
+      "sha256": "5fe7afac157e1547133fcb96aacb37d1d5164db946759ce7fa7240c561cd5acf",
+      "bytes": 2946
+    },
+    "expected.json": {
+      "sha256": "b8b0677e1d992a95b8466fa246bf9a2c91d2ee01ade6d8115c785e0d39f0edab",
+      "bytes": 4293
+    }
+  },
+  "evidenceBoundary": "Unit fixture only, no historical layout/build compatibility or new Firefox capture claimed."
+}

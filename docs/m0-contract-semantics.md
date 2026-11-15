@@ -1,5 +1,9 @@
 # Shared contract semantics and M0 decisions
 
+Contract v3 additionally defines inferred group provenance and independent
+normalized-output limits in the [collection adapter policy](collection-adapter-policy.md).
+The context, cancellation and retry safeguards below remain in force.
+
 These requirements govern future implementations of `src/types/recovery.ts`.
 Type declarations do not enforce runtime validation, freezing or browser safety.
 

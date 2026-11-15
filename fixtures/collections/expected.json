@@ -1,0 +1,31 @@
+{
+  "contractVersion": 3,
+  "status": "ok",
+  "counts": { "groups": 7, "serializedTabs": 12, "emittedTabs": 10, "historyEntries": 15, "windows": 3 },
+  "groups": [
+    { "key": "savedGroups[0]", "collection": "savedGroups", "sourcePath": "savedGroups[0]", "title": "Saved candidate", "color": "purple", "collapsed": false, "tabs": [
+      { "key": "savedGroups[0].tabs[0]", "sourcePath": "savedGroups[0].tabs[0]", "ordinal": 0, "url": "https://collections.example.invalid/saved", "title": "Saved current", "sourceContext": "default", "eligibility": "http-https" }
+    ] },
+    { "key": "windows[0].groups[0]", "collection": "windows.groups", "sourcePath": "windows[0].groups[0]", "windowOrdinal": 0, "title": "Window A shared", "color": "grey", "collapsed": true, "tabs": [
+      { "key": "windows[0].groups[0]::windows[0].tabs[1]", "sourcePath": "windows[0].tabs[1]", "ordinal": 1, "url": "https://collections.example.invalid/duplicate", "title": "Window A current", "sourceContext": "default", "eligibility": "http-https" },
+      { "key": "windows[0].groups[0]::windows[0].tabs[3]", "sourcePath": "windows[0].tabs[3]", "ordinal": 3, "url": "https://collections.example.invalid/duplicate", "title": "Container duplicate", "sourceContext": "container", "sourceContainerId": 7, "eligibility": "http-https" },
+      { "key": "windows[0].groups[0]::windows[0].tabs[4]", "sourcePath": "windows[0].tabs[4]", "ordinal": 4, "url": "javascript:alert(1)", "title": "Unsupported current", "sourceContext": "default", "eligibility": "unsupported-url" }
+    ] },
+    { "key": "windows[0].groups[1]", "collection": "windows.groups", "sourcePath": "windows[0].groups[1]", "windowOrdinal": 0, "title": "Window A other", "color": "blue", "collapsed": false, "tabs": [
+      { "key": "windows[0].groups[1]::windows[0].tabs[2]", "sourcePath": "windows[0].tabs[2]", "ordinal": 2, "url": "https://collections.example.invalid/other", "title": "Other current", "sourceContext": "default", "eligibility": "http-https" }
+    ] },
+    { "key": "windows[0].closedGroups[0]", "collection": "windows.closedGroups", "sourcePath": "windows[0].closedGroups[0]", "windowOrdinal": 0, "title": "Closed in window A", "color": "green", "collapsed": false, "tabs": [
+      { "key": "windows[0].closedGroups[0].tabs[0]", "sourcePath": "windows[0].closedGroups[0].tabs[0]", "ordinal": 0, "url": "https://collections.example.invalid/closed-a", "title": "Closed A first", "sourceContext": "default", "eligibility": "http-https" },
+      { "key": "windows[0].closedGroups[0].tabs[1]", "sourcePath": "windows[0].closedGroups[0].tabs[1]", "ordinal": 1, "url": "https://collections.example.invalid/closed-a", "title": "Closed A duplicate", "sourceContext": "default", "eligibility": "http-https" }
+    ] },
+    { "key": "windows[1].groups[0]", "collection": "windows.groups", "sourcePath": "windows[1].groups[0]", "windowOrdinal": 1, "title": "Window B shared", "color": "orange", "collapsed": false, "tabs": [
+      { "key": "windows[1].groups[0]::windows[1].tabs[0]", "sourcePath": "windows[1].tabs[0]", "ordinal": 0, "url": "https://collections.example.invalid/window-b", "title": "Window B current", "sourceContext": "default", "eligibility": "http-https" }
+    ] },
+    { "key": "_closedWindows[0].groups[0]", "collection": "_closedWindows.groups", "sourcePath": "_closedWindows[0].groups[0]", "windowOrdinal": 0, "title": "Closed window shared", "color": "red", "collapsed": true, "tabs": [
+      { "key": "_closedWindows[0].groups[0]::_closedWindows[0].tabs[0]", "sourcePath": "_closedWindows[0].tabs[0]", "ordinal": 0, "url": "https://collections.example.invalid/closed-window", "title": "Closed window current", "sourceContext": "default", "eligibility": "http-https" }
+    ] },
+    { "key": "_closedWindows[0].closedGroups[0]", "collection": "_closedWindows.closedGroups", "sourcePath": "_closedWindows[0].closedGroups[0]", "windowOrdinal": 0, "title": "Closed in closed window", "color": "cyan", "collapsed": false, "tabs": [
+      { "key": "_closedWindows[0].closedGroups[0].tabs[0]", "sourcePath": "_closedWindows[0].closedGroups[0].tabs[0]", "ordinal": 0, "url": "https://collections.example.invalid/saved", "title": "Separate cross-collection copy", "sourceContext": "default", "eligibility": "http-https" }
+    ] }
+  ]
+}

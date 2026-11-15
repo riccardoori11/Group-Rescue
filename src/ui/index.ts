@@ -242,9 +242,12 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       heading.append(groupLabel);
       groupHeader.append(radio, heading);
       const available = group.tabs.filter(eligible).length;
-      const metadata = make('p', `${collectionNames[group.provenance.collection]} · ${group.tabs.length} tabs · ${available} available · ${group.tabs.length - available} unavailable`, 'muted compact');
+      const windowRecord = group.provenance.windowOrdinal === undefined ? '' : ` · Window record ${group.provenance.windowOrdinal + 1}`;
+      const metadata = make('p', `${collectionNames[group.provenance.collection]}${windowRecord} · ${group.tabs.length} tabs · ${available} available · ${group.tabs.length - available} unavailable`, 'muted compact');
       const appearance = make('p', `Color: ${group.color ?? group.sourceColor ?? 'unspecified'} · ${group.collapsed === true ? 'Originally collapsed' : group.collapsed === false ? 'Originally expanded' : 'Collapse state unavailable'}`, 'muted compact');
       card.append(groupHeader, metadata, appearance);
+      if (group.provenance.inferred) card.append(make('p',
+        'Recovered without reliable group details. The tab references were preserved; the original name, color or collapse state may be unavailable.', 'callout'));
       const groupWarnings = diagnostics(group.diagnostics, 'Group warnings');
       if (groupWarnings) card.append(groupWarnings);
       const controls = make('div', undefined, 'actions compact');

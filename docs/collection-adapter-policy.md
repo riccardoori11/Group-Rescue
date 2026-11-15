@@ -21,6 +21,16 @@ and original zero-based window ordinal; its import-local key is
 Current history, invalid contexts, duplicates and unsupported URLs follow the
 same rules for every adapter. Preserve source order and visible invalid records.
 
+Hydrated group records can contain embedded wrapped tabs under either windows
+or _closedWindows, as evidenced by native closed-window serialization transitions.
+If both matching direct window tabs and nonempty embedded tabs exist, keep them
+as separate candidates rather than concatenate or assume equality. The direct
+candidate keeps groupPath as key; the wrapped candidate uses groupPath::wrapped.
+Both retain the actual groupPath provenance and explicit alternate-source
+diagnostics. Wrapped-only candidates keep the ordinary groupPath key. A malformed
+embedded source is diagnosed; never substitute a convenient direct URL through
+an invalid wrapped state.
+
 ## Missing or conflicting group definitions
 
 Never choose the first or last duplicate group definition silently. For an exact

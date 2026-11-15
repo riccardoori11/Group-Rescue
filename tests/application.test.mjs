@@ -274,3 +274,49 @@ test('application: parser and restorer failures use safe notices rather than raw
   assert.equal(restore.app.getState().phase, 'preview'); assert.ok(restore.app.getState().notice);
   assert.doesNotMatch(JSON.stringify(restore.app.getState()), /SYNTHETIC_PRIVATE_MARKER/);
 });
+
+test('application: progress retained by an old operation cannot replace a newer attempt in the same import', { timeout: 5_000 }, async () => {
+  const entered = deferred(), result = deferred();
+  let attempts = 0;
+  const { app, calls } = setup({ restoreAllowed: true, restore(_planId, options) {
+    if (++attempts === 1) return snapshot({ operationId: 'old-operation', status: 'complete' });
+    options.onProgress(snapshot({ operationId: 'new-operation', stage: 'window', status: 'running' }));
+    entered.resolve(); return result.promise;
+  } });
+  await app.importFile(file('same-import.json')); await app.restore(selection());
+  const oldProgress = calls.find(call => call.name === 'restore').options.onProgress;
+  const running = app.restore(selection()); await entered.promise;
+  oldProgress(snapshot({ operationId: 'old-operation', revision: 20, status: 'conflicted' }));
+  try {
+    assert.equal(app.getState().phase, 'restoring');
+    assert.equal(app.getState().operation.operationId, 'new-operation');
+    assert.equal(app.getState().operation.status, 'running');
+  } finally {
+    result.resolve(snapshot({ operationId: 'new-operation', status: 'complete' }));
+    await running;
+  }
+});
+
+test('application: retry revokes the previous observer while retaining the current settled observer', { timeout: 5_000 }, async () => {
+  const entered = deferred(), result = deferred();
+  const { app, calls } = setup({ restoreAllowed: true, retry(_request, options) {
+    options.onProgress(snapshot({ revision: 5, status: 'running', stage: 'creating' }));
+    entered.resolve(); return result.promise;
+  } });
+  await app.importFile(file('same-import-retry.json')); await app.restore(selection());
+  const oldProgress = calls.find(call => call.name === 'restore').options.onProgress;
+  const retrying = app.retry(); await entered.promise;
+  oldProgress(snapshot({ revision: 100, status: 'conflicted' }));
+  try {
+    assert.equal(app.getState().phase, 'restoring');
+    assert.equal(app.getState().operation.status, 'running');
+    assert.equal(app.getState().operation.revision, 5);
+  } finally {
+    result.resolve(snapshot({ revision: 6 })); await retrying;
+  }
+  const currentProgress = calls.find(call => call.name === 'retry').options.onProgress;
+  currentProgress(snapshot({ revision: 7, status: 'conflicted' }));
+  assert.equal(app.getState().phase, 'preview');
+  assert.equal(app.getState().operation.status, 'conflicted');
+  assert.equal(app.getState().operation.revision, 7);
+});

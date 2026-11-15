@@ -26,6 +26,7 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
   const restoreAllowed = options.restoreAllowed === true;
   let state: RecoveryViewState = freeze({ phase: 'empty', restoreAllowed });
   let generation = 0;
+  let runGeneration = 0;
   let parsing: AbortController | undefined;
   let restoring: AbortController | undefined;
   let restoreWork: Promise<void> | undefined;
@@ -39,23 +40,26 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
   }
   function notice(message: string): void { publish({ ...state, notice: message }); }
 
-  function operation(snapshot: RestoreSnapshot, token: number): void {
-    if (token !== generation || state.phase === 'clearing') return;
+  function operation(snapshot: RestoreSnapshot, token: number, attempt: number): void {
+    if (token !== generation || attempt !== runGeneration || state.phase === 'clearing') return;
     publish({ ...state, operation: snapshot });
   }
 
-  function run(action: (signal: AbortSignal, token: number) => Promise<RestoreSnapshot>): Promise<void> {
+  function run(action: (signal: AbortSignal, onProgress: (snapshot: RestoreSnapshot) => void) => Promise<RestoreSnapshot>): Promise<void> {
     const token = generation;
+    // Settled controllers retain observers for ownership changes. A new command
+    // in the same import must revoke the previous command's view authority too.
+    const attempt = ++runGeneration;
     const abort = new AbortController();
     restoring = abort;
     // Acquire the page-level gate before observers can reenter a command.
     const work = Promise.resolve().then(async () => {
       try {
         if (token !== generation) return;
-        const result = await action(abort.signal, token);
-        if (token === generation) publish({ ...state, phase: 'preview', operation: result });
+        const result = await action(abort.signal, snapshot => operation(snapshot, token, attempt));
+        if (token === generation && attempt === runGeneration) publish({ ...state, phase: 'preview', operation: result });
       } catch {
-        if (token === generation) publish({ ...state, phase: 'preview',
+        if (token === generation && attempt === runGeneration) publish({ ...state, phase: 'preview',
           notice: 'Recovery could not continue. Created browser tabs are retained; inspect the reported result before trying again.' });
       } finally {
         if (restoring === abort) restoring = undefined;
@@ -110,8 +114,7 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
       } catch { notice('The selection could not be prepared. Clear the backup and import it again.'); return; }
       if (prepared.status === 'invalid') { notice(prepared.diagnostics[0]?.message ?? 'The selected tabs cannot be restored.'); return; }
       const planId = prepared.plan.planId;
-      return run((signal, token) => options.restorer.restore(planId,
-        { signal, onProgress: snapshot => operation(snapshot, token) }));
+      return run((signal, onProgress) => options.restorer.restore(planId, { signal, onProgress }));
     },
     async retry() {
       if (!restoreAllowed) { notice('Restoration is disabled in this preview build while a Firefox isolation issue is investigated.'); return; }
@@ -123,8 +126,7 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
         notice('This recovery cannot be retried. Its existing browser tabs are retained.'); return;
       }
       const request = { operationId: latest.operationId, expectedRevision: latest.revision };
-      return run((signal, token) => options.restorer.retry(request,
-        { signal, onProgress: snapshot => operation(snapshot, token) }));
+      return run((signal, onProgress) => options.restorer.retry(request, { signal, onProgress }));
     },
     cancel() {
       parsing?.abort();

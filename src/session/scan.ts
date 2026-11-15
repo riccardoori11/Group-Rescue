@@ -14,6 +14,9 @@ export function scanJson(text: string, limits: ParseLimits, checkpoint: () => vo
   let groups = 0;
   let tabs = 0;
   let history = 0;
+  let values = 0;
+  let members = 0;
+  let windows = 0;
   const stack: Frame[] = [];
   const invalid = (): never => { throw new ParseFailure('invalid', 'invalid-json', '$', 'The backup is not valid JSON.'); };
   const whitespace = (): void => {
@@ -43,7 +46,7 @@ export function scanJson(text: string, limits: ParseLimits, checkpoint: () => vo
   const childRole = (parent: Frame): Role => {
     if (parent.kind === 'array') {
       switch (parent.role) {
-        case 'windows': return 'window';
+        case 'windows': if (++windows > limits.maxWindows) limit('max-windows'); return 'window';
         case 'groups': if (++groups > limits.maxGroups) limit('max-groups'); return 'group';
         case 'tabs': if (++tabs > limits.maxTabs) limit('max-tabs'); return 'tab';
         case 'wrapped-tabs': if (++tabs > limits.maxTabs) limit('max-tabs'); return 'wrapped-tab';
@@ -66,6 +69,9 @@ export function scanJson(text: string, limits: ParseLimits, checkpoint: () => vo
   };
   const value = (role: Role): void => {
     whitespace();
+    // Every value consumes capacity, including root, containers, primitives,
+    // and unknown fields. Check before any container/string construction.
+    if (++values > limits.maxJsonValues) limit('max-json-values');
     const char = text[at];
     if (char === '{' || char === '[') {
       if (stack.length + 1 > limits.maxNestingDepth) limit('max-nesting-depth');
@@ -112,6 +118,9 @@ export function scanJson(text: string, limits: ParseLimits, checkpoint: () => vo
     }
     if (frame.kind === 'object' && (frame.state === 'first' || frame.state === 'key')) {
       if (text[at] !== '"') invalid();
+      // Bound decoded keys and duplicate-detection sets before allocation.
+      // Duplicate/escaped member occurrences also consume this global budget.
+      if (++members > limits.maxJsonMembers) limit('max-json-members');
       frame.key = string(true);
       // JSON.parse otherwise silently overwrites duplicate members, potentially
       // losing valid serialized groups/tabs. Reject ambiguity rather than hide it.

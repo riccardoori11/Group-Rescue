@@ -13,7 +13,7 @@ const result = await parser.parseFile(file, DEFAULT_PARSE_LIMITS, controller.sig
 // controller.abort() terminates this invocation's worker.
 ```
 
-`WorkerRecoveryParser(options?: WorkerParserOptions)` implements contract v1
+`WorkerRecoveryParser(options?: WorkerParserOptions)` implements contract v2
 `RecoveryParser`. Each invocation uses a fresh local module worker; it neither
 persists imported bytes nor touches browser windows, tabs, storage or the network.
 `parseFile(file: Blob, limits: ParseLimits, signal?: AbortSignal)` additionally
@@ -48,7 +48,8 @@ No shared contracts, fixtures, tests, UI, restorer or production manifest are
 changed by this parser implementation. The architect must integrate the test
 engineer's committed suite, package the emitted worker, and connect page clear
 and import replacement to abort signals. Restoration must independently validate
-URLs and container consent as specified in contract v1.
+URLs and container consent as specified in contract v2. All consumers must build
+against the same contract revision; v1 limits and normalized tabs are insufficient.
 
 ## Supported data and accounting
 
@@ -67,9 +68,15 @@ URLs and container consent as specified in contract v1.
   normalized into fresh contract records. `gray` maps to `grey`; unknown string
   colors stay in `sourceColor` with a warning. Unknown/private fields, icons,
   form data and non-current history do not cross the boundary.
+- Every tab has explicit `sourceContext`: an absent native container ID or numeric
+  zero means `default`, and a positive safe integer means `container` with that
+  `sourceContainerId`. Explicit malformed IDs and unreadable wrapped state mean
+  `invalid`, never default. Invalid-context tabs have `invalid-context` eligibility
+  even if their current URL is HTTP(S); independently recoverable URL/title are
+  retained. Malformed IDs are not coerced or repaired by generic consent.
 - Only an absent history index selects the final entry. Explicit zero, null,
   fractions, negatives, strings and out-of-range indexes produce visible
-  `invalid-history` tabs. Unsupported/invalid current URLs stay visible; no
+  `invalid-history` tabs when context is valid. Unsupported/invalid current URLs stay visible; no
   earlier history URL is substituted. Runtime URL parsing with exact http:/https:
   protocol checks controls eligibility.
 - Malformed tab candidates remain visible. Non-object group candidates have
@@ -86,6 +93,24 @@ layouts count too; eligibility never reduces counts. Candidate arrays count each
 element even when null or malformed. Duplicate JSON object members are rejected
 as `duplicate-json-member` to avoid silent last-member overwrites. Escaped member
 names are decoded before identifying collections or duplicates.
+
+Contract v2 additionally enforces `maxJsonValues` (every value including root,
+objects, arrays, primitives and unknown fields), `maxJsonMembers` (every object
+member occurrence, before decoding its key or storing it in duplicate-detection
+sets), and `maxWindows` (all elements of root windows/_closedWindows arrays,
+including malformed candidates). These counters are global across the input.
+At the exact boundary the data can still pass; exceeding it returns one safe
+limit diagnostic with no groups. Duplicate/escaped member occurrences consume
+member capacity before duplicate-member rejection.
+
+`maxDiagnostics` is enforced by a single shared diagnostic factory for all
+top-level, group and tab diagnostics, before constructing each diagnostic record.
+Overflow discards all accumulated output and returns `limit-exceeded`, empty
+groups and one replacement `max-diagnostics` diagnostic. Results are never
+silently truncated. The one terminal failure diagnostic replaces earlier output
+and is not appended beyond the configured cap. All four new numerical limits
+are required positive finite safe integers, validated before file reading or
+worker creation along with the original limits.
 
 ## Classification and remaining limitations
 
@@ -134,5 +159,34 @@ and module-worker behavior have not been established by this implementation.
   bytes, completed via the worker bridge in 427 ms; process peak RSS 189,668 KiB.
   Cancellation of a second invocation settled in 12 ms. These single synthetic
   measurements include harness overhead and do not establish browser guarantees.
+
+## Contract v2 security fix verification, 2026-11-15
+
+The two findings against the original v1 implementation were malformed container
+IDs becoming implicitly default and window/diagnostic amplification bypassing
+domain counters. The changes above address both; independent security re-review
+is required before integrated M1 acceptance.
+
+- `npm run check` and `git diff --check`: passed against contract v2.
+- From the test engineer's worktree, with `GROUP_RESCUE_PARSER_MODULE` set to
+  this worktree's `dist/session/index.js`: `node tests/m1-parser.test.mjs`
+  passed 58 tests and `node tests/m1-worker.test.mjs` passed 10 tests.
+  `node tests/m1-security.test.mjs` with both parser and restorer module paths
+  configured passed 40 independent tests, including parser-to-planner context
+  rejection and the 500,000-malformed-window regression.
+- `node /tmp/group-rescue-parser-v2-security-check.mjs`: 53 local targeted
+  scenarios passed. These cover malformed/unreadable contexts, preserving title
+  and URL, exact count boundaries, both window collections, unknown padding
+  arrays/objects, duplicate escaped members, global nested diagnostic overflow,
+  and invalid new budgets rejected before file reading. An instrumented
+  JSON.parse check confirmed no object-graph parsing on structural-limit failures.
+- The original 500,000-null-window construction now produces one safe
+  `max-windows` diagnostic, `limit-exceeded` and no groups before JSON.parse.
+  A mixed case with one root, one group and one tab diagnostic passes at cap 3
+  and becomes a single safe terminal limit result at cap 2.
+
+The old local stop handoff was preserved byte-for-byte at
+`/tmp/group-rescue-parser-resume-dlv1o44e/HANDOFF.md` before merging the architect's
+contract v2 baseline. The repository root now retains the tracked main handoff.
 
 No Firefox browser or packaged-extension test was performed by this parser task.

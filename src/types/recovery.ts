@@ -1,5 +1,5 @@
-/** Contract v1. Raw Firefox state never crosses into restoration. */
-export const RECOVERY_CONTRACT_VERSION = 1 as const;
+/** Contract v2. Raw Firefox state never crosses into restoration. */
+export const RECOVERY_CONTRACT_VERSION = 2 as const;
 
 export type GroupColor =
   | 'grey' | 'blue' | 'red' | 'yellow' | 'green'
@@ -33,7 +33,12 @@ export interface RecoverableTab {
   readonly ordinal: number; // zero-based source order
   readonly title?: string;
   readonly url?: string;
-  readonly eligibility: 'http-https' | 'unsupported-url' | 'missing-url' | 'invalid-history';
+  readonly eligibility: 'http-https' | 'unsupported-url' | 'missing-url' | 'invalid-history' | 'invalid-context';
+  /** Required even for malformed tabs. Invalid/unknown context must not become
+   * default through omission. The planner independently checks this discriminant
+   * and its consistency with sourceContainerId, regardless of URL eligibility.
+   */
+  readonly sourceContext: 'default' | 'container' | 'invalid';
   /** Nonzero IDs require explicit consent to restore in the default context. */
   readonly sourceContainerId?: number;
   readonly diagnostics: readonly Diagnostic[];
@@ -63,6 +68,14 @@ export interface ParseLimits {
   readonly maxGroups: number;
   readonly maxTabs: number;
   readonly maxHistoryEntries: number;
+  /** All JSON values, including root/containers/primitives in unknown fields. */
+  readonly maxJsonValues: number;
+  /** All object member occurrences globally, including unknown/duplicate keys. */
+  readonly maxJsonMembers: number;
+  /** Serialized windows/_closedWindows candidates, including malformed values. */
+  readonly maxWindows: number;
+  /** Total diagnostics across result, groups and tabs; never silently truncate. */
+  readonly maxDiagnostics: number;
   /** Object/array nesting only, with root depth 1. */
   readonly maxNestingDepth: number;
   /** Wall-clock budget from invocation, enforced by the worker supervisor. */
@@ -177,14 +190,22 @@ export interface RestoreOptions {
 }
 
 export interface GroupRestorer {
+  /** Returns a detached readonly snapshot of the latest controller-known state,
+   * including events after settlement. Unknown/cleared IDs return undefined.
+   * Does not mutate browser state or replace retry's ownership reconciliation.
+   */
+  getSnapshot(operationId: string): RestoreSnapshot | undefined;
   /** Pure browser-wise: parses URLs and allows only http:/https:, independent of
-   * parser eligibility. Validates unique keys, consent and order before mutation.
+   * parser eligibility. Rejects invalid/missing/inconsistent sourceContext;
+   * validates unique keys, consent and order before mutation.
    * Stores a defensive frozen copy under an opaque planId; never trusts UI live IDs.
    */
   prepare(request: RestoreRequest): PlanValidationResult;
   /** Consumes a known plan once. Duplicate starts and simultaneous operations reject. */
   restore(planId: string, options?: RestoreOptions): Promise<RestoreSnapshot>;
-  /** Controller-owned ledger is authoritative. Unknown/stale/running requests reject.
+  /** Controller-owned ledger is authoritative. Unknown/stale/running/cancelled
+   * operation requests reject. Cancellation is terminal in contract v1; retain
+   * the last snapshot and never reset its cancellation history for a retry.
    * Uses the same exclusive operation lock as restore. Reconcile first; no mutation
    * of lost/uncertain objects, nor adoption/recreation of moved or deleted tabs.
    */

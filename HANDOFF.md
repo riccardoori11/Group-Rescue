@@ -39,8 +39,16 @@ Medium+ defect. L1 (UI understated race effects) fixed in wording; P1
 P2 (single interference shape in browser evidence) open. Recheck after fixes:
 197/197 and run-import 21/21 (evidence file refreshed).
 
-Still open: the query→group race itself (accepted, disclosed, not tested by the
-interference stage); broader Firefox versions/platforms and native captures;
+Interference coverage (test_engineer, commit 022696e, `run-interference.py`):
+anchor removal, group moved to a sentinel window, recovered tab pinned, plus
+variants. All 5/5 `conflicted`, pre-existing windows unchanged. A 21-run group-move
+timing sweep showed the accepted race actually occurring: the title was written
+onto the already-moved group in 4/21 runs, affecting only the extension's own
+group, still reported `conflicted`. P1 confirmed: anchor navigation goes
+undetected with only `tabGroups` permission (UI says complete; effect stays in
+the recovery window).
+
+Still open: broader Firefox versions/platforms and native captures;
 search CPU bound; security review of the restore-enabled package; release
 prep (release_researcher), signing and AMO listing — none authorized yet.
 

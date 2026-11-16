@@ -86,3 +86,25 @@ describes the preview-only package and is retained unchanged.
 
 `lifecycle-restore-enabled.json`: `run-lifecycle.py` rerun on the final
 restore-enabled package; all checks pass.
+
+## Interference stages through the shipped package (P2, P1)
+
+`interference-restore-enabled.json`: `run-interference.py`, 5 runs x 7 stages, a fresh
+disposable Firefox 147.0.4 (build 20260213221455, Linux headless) per stage, shipped
+package unchanged (hash-checked), real UI click. Every watcher hit its window
+(35/35). Anchor removal, group moved to sentinel-0 (`adoptTabGroup`) and first
+recovered tab pinned all settled `conflicted` with the conflict notice; rows never
+requested read "not attempted (recovery stopped)" at row level; no pre-existing
+tab, group or pin changed (a moved recovered group is the only addition). The pinned
+tab stayed pinned (no later `tabs.group` ran). Anchor navigation to a harness-served
+URL was NOT detected in 5/5 runs (status `complete`, group intact): P1 is confirmed
+for `tabGroups`-only permission. The `-after-title`, `-after-color` and
+`tab-pinned-before-grouping` variants were also detected in 5/5.
+
+`interference-group-move-sweep.json`: 21 runs moving the recovered group 2 to 35 ms
+after it appears. All settled `conflicted`, but in 4/21 (12 and 18 ms delays) the
+group title was written onto the already-moved group in sentinel-0 after the move,
+so the accepted metadata race does occur in Firefox 147. Pre-existing sentinel
+tabs, groups and pinning were unchanged in all runs. Interference is produced by
+the harness; this is a characterization, not a proof of isolation, and says nothing
+about other platforms. See `tests/browser/interference-test-plan.md`.

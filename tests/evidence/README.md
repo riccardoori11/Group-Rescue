@@ -16,6 +16,7 @@ suite does not establish browser isolation or completion of M1.
 | `collections-verification.json` | 156 component checks, zero skips | Extended parser and all five collection locations, before the integrated application suite |
 | `collections-preview.json` | 18 actual Firefox checks passed | All collection/inferred labels through real preview/worker, plus isolated saved-group subset restoration |
 | `document-lifecycle.json` | 31 actual Firefox checks passed | Clear/reload/close with explicit test-only response holds; created state retained, fresh authority on reopen |
+| `preview-capacity.json` | 16 actual Firefox checks passed | Production import at 2,000 groups / 20,000 tabs / 200,000 histories; bounded initial DOM, long-string search, limit rejection and pending cancellation |
 
 The v2 aggregate report identifies parser commit `04808df` and restorer commit
 `ad9c6da`, plus hashes for compiled modules, TypeScript source, shared contracts,
@@ -56,5 +57,32 @@ is explicitly synthetic; no new historical-layout native capture is implied.
 Lifecycle native effects were already fulfilled before test wrappers held their
 responses. The observer owns no controller/continuation. These are bounded
 teardown observations, not a claim of parent-side pre-effect cancellation,
-crash-resume, secure erasure or proof of OS worker shutdown. The older isolation
-counterexample remains a blocker, and normal restoration remains disabled.
+crash-resume, secure erasure or proof of OS worker shutdown. (Superseded: restore
+is now enabled under the 2026-11-16 detect-stop-report decision; see below.)
+
+The capacity report covers final UI/parser changes on the same Firefox build.
+Fixtures are generated plain JSON, not captured or compressed backups. Input,
+package and harness hashes are recorded. Timer gaps describe scheduling for this
+workload only; sampled summed process RSS counts shared pages more than once
+and is not unique memory or a JavaScript heap bound. Native-reader unit evidence
+is separate from the timed browser interruption observations.
+
+## Restore enabled — detect-stop-report (2026-11-16)
+
+`packaged-recovery.json`: `run-import.py` against the shipped package
+(permissions `["tabGroups"]`, gate true), Firefox 147.0.4 build 20260213221455
+Linux headless. 21 checks pass: preview/markup/collections/inferred, ordinary
+recovery (order, duplicates, metadata, discarded until activation, sentinels
+unchanged), and an anchor-removal interference recovery that settled
+`conflicted`, reported never-requested tabs as not attempted, created no
+replacement anchor and left every pre-existing window unchanged. Passed in four
+consecutive runs as the build evolved (not-attempted reporting, then the
+security-review wording fix); this file is from the final package. It does not cover a move inside the
+final-query/native-group window, which remains possible and is disclosed.
+
+`capacity-restore-enabled.json`: `run-capacity.py` rerun on the same package
+after the gate/UI change; all checks pass. The earlier `preview-capacity.json`
+describes the preview-only package and is retained unchanged.
+
+`lifecycle-restore-enabled.json`: `run-lifecycle.py` rerun on the final
+restore-enabled package; all checks pass.

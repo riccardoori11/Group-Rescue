@@ -1,5 +1,185 @@
 # Group Rescue — safe-stop handoff
 
+## Current checkpoint — 2026-11-16, restore enabled (detect-stop-report)
+
+Work moved from Codex to Claude Code. Specialist definitions were ported from
+`codex/agents/*.toml` to `.claude/agents/*.md` (instructions verbatim;
+security_auditor limited to read/search/web tools). `codex/` is untouched.
+
+The user accepted option 1 of the feasibility review: absolute prevention of
+effects on other windows is impossible with public Firefox APIs, so the product
+promise is now **detect interference, stop, report**. Recorded in AGENTS.md
+(Isolation Policy) and src/restore/README.md.
+
+Changes (uncommitted, on top of the capacity checkpoint below):
+- `manifest.json`: name "Group Rescue", permissions `["tabGroups"]`, new
+  description. `scripts/package-extension.mjs` now requires exactly tabGroups.
+- `src/app/main.ts`: `restoreAllowed: true`. Controller default stays closed.
+- `src/ui/index.ts`: the old "preview build" gate became a "Before you recover"
+  notice inside the restore panel disclosing the residual race; conflict copy
+  says a tab moved mid-grouping may have been pulled into the recovery window
+  and nothing is undone automatically; never-requested tabs are labelled
+  "not attempted (recovery stopped)".
+- `src/restore/group-restorer.ts`: rows still pending at settlement get a
+  `tab-not-attempted` diagnostic (contract types unchanged). Regression asserted
+  in `tests/m1-restore.test.mjs` destination/anchor-loss tests.
+- Browser harnesses: `run-import.py`/`import-scenario.mjs` now recover through
+  the shipped package (no clone) and add an anchor-removal interference stage;
+  capacity/lifecycle preconditions updated for the new manifest/gate.
+
+Verification: `npm run check` 197/197 pass. Firefox 147.0.4 headless:
+run-import 21/21 (3 consecutive passes) → `tests/evidence/packaged-recovery.json`;
+run-capacity 16/16 → `tests/evidence/capacity-restore-enabled.json`;
+run-lifecycle passed on the final package → `tests/evidence/lifecycle-restore-enabled.json`.
+README.md, docs/preview-testing.md and docs/m1-integration-status.md updated.
+
+Independent security review: `docs/security-reviews/restore-enabled.md`. No
+Medium+ defect. L1 (UI understated race effects) fixed in wording; P1
+(anchor-navigation detection likely inert without tabs permission) documented;
+P2 (single interference shape in browser evidence) open. Recheck after fixes:
+197/197 and run-import 21/21 (evidence file refreshed).
+
+Still open: the query→group race itself (accepted, disclosed, not tested by the
+interference stage); broader Firefox versions/platforms and native captures;
+search CPU bound; security review of the restore-enabled package; release
+prep (release_researcher), signing and AMO listing — none authorized yet.
+
+## Earlier checkpoint — 2026-11-16, capacity hardening
+
+The user resumed development, asked to set the isolation race aside for now,
+then requested finishing the current work and preparing this handoff. The
+current implementation/verification checkpoint is finished. Stop starting work;
+resume implementation only when the user asks. Specialists were notified to
+stop further edits/runs. No commits, merges, pushes, installs, resets or discarded
+changes occurred during this continuation. Main remains on master at 9594f25.
+
+### Completed in this continuation
+
+- `src/ui/index.ts`: initially show 20 matching groups, up to 100 tabs per group,
+  and 100 entries per diagnostic list. Explicit expansion exposes the remaining
+  records. Search covers all imported records, resets group pagination, and
+  preserves selections/consents. Expansion preserves keyboard focus when the
+  final button disappears, including unavailable tab rows.
+- Display excerpts cap imported titles at 256, URLs at 512 and colors at 64
+  UTF-16 code units, including ellipsis. Full normalized values are unchanged
+  for search/recovery. Explicit UI copy explains shortening. Diagnostic text
+  and ARIA labels are bounded too.
+- Outcome tab lookup is built once per parse result and released on replacement,
+  Clear and disposal; it is no longer rebuilt for every progress event.
+- `src/session/parser.ts`: native Firefox reads use FileReader; cancellation
+  and supervisor deadlines abort pending reads and remove their handlers and
+  abort listeners. Node/custom Blob fallback exists only without FileReader
+  and is explicitly documented as non-abortable.
+- `tests/m1-worker.test.mjs`: nine controlled-reader subcases plus their parent
+  cover success, pre-abort/size rejection, cancellation, deadline, safe failures,
+  saved late callbacks and replacement reads.
+- `tests/browser/run-capacity.py`, `capacity-scenario.mjs`,
+  `capacity-test-plan.md`: reproducible synthetic boundary/hostile inputs,
+  unchanged production file/worker/UI path, timer and sampled RSS observations,
+  exact hashes and disposable-profile cleanup. Generator-only mode is separate
+  from actual-browser evidence.
+- Independent read-only review saved in `docs/security-reviews/capacity.md`.
+  All three resource findings resolved by source inspection except the residual
+  synchronous full-source search cost. Final reviewed source hashes:
+  parser `3f1f6c576798f03650bbf4087ad3befb743538a0d378915570fab2e178a4810f`,
+  UI `0a80e1b28f6dc6fbbf0f35ac274421134fd6165e6db3a942d39e6444a61fe30e`.
+
+### Verification and evidence
+
+`npm run check` PASSED 197 checks, zero skips: probe8, fixture4, parser60,
+worker20, restore22, security42, collections18, application23. Log:
+`/tmp/group-rescue-capacity-check-20261116-02.log`. Initial sandboxed aggregate
+run could not start Node subprocesses; approved execution outside that
+restriction passed. Final small UI focus/excerpt adjustments then passed
+typecheck/build; the actual browser report covers the final package.
+
+Actual Firefox147.0.4 build20260213221455 Linux headless PASSED all16 capacity
+checks. Durable evidence: `tests/evidence/preview-capacity.json`. Original output
+with generated synthetic inputs/logs: `/tmp/group-rescue-capacity-architect-20261116-01`.
+Verified package, harness and reviewed-source hashes against final files.
+
+- 9,774,841-byte plain JSON at 2000 groups / 20000 tabs / 200000 histories:
+  about646ms including harness settling, initial20cards/200rows, max observed
+  25ms-timer gap93ms. Single20000-tab group initially100rows.
+- Pagination/search reached the last undisplayed group/tab without changing
+  selections.150diagnostics initially100, then all150 on expansion.
+- Approximately1MiB each of imported name/title/URL/color produced text nodes
+  <=512characters and ARIA labels <=269characters. Full-source tail searches
+  took2–9ms synchronous dispatch in this sample.
+- Group/tab/history count+1 and File.size32MiB+1 explicitly rejected.
+- Cancel/Clear at50ms while UI reported pending:10500ms observations each with
+  no stale cards/file identity/FileList. Reimport succeeded. No instrumentation
+  claim about exact file-reader/worker start time for these timed interruptions.
+- No synthetic endpoint requests. Production package unchanged. Runner exited0,
+  cleaned owned profile/server; no matching owned Firefox process remained.
+
+Reproduce only if new work needs it, using a NEW output directory:
+`python3 tests/browser/run-capacity.py --dist dist --output /tmp/group-rescue-capacity-next-run`.
+Architect is the sole browser execution owner; specialists prepare scripts.
+
+### Remaining work and architectural decisions
+
+No new confirmed correctness bug or merge conflict remains in this checkpoint.
+Search still lowercases/scans full strings synchronously; the measured workload
+does not establish a general CPU/allocation bound. Repeated explicit expansion
+intentionally grows DOM. Input32MiB/expanded128MiB limits are per import, not
+total browser heap bounds. RSS samples double-count shared pages and can miss
+peaks. Native FileReader abort tests use controlled readers; the real browser
+run exercised ordinary native reads and pending UI interruption separately.
+
+Broader historical/native format captures, other Firefox builds/platforms,
+compressed expansion/maximum-byte workloads and further accessibility testing
+remain unfinished. The archived small-fixture recovery/lifecycle reports were
+not rerun during this checkpoint; their recorded hashes identify older source.
+The new preview-capacity report covers this continuation's changed parser/UI.
+
+The user's instruction to forget isolation for now defers that work; no waiver
+of the original guarantee or instruction to enable production restore was
+inferred. Normal bootstrap remains `restoreAllowed:false`, manifest permissions[].
+No release/signing/publication is authorized. Current restoration prototype and
+previous evidence remain preserved. Continue in TypeScript; C++ would not change
+the Firefox API limitation and no rewrite was requested.
+
+### Uncommitted changes and worktrees
+
+This continuation is deliberately UNCOMMITTED in the main worktree. Modified:
+`HANDOFF.md`, `docs/m1-integration-status.md`, `docs/preview-testing.md`,
+`src/session/README.md`, `src/session/parser.ts`, `src/ui/index.ts`,
+`tests/README.md`, `tests/evidence/README.md`, `tests/m1-worker.test.mjs`.
+New: `docs/security-reviews/capacity.md`, the three `tests/browser/*capacity*`
+files listed above, and `tests/evidence/preview-capacity.json`.
+Unrelated pre-existing untracked `tool.md` is preserved untouched; do not stage
+or delete it automatically. Ignored dist contains the final tested preview.
+
+Worktree HEADs unchanged: main9594f25; integratorad9c6da; frontend7d1fdcf;
+auditor7d1fdcf; parser1cadd93; tester3ff0663. Integrator/frontend/parser worktrees
+are clean. Auditor has its pre-existing untracked HANDOFF.md. Tester's older
+worktree retains the following uncommitted files; they are historical submissions
+already reviewed/copied into main where applicable, not new merge instructions:
+
+```text
+ M tests/helpers/m1-corpus.mjs
+ M tests/run-m1.mjs
+?? HANDOFF.md
+?? fixtures/collections/
+?? tests/application.test.mjs
+?? tests/browser/__pycache__/
+?? tests/browser/import-scenario.mjs
+?? tests/browser/import-test-plan.md
+?? tests/browser/lifecycle-bootstrap.mjs
+?? tests/browser/lifecycle-plan.md
+?? tests/browser/run-import.py
+?? tests/browser/run-lifecycle.py
+?? tests/collections.test.mjs
+?? tests/evidence/collections-verification.json
+?? tests/evidence/lifecycle-browser.json
+?? tests/fixtures/__pycache__/
+```
+
+New delegated work in this continuation was made directly in main with explicit
+non-overlapping ownership. No branch merge is needed to recover these changes.
+Preserve all other worktree files/caches; do not reset or merge old branches blindly.
+
 ## Collection/lifecycle checkpoint — 2026-11-16
 
 User authorized continuing from the packaged preview. Shared policy10f170d bumps

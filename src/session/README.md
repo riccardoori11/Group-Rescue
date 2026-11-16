@@ -10,7 +10,7 @@ const parser = new WorkerRecoveryParser();
 const controller = new AbortController();
 const result = await parser.parseFile(file, DEFAULT_PARSE_LIMITS, controller.signal);
 // Alternatively: parser.parse(bytes, limits, signal).
-// controller.abort() terminates this invocation's worker.
+// controller.abort() aborts this invocation's file read and terminates its worker.
 ```
 
 `WorkerRecoveryParser(options?: WorkerParserOptions)` implements contract v3
@@ -18,7 +18,14 @@ const result = await parser.parseFile(file, DEFAULT_PARSE_LIMITS, controller.sig
 persists imported bytes nor touches browser windows, tabs, storage or the network.
 `parseFile(file: Blob, limits: ParseLimits, signal?: AbortSignal)` additionally
 checks `file.size` before reading and covers reading with the supervisor deadline.
-Blob reading itself is not abortable; a late read result is ignored after settling.
+In Firefox, reading uses native `FileReader`; cancellation and the supervisor
+deadline abort a pending read and release its load/error/abort handlers. Reader
+success and failure also remove handlers and the internal abort listener. The
+supervisor remains authoritative for cancellation/deadline classification.
+Only environments without `FileReader` (Node/custom Blob tests) fall back to
+`Blob.arrayBuffer()`: that fallback cannot abort the underlying read, and a late
+result is ignored after settling. This fallback is not the Firefox resource
+guarantee.
 Byte input is copied to an exact-sized native Uint8Array for transfer; the caller's
 buffer is not detached. Supply the page's cancellation signal when clearing an
 import or beginning a replacement import. Concurrent calls are independent.
@@ -43,7 +50,7 @@ worker/test core; do not call it from production page code. It cannot preempt
 JSON.parse, allocations, or a blocked event loop. Production deadlines are enforced
 by the supervisor from invocation, including reading, worker startup and copying.
 The first observed terminal result remains authoritative, and all terminal paths
-remove listeners/timers and terminate the worker.
+remove listeners/timers, abort any pending native file read, and terminate the worker.
 
 No shared contracts, fixtures, tests, UI, restorer or production manifest are
 changed by this parser submission. The architect must integrate the test engineer's

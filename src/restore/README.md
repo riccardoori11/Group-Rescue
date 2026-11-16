@@ -142,7 +142,15 @@ permission and fresh disposable profiles. The second run verified:
   (including a 500 ms post-success wait). This is bounded local HTTP observation,
   not a universal DNS/network, platform or browser-version guarantee.
 
-**Isolation acceptance is BLOCKED.** The browser test deliberately moved a created
+**Isolation policy: detect-stop-report (accepted 2026-11-16).** Restoration now
+ships enabled with `tabGroups` permission. The residual race below is accepted,
+disclosed in the UI before restoration and in conflict reports, and must not be
+described as prevented. Never-requested tabs at settlement carry a
+`tab-not-attempted` diagnostic so reports distinguish them from failed creates.
+`tests/evidence/packaged-recovery.json` exercises anchor-removal interference
+through the shipped package.
+
+Original finding: the browser test deliberately moved a created
 tab into a sentinel after the final controller query but before the native group
 mutation. Firefox pulled that tab back into the destination. The controller
 retained a moved/conflicted ledger and stopped metadata; it cannot revoke an

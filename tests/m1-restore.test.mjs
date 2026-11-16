@@ -102,6 +102,14 @@ for (const target of ['destination', 'anchor']) {
     assert.notEqual(result.status, 'complete'); assert.equal(result.outcomes.length, 3);
     assert.equal(browser.mutations().length, mutationCount);
     assert.deepEqual(browser.sentinelSnapshot(), browser.initialSentinels);
+    // Detect-stop-report: never-requested tabs are reported as not attempted,
+    // distinct from the created tab, and never become retryable.
+    const notAttempted = row => row.diagnostics.some(item => item.code === 'tab-not-attempted');
+    assert.equal(result.outcomes[0].creation, 'created'); assert.equal(notAttempted(result.outcomes[0]), false);
+    for (const row of result.outcomes.slice(1)) {
+      assert.equal(row.creation, 'failed'); assert.equal(notAttempted(row), true); assert.equal(row.retryableCreation, false);
+    }
+    assert.equal(browser.calls.filter(call => call.name === 'tabs.create').length, 1);
   });
 }
 

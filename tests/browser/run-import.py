@@ -1,8 +1,9 @@
-"""Disposable packaged Firefox import/preview and isolated test-only recovery.
+"""Disposable packaged Firefox import, preview and recovery through the shipped package.
 
-Runs the unmodified preview package first (permissions [], restore gate false),
-then a separate temporary clone with a true bootstrap and tabGroups permission.
-No test bootstrap or user-selectable override is written into the shipped dist.
+Installs the unmodified production dist (permissions [tabGroups], restore gate
+true), exercises import/preview/markup/collections, an ordinary recovery, and a
+deliberate interference recovery that must stop and report (detect-stop-report
+isolation policy, 2026-11-16). No test bootstrap is written into the package.
 """
 import argparse
 import base64
@@ -10,7 +11,6 @@ import hashlib
 import importlib.util
 import json
 import pathlib
-import shutil
 import socket
 import subprocess
 import tempfile
@@ -24,19 +24,33 @@ spec = importlib.util.spec_from_file_location('capture', HERE.parent / 'fixtures
 capture = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capture)
 SCENARIO = (HERE / 'import-scenario.mjs').read_text()
-BOOTSTRAP = '''import { WorkerRecoveryParser } from './session/index.js';
-import { createGroupRestorer } from './restore/index.js';
-import { createRecoveryApplication } from './app/controller.js';
-import { mountRecoveryUI } from './ui/index.js';
-const app=createRecoveryApplication({parser:new WorkerRecoveryParser(),restorer:createGroupRestorer(browser),restoreAllowed:true});
-globalThis.__groupRescueTestApplication=app;
-mountRecoveryUI(document.getElementById('app'),app);
-'''
 NATIVE_SNAPSHOT = '''const {SessionStore}=ChromeUtils.importESModule('resource:///modules/sessionstore/SessionStore.sys.mjs');return Array.from(Services.wm.getEnumerator('navigator:browser')).map(w=>({
  sentinel:w.document.documentElement.getAttribute('data-group-rescue-sentinel'),
  tabs:Array.from(w.gBrowser.tabs).map(t=>({panelId:t.linkedPanel,browsingContextId:t.linkedBrowser.browsingContext?.id??null,index:t._tPos,url:(()=>{const s=JSON.parse(SessionStore.getTabState(t));return s.entries[(s.index??s.entries.length)-1]?.url??t.linkedBrowser.currentURI.spec;})(),browserURI:t.linkedBrowser.currentURI.spec,pinned:t.pinned,active:t.selected,groupId:t.group?.id??null,discarded:t.hasAttribute('pending')})),
  groups:Array.from(w.gBrowser.tabGroups).map(g=>({id:g.id,title:g.name,color:g.color,collapsed:g.collapsed,distinctNativeTabCount:new Set(Array.from(g.tabs)).size,tabs:Array.from(g.tabs).map(t=>t.linkedPanel)}))
 }));'''
+
+
+INTERFERE = '''const known=new Set(Array.from(Services.wm.getEnumerator('navigator:browser')));
+const host=Array.from(known).find(w=>w.document.documentElement.getAttribute('data-group-rescue-sentinel')==='sentinel-0');
+host.document.documentElement.removeAttribute('data-gr-interfered');
+const started=Date.now();
+const id=host.setInterval(()=>{
+ if(Date.now()-started>15000){host.clearInterval(id);return;}
+ for(const w of Services.wm.getEnumerator('navigator:browser')){
+  if(known.has(w)||!w.gBrowser)continue;
+  const tabs=Array.from(w.gBrowser.tabs);
+  if(tabs.length<2)continue;
+  const anchor=tabs.find(t=>!t.hasAttribute('pending')&&!t.group);
+  if(!anchor)continue;
+  host.clearInterval(id);
+  w.gBrowser.removeTab(anchor);
+  host.document.documentElement.setAttribute('data-gr-interfered',String(tabs.length));
+  return;
+ }
+},2);
+return true;'''
+INTERFERED = '''for(const w of Services.wm.getEnumerator('navigator:browser')){const v=w.document.documentElement.getAttribute('data-gr-interfered');if(v)return Number(v);}return 0;'''
 
 
 def main():
@@ -49,8 +63,8 @@ def main():
     args = parser.parse_args()
     dist, fixture = args.dist.resolve(), (args.fixtures / 'saved-group.jsonlz4').resolve()
     manifest = json.loads((dist / 'manifest.json').read_text())
-    if manifest.get('permissions') != []:
-        parser.error('Production preview must have permissions []')
+    if manifest.get('permissions') != ['tabGroups']:
+        parser.error('Production package must request exactly tabGroups')
     for name in ['app/main.js', 'app/controller.js', 'session/worker.js', 'ui/index.js', 'ui/index.html']:
         if not (dist / name).exists():
             parser.error('Build the complete extension first; missing ' + name)
@@ -82,7 +96,7 @@ def main():
     server_thread = threading.Thread(target=server.serve_forever, daemon=True)
     server_thread.start()
     report = {'schemaVersion': 1, 'checks': {}, 'networkRequests': requests,
-              'evidenceBoundary': 'Actual shipped preview import/worker/CSP/UI plus separate test-only restoration clone; unresolved concurrent-mutation isolation is not accepted.'}
+              'evidenceBoundary': 'Actual shipped package import/worker/CSP/UI/recovery. Interference case removes the anchor during recovery; it does not exercise every race window (e.g. a move between the final query and the native group call).'}
     process = None
     connection = None
     temporary = tempfile.TemporaryDirectory(prefix='group-rescue-packaged-import-')
@@ -95,18 +109,6 @@ def main():
             port = reservation.getsockname()[1]
         preferences = {**capture.PREFERENCES, 'marionette.port': port}
         (profile / 'user.js').write_text(''.join(f'user_pref({json.dumps(k)}, {json.dumps(v)});\n' for k, v in preferences.items()))
-        clone = root / 'test-extension'
-        shutil.copytree(dist, clone)
-        test_manifest = json.loads(json.dumps(manifest))
-        test_manifest['name'] = 'Group Rescue isolated recovery test'
-        test_manifest['permissions'] = ['tabGroups']
-        test_manifest['browser_specific_settings']['gecko']['id'] = 'group-rescue-isolated-import-test@example.invalid'
-        (clone / 'manifest.json').write_text(json.dumps(test_manifest))
-        (clone / 'test-bootstrap.mjs').write_text(BOOTSTRAP)
-        html = (clone / 'ui/index.html').read_text()
-        if '../app/main.js' not in html:
-            raise RuntimeError('Production UI bootstrap path changed; update the explicit test-only page')
-        (clone / 'ui/test-recovery.html').write_text(html.replace('../app/main.js', '../test-bootstrap.mjs'))
         marker = 'SYNTHETIC_IMPORTED_MARKUP'
         malicious = json.loads((args.fixtures / 'saved-group.json').read_text())
         malicious['savedGroups'][0]['name'] = f'<img src="http://127.0.0.1:43119/remote-icon" onerror="globalThis.__importMarkupExecuted=true">{marker}'
@@ -194,13 +196,10 @@ def main():
             if len(sentinel_before) != 2:
                 raise RuntimeError('Both disposable sentinel windows must be present')
             production = install(dist)
-            navigate(production['url'] + 'ui/index.html?restoreAllowed=true#restoreAllowed=true')
+            navigate(production['url'] + 'ui/index.html')
             report['productionPreview'] = import_file(fixture)
-            scenario('subset', {'keys': selected_keys})
-            before_gate = native()
-            report['productionGate'] = scenario('closed-gate')
-            after_gate = native()
-            report['checks']['productionGateNoBrowserMutation'] = before_gate == after_gate
+            report['productionSelection'] = scenario('subset', {'keys': selected_keys})
+            report['checks']['productionRestoreEnabled'] = report['productionSelection']['restoreDisabled'] is False
             context('content')
             screenshot = connection.call('WebDriver:TakeScreenshot', {'full': True})['value']
             (output / 'preview.png').write_bytes(base64.b64decode(screenshot))
@@ -219,10 +218,8 @@ def main():
                 report['inferredClear'] = scenario('clear', {'marker': 'Saved candidate'})
                 report['checks']['collectionsPreviewNoBrowserMutation'] = native() == before_collections
             report['checks']['noPreviewRequests'] = len(requests) == 0
-            isolated = install(clone)
-            navigate(isolated['url'] + 'ui/test-recovery.html')
-            report['testPreview'] = import_file(fixture)
-            report['testSelection'] = scenario('subset', {'keys': selected_keys})
+            report['recoveryPreview'] = import_file(fixture)
+            report['recoverySelection'] = scenario('subset', {'keys': selected_keys})
             before_restore = native()
             report['recovery'] = scenario('restore')
             after_restore = native()
@@ -235,16 +232,15 @@ def main():
             report['sentinelBefore'] = sentinel_before
             report['sentinelAfter'] = [window for window in after_restore if window['sentinel']]
             checks = report['checks']
-            checks['productionPermissionsEmpty'] = manifest['permissions'] == []
-            checks['productionGateFalse'] = report['productionGate']['restoreDisabled']
+            checks['productionPermissionsTabGroupsOnly'] = manifest['permissions'] == ['tabGroups']
             checks['oneNewWindow'] = len(after_restore) == len(before_restore) + 1
             checks['selectedCurrentUrlsAndOrder'] = [tab['url'] for tab in restored] == expected['selectedUrls']
-            checks['separateDuplicateOccurrences'] = len(restored) == 3 and group['distinctNativeTabCount'] == 3 and len({row['browserTabId'] for row in report['recovery']['operation']['outcomes']}) == 3
+            checks['separateDuplicateOccurrences'] = len(restored) == 3 and group['distinctNativeTabCount'] == 3 and report['recovery']['outcomes'] == 3
             checks['supportedMetadata'] = group['color'] == 'gray' and group['collapsed'] is True
             checks['discardedUntilActivation'] = all(tab['discarded'] and not tab['active'] for tab in restored)
             checks['sentinelsUnchanged'] = report['sentinelBefore'] == report['sentinelAfter']
             checks['noRequestsBeforeActivation'] = len(requests) == 0
-            report['testClear'] = scenario('clear')
+            report['recoveryClear'] = scenario('clear')
             after_clear = native()
             checks['clearRetainsNativeState'] = after_clear == after_restore
             activation_at = int(time.time() * 1000)
@@ -253,16 +249,34 @@ def main():
             imported_requests = [request for request in requests if request['path'] != '/favicon.ico']
             checks['onlyActivatedOccurrenceLoads'] = len(imported_requests) == 1 and imported_requests[0]['path'] == '/duplicate' and imported_requests[0]['at'] >= activation_at
             report['activation'] = {'at': activation_at, 'observationMs': 750}
+            # Interference: remove the recovery anchor once Firefox shows the first
+            # recovered tab. The shipped UI must stop, report, and touch nothing else.
+            report['interferencePreview'] = import_file(fixture)
+            scenario('subset', {'keys': selected_keys})
+            before_conflict = native()
+            before_panels = {tab['panelId'] for window in before_conflict for tab in window['tabs']}
+            context('chrome')
+            execute(INTERFERE)
+            report['interference'] = scenario('restore', {'status': 'conflicted'})
+            context('chrome')
+            report['interferenceTabsSeen'] = execute(INTERFERED)
+            after_conflict = native()
+            new_windows = [window for window in after_conflict if not any(tab['panelId'] in before_panels for tab in window['tabs'])]
+            old_windows = [window for window in after_conflict if window not in new_windows]
+            report['interferenceDestination'] = new_windows
+            checks['interferenceTriggered'] = report['interferenceTabsSeen'] >= 2
+            checks['interferenceReportedAsConflict'] = report['interference']['status'] == 'conflicted' and report['interference']['conflictNotice']
+            checks['interferenceOneNewWindow'] = len(new_windows) == 1
+            checks['interferenceOtherWindowsUnchanged'] = old_windows == before_conflict
+            checks['interferenceNoReplacementAnchor'] = len(new_windows) == 1 and all(tab['url'] != 'about:blank' for tab in new_windows[0]['tabs'])
+            report['interferenceClear'] = scenario('clear')
             report['productionManifest'] = manifest
-            report['testOnlyManifest'] = test_manifest
-            report['testOnlyFiles'] = ['test-bootstrap.mjs', 'ui/test-recovery.html']
             report['fixtureSha256'] = hashlib.sha256(fixture.read_bytes()).hexdigest()
             report['packagedSha256'] = {str(path.relative_to(dist)): hashlib.sha256(path.read_bytes()).hexdigest() for path in dist.rglob('*') if path.is_file()}
             checks['productionPackageUnchanged'] = report['packagedSha256'] == packaged_before
-            checks['testBootstrapAbsentFromProduction'] = not (dist / 'test-bootstrap.mjs').exists() and not (dist / 'ui/test-recovery.html').exists()
             report['harnessSha256'] = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in [HERE / 'run-import.py', HERE / 'import-scenario.mjs']}
             report['passed'] = all(checks.values())
-            report['isolationAcceptance'] = 'Still blocked by the separately recorded query/mutation race; this ordinary recovery does not resolve it.'
+            report['isolationPolicy'] = 'Detect-stop-report (accepted 2026-11-16). Absolute prevention is not claimed; the query/mutation race recorded in src/restore/isolation-api-options.md remains possible.'
     except Exception as error:
         report['passed'] = False
         report['error'] = str(error)
@@ -281,7 +295,7 @@ def main():
         server_thread.join(timeout=5)
         temporary.cleanup()
         (output / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
-    print(json.dumps({key: report.get(key) for key in ['browser', 'checks', 'passed', 'error', 'isolationAcceptance']}, indent=2))
+    print(json.dumps({key: report.get(key) for key in ['browser', 'checks', 'passed', 'error', 'isolationPolicy']}, indent=2))
     return 0 if report['passed'] else 1
 
 

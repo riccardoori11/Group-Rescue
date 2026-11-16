@@ -1,10 +1,17 @@
 # Group Rescue verification
 
-The assembled preview also runs `tests/application.test.mjs` (21 controller
+The assembled preview also runs `tests/application.test.mjs` (23 controller
 lifecycle/gate cases) through `npm run check`. For the actual packaged Firefox
 file-input/worker/UI test, see [the import test plan](browser/import-test-plan.md)
 and [the resulting evidence](evidence/packaged-import-preview.json). The ordinary
 extension stays restore-off; the test-only clone is never shipped in dist.
+
+For large-import preview, see the [capacity test plan](browser/capacity-test-plan.md)
+and [16-check actual Firefox report](evidence/preview-capacity.json). It exercises
+the production file/reader/worker/UI path at the default group/tab/history count
+limits, plus pagination, long display strings and pending cancellation. This
+single synthetic workload does not establish browser heap or universal capacity
+guarantees. The current full `npm run check` passes 197 checks, zero skips.
 
 Tests own independent fixture expectations and failure injection. Production
 source stays in its specialist worktree until the architect integrates it.

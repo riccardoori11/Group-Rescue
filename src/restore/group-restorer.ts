@@ -134,7 +134,13 @@ export class FirefoxGroupRestorer implements GroupRestorer {
       if (op.state.destination) await this.reconcile(op);
       this.observeCancellation(op);
       for (const row of op.state.outcomes) {
-        if (row.creation === 'pending') row.creation = op.state.cancellation.requested ? 'cancelled' : 'failed';
+        if (row.creation !== 'pending') continue;
+        // Every issued create leaves 'pending' inside its try block, so a row still
+        // pending here never had a creation request. Contract v3 reports it as
+        // failed (not retryable); the diagnostic keeps the report truthful.
+        row.creation = op.state.cancellation.requested ? 'cancelled' : 'failed';
+        if (row.creation === 'failed') row.diagnostics.push(diagnostic('tab-not-attempted',
+          'Not attempted: recovery stopped before this tab was created.'));
         // Never-attempted work is deliberately not automatically retryable.
       }
       this.settle(op);
@@ -530,6 +536,8 @@ export class FirefoxGroupRestorer implements GroupRestorer {
     on(this.api.tabs.onUpdated, (id, changes, tab) => each(op => {
       if (op.state.anchor?.id === id && (!tab.active || tab.pinned || tab.groupId !== -1 ||
           tab.windowId !== op.state.destination?.id ||
+          // Best effort only: with just tabGroups permission Firefox likely omits
+          // changeInfo.url, so anchor navigation is not reliably detected (README).
           ('url' in changes && changes.url !== 'about:blank'))) {
         op.state.anchor.ownership = 'lost';
         this.conflict(op, 'anchor-lost', 'The active blank anchor was changed; recovery has stopped.');

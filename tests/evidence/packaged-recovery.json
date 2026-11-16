@@ -1,0 +1,776 @@
+{
+  "schemaVersion": 1,
+  "checks": {
+    "productionRestoreEnabled": true,
+    "allCollectionLabelsAndOccurrences": true,
+    "inferredProvenanceVisible": true,
+    "collectionsPreviewNoBrowserMutation": true,
+    "noPreviewRequests": true,
+    "productionPermissionsTabGroupsOnly": true,
+    "oneNewWindow": true,
+    "selectedCurrentUrlsAndOrder": true,
+    "separateDuplicateOccurrences": true,
+    "supportedMetadata": true,
+    "discardedUntilActivation": true,
+    "sentinelsUnchanged": true,
+    "noRequestsBeforeActivation": true,
+    "clearRetainsNativeState": true,
+    "onlyActivatedOccurrenceLoads": true,
+    "interferenceTriggered": true,
+    "interferenceReportedAsConflict": true,
+    "interferenceOneNewWindow": true,
+    "interferenceOtherWindowsUnchanged": true,
+    "interferenceNoReplacementAnchor": true,
+    "productionPackageUnchanged": true
+  },
+  "networkRequests": [
+    {
+      "path": "/duplicate",
+      "at": 1794825680639
+    },
+    {
+      "path": "/favicon.ico",
+      "at": 1794825680671
+    }
+  ],
+  "evidenceBoundary": "Actual shipped package import/worker/CSP/UI/recovery. Interference case removes the anchor during recovery; it does not exercise every race window (e.g. a move between the final query and the native group call).",
+  "collectionFixture": {
+    "origin": "hand-authored synthetic unit fixture",
+    "browserCapture": false,
+    "sha256": "5fe7afac157e1547133fcb96aacb37d1d5164db946759ce7fa7240c561cd5acf",
+    "expectedSha256": "b8b0677e1d992a95b8466fa246bf9a2c91d2ee01ade6d8115c785e0d39f0edab",
+    "provenanceSha256": "74176a8b7d01896a6dcdee5c72839ea704c2a51826fd49be460c5d9cb20d8c27",
+    "derivedInferredSha256": "b99569162a7bb194a20e694d644a2d85f0edb3191edd75f3f94f69bf73ec0293"
+  },
+  "browser": {
+    "browserVersion": "147.0.4",
+    "moz:buildID": "20260213221455",
+    "platformName": "linux",
+    "moz:headless": true
+  },
+  "productionPreview": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "4 of 5 tabs selected in \u201cM1 synthetic recovery\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "productionSelection": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "3 of 5 tabs selected in \u201cM1 synthetic recovery\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "markupPreview": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "4 of 5 tabs selected in \u201c<img src=\"http://127.0.0.1:43119/remote-icon\" onerror=\"globalThis.__importMarkupExecuted=true\">SYNTHETIC_IMPORTED_MARKUP\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "productionClear": {
+    "cleared": true,
+    "fileCount": 0
+  },
+  "collectionsPreview": {
+    "candidates": [
+      {
+        "key": "savedGroups[0]",
+        "label": "Saved groups",
+        "title": "Saved candidate",
+        "tabs": 1
+      },
+      {
+        "key": "windows[0].groups[0]",
+        "label": "Window-associated groups",
+        "title": "Window A shared",
+        "tabs": 3
+      },
+      {
+        "key": "windows[0].groups[1]",
+        "label": "Window-associated groups",
+        "title": "Window A other",
+        "tabs": 1
+      },
+      {
+        "key": "windows[0].closedGroups[0]",
+        "label": "Closed groups in window records",
+        "title": "Closed in window A",
+        "tabs": 2
+      },
+      {
+        "key": "windows[1].groups[0]",
+        "label": "Window-associated groups",
+        "title": "Window B shared",
+        "tabs": 1
+      },
+      {
+        "key": "_closedWindows[0].groups[0]",
+        "label": "Groups in closed-window records",
+        "title": "Closed window shared",
+        "tabs": 1
+      },
+      {
+        "key": "_closedWindows[0].closedGroups[0]",
+        "label": "Closed groups in closed-window records",
+        "title": "Closed in closed window",
+        "tabs": 1
+      }
+    ],
+    "groups": 7,
+    "emittedTabs": 10
+  },
+  "collectionsClear": {
+    "cleared": true,
+    "fileCount": 0
+  },
+  "inferredPreview": {
+    "key": "windows[0].tabs[1]::inferred-group",
+    "tabs": 3,
+    "text": "Recovered groupWindow-associated groups \u00b7 Window record 1 \u00b7 3 tabs \u00b7 2 available \u00b7 1 unavailableColor: unspecified \u00b7 Collapse state unavailableRecovered without reliable group details. The tab references were preserved; the original name, color or collapse state may be unavailable.Group warnings (1)Group membership is recovered without reliable serialized group details. windows[0].tabs \u00b7 inferred-groupSelect all available in groupDeselect entire groupWindow A currenthttps://collections.example.invalid/duplicateContainer duplicatehttps://collections.example.invalid/duplicateOriginal container 7: I acknowledge restoring this tab in the default browsing context.Unsupported currentjavascript:alert(1)Unavailable: only HTTP and HTTPS URLs can be restored.Tab warnings (1)The current URL is not an absolute HTTP or HTTPS URL. windows[0].tabs[4].entries[1].url \u00b7 unsupported-url"
+  },
+  "inferredClear": {
+    "cleared": true,
+    "fileCount": 0
+  },
+  "recoveryPreview": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "4 of 5 tabs selected in \u201cM1 synthetic recovery\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "recoverySelection": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": false,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "3 of 5 tabs selected in \u201cM1 synthetic recovery\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "recovery": {
+    "status": "complete",
+    "settledStatus": "complete",
+    "observationMs": 500,
+    "heading": "Recovery complete",
+    "outcomes": 3,
+    "outcomeText": [
+      "Duplicate firstCreation: created \u00b7 Location: recovery window \u00b7 Grouping: grouped",
+      "Selected middleCreation: created \u00b7 Location: recovery window \u00b7 Grouping: grouped",
+      "Duplicate secondCreation: created \u00b7 Location: recovery window \u00b7 Grouping: grouped"
+    ],
+    "conflictNotice": false
+  },
+  "nativeDestination": {
+    "sentinel": null,
+    "tabs": [
+      {
+        "panelId": "panel-56-1",
+        "browsingContextId": 31,
+        "index": 0,
+        "url": "about:blank",
+        "browserURI": "about:blank",
+        "pinned": false,
+        "active": true,
+        "groupId": null,
+        "discarded": false
+      },
+      {
+        "panelId": null,
+        "browsingContextId": null,
+        "index": 1,
+        "url": "http://127.0.0.1:43119/duplicate",
+        "browserURI": "http://127.0.0.1:43119/duplicate",
+        "pinned": false,
+        "active": false,
+        "groupId": "1794825680037-40",
+        "discarded": true
+      },
+      {
+        "panelId": null,
+        "browsingContextId": null,
+        "index": 2,
+        "url": "http://127.0.0.1:43119/middle",
+        "browserURI": "http://127.0.0.1:43119/middle",
+        "pinned": false,
+        "active": false,
+        "groupId": "1794825680037-40",
+        "discarded": true
+      },
+      {
+        "panelId": null,
+        "browsingContextId": null,
+        "index": 3,
+        "url": "http://127.0.0.1:43119/duplicate",
+        "browserURI": "http://127.0.0.1:43119/duplicate",
+        "pinned": false,
+        "active": false,
+        "groupId": "1794825680037-40",
+        "discarded": true
+      }
+    ],
+    "groups": [
+      {
+        "id": "1794825680037-40",
+        "title": "M1 synthetic recovery",
+        "color": "gray",
+        "collapsed": true,
+        "distinctNativeTabCount": 3,
+        "tabs": [
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "sentinelBefore": [
+    {
+      "sentinel": "sentinel-0",
+      "tabs": [
+        {
+          "panelId": "panel-24-2",
+          "browsingContextId": 15,
+          "index": 0,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": true,
+          "active": false,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-1",
+          "browsingContextId": 14,
+          "index": 1,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": true,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-3",
+          "browsingContextId": 16,
+          "index": 2,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825678864-72",
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-4",
+          "browsingContextId": 17,
+          "index": 3,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825678864-72",
+          "discarded": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "1794825678864-72",
+          "title": "Sentinel 0",
+          "color": "blue",
+          "collapsed": false,
+          "distinctNativeTabCount": 2,
+          "tabs": [
+            "panel-24-3",
+            "panel-24-4"
+          ]
+        }
+      ]
+    },
+    {
+      "sentinel": "sentinel-1",
+      "tabs": [
+        {
+          "panelId": "panel-36-2",
+          "browsingContextId": 22,
+          "index": 0,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": true,
+          "active": false,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-1",
+          "browsingContextId": 21,
+          "index": 1,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": true,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-3",
+          "browsingContextId": 23,
+          "index": 2,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825679027-24",
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-4",
+          "browsingContextId": 24,
+          "index": 3,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825679027-24",
+          "discarded": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "1794825679027-24",
+          "title": "Sentinel 1",
+          "color": "blue",
+          "collapsed": false,
+          "distinctNativeTabCount": 2,
+          "tabs": [
+            "panel-36-3",
+            "panel-36-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "sentinelAfter": [
+    {
+      "sentinel": "sentinel-0",
+      "tabs": [
+        {
+          "panelId": "panel-24-2",
+          "browsingContextId": 15,
+          "index": 0,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": true,
+          "active": false,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-1",
+          "browsingContextId": 14,
+          "index": 1,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": true,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-3",
+          "browsingContextId": 16,
+          "index": 2,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825678864-72",
+          "discarded": false
+        },
+        {
+          "panelId": "panel-24-4",
+          "browsingContextId": 17,
+          "index": 3,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825678864-72",
+          "discarded": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "1794825678864-72",
+          "title": "Sentinel 0",
+          "color": "blue",
+          "collapsed": false,
+          "distinctNativeTabCount": 2,
+          "tabs": [
+            "panel-24-3",
+            "panel-24-4"
+          ]
+        }
+      ]
+    },
+    {
+      "sentinel": "sentinel-1",
+      "tabs": [
+        {
+          "panelId": "panel-36-2",
+          "browsingContextId": 22,
+          "index": 0,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": true,
+          "active": false,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-1",
+          "browsingContextId": 21,
+          "index": 1,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": true,
+          "groupId": null,
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-3",
+          "browsingContextId": 23,
+          "index": 2,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825679027-24",
+          "discarded": false
+        },
+        {
+          "panelId": "panel-36-4",
+          "browsingContextId": 24,
+          "index": 3,
+          "url": "about:blank",
+          "browserURI": "about:blank",
+          "pinned": false,
+          "active": false,
+          "groupId": "1794825679027-24",
+          "discarded": false
+        }
+      ],
+      "groups": [
+        {
+          "id": "1794825679027-24",
+          "title": "Sentinel 1",
+          "color": "blue",
+          "collapsed": false,
+          "distinctNativeTabCount": 2,
+          "tabs": [
+            "panel-36-3",
+            "panel-36-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "recoveryClear": {
+    "cleared": true,
+    "fileCount": 0
+  },
+  "activation": {
+    "at": 1794825680607,
+    "observationMs": 750
+  },
+  "interferencePreview": {
+    "summary": "Backup parsed. 1 groups \u00b7 5 tab occurrences.",
+    "groups": 1,
+    "rows": [
+      {
+        "key": "savedGroups[0].tabs[0]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[1]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[2]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[3]",
+        "checked": true,
+        "disabled": false
+      },
+      {
+        "key": "savedGroups[0].tabs[4]",
+        "checked": false,
+        "disabled": true
+      }
+    ],
+    "restoreDisabled": false,
+    "selected": "4 of 5 tabs selected in \u201cM1 synthetic recovery\u201d.",
+    "fileCount": 0,
+    "violations": []
+  },
+  "interference": {
+    "status": "conflicted",
+    "settledStatus": "conflicted",
+    "observationMs": 500,
+    "heading": "Recovery stopped after browser changes",
+    "outcomes": 3,
+    "outcomeText": [
+      "Duplicate firstCreation: created \u00b7 Location: recovery window \u00b7 Grouping: not grouped yet",
+      "Selected middleCreation: not attempted (recovery stopped) \u00b7 Location: no created tab \u00b7 Grouping: not grouped yetOutcome details (1)Not attempted: recovery stopped before this tab was created. restore \u00b7 tab-not-attempted",
+      "Duplicate secondCreation: not attempted (recovery stopped) \u00b7 Location: no created tab \u00b7 Grouping: not grouped yetOutcome details (1)Not attempted: recovery stopped before this tab was created. restore \u00b7 tab-not-attempted"
+    ],
+    "conflictNotice": true
+  },
+  "interferenceTabsSeen": 2,
+  "interferenceDestination": [
+    {
+      "sentinel": null,
+      "tabs": [
+        {
+          "panelId": "panel-70-2",
+          "browsingContextId": 38,
+          "index": 0,
+          "url": "http://127.0.0.1:43119/duplicate",
+          "browserURI": "http://127.0.0.1:43119/duplicate",
+          "pinned": false,
+          "active": true,
+          "groupId": null,
+          "discarded": false
+        }
+      ],
+      "groups": []
+    }
+  ],
+  "interferenceClear": {
+    "cleared": true,
+    "fileCount": 0
+  },
+  "productionManifest": {
+    "manifest_version": 2,
+    "name": "Group Rescue",
+    "version": "0.1.0",
+    "description": "Recover selected Firefox tab groups from a local session backup into a new window.",
+    "permissions": [
+      "tabGroups"
+    ],
+    "browser_action": {
+      "default_title": "Open Group Rescue"
+    },
+    "background": {
+      "page": "app/background.html",
+      "persistent": false
+    },
+    "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'",
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "group-rescue-preview@example.invalid"
+      }
+    }
+  },
+  "fixtureSha256": "4e9622ece013c3b1067b2d9f40ec7bd81fcada15e4f2767c9de6bde6139d7398",
+  "packagedSha256": {
+    "manifest.json": "2300bcdc433c4d671a0e2f7fcedeaa3354d87221c913f0453b331bfaeb8cfc74",
+    "types/limits.js": "75da04a09d201f85f9076d9e517b8b205c86d70b1a0fbd7ca11138f47ea29a5a",
+    "types/recovery.js": "c20c6a59a1331cab8a25fa079bc6fe85b990bedf237af9ac1be6d6a8a0eac4c3",
+    "types/limits.d.ts": "642e7fbe24d56dc2d61b64f4669779ba17a6d1390e01ce721c069febf5ee1a77",
+    "types/recovery.d.ts": "5aa6c71184c3221cf51fcd4d608fd8bb2e623c4bed90709de795ccd57c22d170",
+    "types/application.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "types/application.d.ts": "de4e056b6da1fa3f97c662c4ef6d74acb29ed7dbd9e36486b128bf978283bd23",
+    "restore/index.js": "16ba78cadafa3696828688563f745736d86af0b7958d98f8b7dc35ed36cca739",
+    "restore/index.d.ts": "47a87a1d77f4f6ccfd01992c0cd4ade458a93f31f856e4520e8077a021469863",
+    "restore/firefox-api.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "restore/firefox-api.d.ts": "1c7e42193e76b6bc52dfce5618cc1dcee06fb011f3561928ee214b88fd2c0814",
+    "restore/plan.js": "0af462d5c642403ff294c2dca9223da1b8378ba1032ca6862c4d19d66f99db99",
+    "restore/plan.d.ts": "59a349442441d872b32b4dde008866835a8a21fca06cd53ed3d8303458c5483c",
+    "restore/group-restorer.js": "83980bf8b49cea2d3d34f9b3d8df19c5249342b4d66fa8a3aeee757d862e6c0c",
+    "restore/group-restorer.d.ts": "ae458296211b9e7811a29577f211bd36cdfea26320281b224859c44317522281",
+    "session/failure.js": "cb56482b764f55aec98772465252da103374edd3e86f22250ab99fcbed6ed8ea",
+    "session/decode.js": "3ba4abb3a1e0ac30d96e9e4fbc11a56bfa6251b94bc07fc70c9ff628506730d0",
+    "session/worker.js": "8d9d7cacf54ebd004fa7ccfb4c42ff7a5108d51d718412ab2fe80539cd4ad344",
+    "session/worker.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/scan.js": "f267b2e0eb27b7512cafc4047517de9278c1b9ec5cd4ec54f258874f847cf578",
+    "session/failure.d.ts": "1ac890c0c05eeb1424557f3fc3c90cc918b1483a512d5d6beb473dda05f6b398",
+    "session/decode.d.ts": "7fcde10c6b6b5f073bb8db8887f64e69fac083c172370468551944039a468b79",
+    "session/protocol.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/protocol.d.ts": "4b0a148700031aeca2c125a27cb875cdb30bdd1cdc616719559501f0a47789aa",
+    "session/scan.d.ts": "f95ed56157dd38615e1fd8483fa0bf29a00e88342bbee050a93ac3ac38f0b884",
+    "session/index.js": "ca77f1dd2aa8e5ae26d202114d844016c281da779fac7ba644aa982a4a496ed6",
+    "session/index.d.ts": "31db1c47f76400460eda2a48569767da007aaae898dd402d3f311cccd17721ae",
+    "session/parser.js": "431d18d1b1fc00ee13677c014d6d1caa8685c5e069b86ac4736b7670b62a4fed",
+    "session/parse.js": "fc25d512323ed277fa62565c265c7e8942cf2a7b53b6bb4df32befd45958ac4c",
+    "session/parser.d.ts": "bf890e6b8dabfc63f649cee06ddea85bf53f04ab7e316e2282294b48d4b177e5",
+    "session/parse.d.ts": "4f4ada2ffcd25b6b2bd30790729f6ca39d6d345f8df8d5bc56ad7176da4ed5b0",
+    "session/normalize.js": "35dc5c7579c0997ba0291b7e97b577d274de434f025bca5c9f0362474faf4553",
+    "session/normalize.d.ts": "c92f14f8320d194cc4e44cbcb990db1cffaa3b74fdca899467b3a5a87540da57",
+    "session/extract.js": "268043f7d7e04653a84108c6023934da912b39d1dc1d2f72b16347ae52840171",
+    "session/extract.d.ts": "d4e742f6ca0b2ce063d94fc54361fe9fdf103c8d905efb8e314106b01e5aec03",
+    "app/main.js": "dae9349259bd5e138635a2dd617e7e6cdacdc1d2600db4534f3488d1365527f6",
+    "app/main.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/background.js": "602ee6404a9855da2c6efc98944654495dbf54a3f2b178b3d7106d3841b99dd5",
+    "app/background.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/controller.js": "b3a7e2e5b74e65d6ef22e93f45a5f02450f00ad38ad9bb8804f191e329cee7c6",
+    "app/controller.d.ts": "71c453c48ef1a1cdacbefea6da8d69184a6db743718398619c860b130a5fa0fc",
+    "app/background.html": "8afe076adebc5b9e145887e4551b7826b0e8efa1d46040ebfb4134960acf4d44",
+    "ui/index.js": "27d0dc477953856424cf7535fe51b7333f354004f7ad7b97be1d3cc979c2bc5c",
+    "ui/index.d.ts": "3ff593e815bc8656885f552803e0db0b4e223884bcdba42c65144324faf5f3e5",
+    "ui/index.html": "6518067f29c6f042d20d4bdf2037791bf642b0b18b5d14c978ec2453870861bb",
+    "ui/styles.css": "c21cc16007498bc8cab07ece98922975664a3620ace88c314cc2a3e9da02a23c"
+  },
+  "harnessSha256": {
+    "run-import.py": "71fef899a2b097ac639d12a96dba2909588557c8f2e486c7d8664f97e63a3b15",
+    "import-scenario.mjs": "da9d91198355c71ca374671269fc43ffd520373593411e2ffb754524f833986f"
+  },
+  "passed": true,
+  "isolationPolicy": "Detect-stop-report (accepted 2026-11-16). Absolute prevention is not claimed; the query/mutation race recorded in src/restore/isolation-api-options.md remains possible."
+}

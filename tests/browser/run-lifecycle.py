@@ -36,8 +36,8 @@ def main():
     args = parser.parse_args()
     dist, fixture = args.dist.resolve(), (args.fixtures / 'saved-group.jsonlz4').resolve()
     manifest = json.loads((dist / 'manifest.json').read_text())
-    if manifest.get('permissions') != []:
-        parser.error('Expected the unchanged production preview package')
+    if manifest.get('permissions') != ['tabGroups']:
+        parser.error('Expected the unchanged production package (permissions [tabGroups])')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     if (output / 'results.json').exists():

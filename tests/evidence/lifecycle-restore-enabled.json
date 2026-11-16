@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "checks": {
+    "ownedProfile": true,
+    "productionClearEmpty": true,
+    "productionReloadNoImport": true,
+    "productionReopenEmpty": true,
+    "clearImportActuallyPending": true,
+    "clearRequestsWorkerTermination": true,
+    "clearPendingImportNoPublication": true,
+    "reloadImportActuallyPending": true,
+    "reloadPendingImportNoPublication": true,
+    "reloadFreshParserNotStarted": true,
+    "closeImportActuallyPending": true,
+    "closePendingImportNoPublication": true,
+    "closeFreshParserNotStarted": true,
+    "window-hold-reload-nativeEffectObserved": true,
+    "window-hold-reload-freshAuthorityEmpty": true,
+    "window-hold-reload-oldCommandsRejected": true,
+    "window-hold-reload-nativeIdsRetained": true,
+    "window-hold-close-nativeEffectObserved": true,
+    "window-hold-close-freshAuthorityEmpty": true,
+    "window-hold-close-oldCommandsRejected": true,
+    "window-hold-close-nativeIdsRetained": true,
+    "tab-hold-reload-nativeEffectObserved": true,
+    "tab-hold-reload-freshAuthorityEmpty": true,
+    "tab-hold-reload-oldCommandsRejected": true,
+    "tab-hold-reload-nativeIdsRetained": true,
+    "tab-hold-close-nativeEffectObserved": true,
+    "tab-hold-close-freshAuthorityEmpty": true,
+    "tab-hold-close-oldCommandsRejected": true,
+    "tab-hold-close-nativeIdsRetained": true,
+    "noImportedEndpointRequests": true,
+    "productionPackageUnchanged": true
+  },
+  "observations": [
+    {
+      "case": "pending-import-clear",
+      "before": {
+        "phase": "parsing",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": "saved-group.jsonlz4",
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 1,
+          "workers": 1,
+          "terminations": 0,
+          "heldParse": true,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "after": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 1,
+          "workers": 1,
+          "terminations": 1,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "pending-import-reload",
+      "before": {
+        "phase": "parsing",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": "saved-group.jsonlz4",
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 1,
+          "workers": 1,
+          "terminations": 0,
+          "heldParse": true,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "after": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "pending-import-close",
+      "before": {
+        "phase": "parsing",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": "saved-group.jsonlz4",
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 1,
+          "workers": 1,
+          "terminations": 0,
+          "heldParse": true,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "after": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "window-hold-reload",
+      "boundary": "Real native promise fulfilled; response held in document-owned wrapper before controller sees it.",
+      "oldAuthority": {
+        "planId": "c91573a3-27a1-4323-ab6e-87fb520c3317",
+        "operationId": "d85cd72e-12d9-48dd-8ac5-289fd00ea69b",
+        "revision": 2
+      },
+      "nativeBefore": [
+        {
+          "id": 9,
+          "windowId": 58,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        }
+      ],
+      "nativeAfter": [
+        {
+          "id": 9,
+          "windowId": 58,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        }
+      ],
+      "reopened": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "rejections": {
+        "unknown": true,
+        "restoreRejected": true,
+        "retryRejected": true
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "window-hold-close",
+      "boundary": "Real native promise fulfilled; response held in document-owned wrapper before controller sees it.",
+      "oldAuthority": {
+        "planId": "323a9123-a577-4be2-9f49-4ea628f6a24a",
+        "operationId": "2af9aa3f-0ec6-4b2d-8efd-13a520a59614",
+        "revision": 2
+      },
+      "nativeBefore": [
+        {
+          "id": 11,
+          "windowId": 72,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        }
+      ],
+      "nativeAfter": [
+        {
+          "id": 11,
+          "windowId": 72,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        }
+      ],
+      "reopened": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "rejections": {
+        "unknown": true,
+        "restoreRejected": true,
+        "retryRejected": true
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "tab-hold-reload",
+      "boundary": "Real native promise fulfilled; response held in document-owned wrapper before controller sees it.",
+      "oldAuthority": {
+        "planId": "d5105dbd-3297-48a7-9f8c-b09c734da647",
+        "operationId": "639c1b75-0cb3-474a-88f1-b8639e1ec299",
+        "revision": 6
+      },
+      "nativeBefore": [
+        {
+          "id": 14,
+          "windowId": 90,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        },
+        {
+          "id": 15,
+          "windowId": 90,
+          "index": 1,
+          "pinned": false,
+          "active": false,
+          "groupId": -1,
+          "discarded": true
+        }
+      ],
+      "nativeAfter": [
+        {
+          "id": 14,
+          "windowId": 90,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        },
+        {
+          "id": 15,
+          "windowId": 90,
+          "index": 1,
+          "pinned": false,
+          "active": false,
+          "groupId": -1,
+          "discarded": true
+        }
+      ],
+      "reopened": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "rejections": {
+        "unknown": true,
+        "restoreRejected": true,
+        "retryRejected": true
+      },
+      "observationMs": 500
+    },
+    {
+      "case": "tab-hold-close",
+      "boundary": "Real native promise fulfilled; response held in document-owned wrapper before controller sees it.",
+      "oldAuthority": {
+        "planId": "1177e30d-de12-4631-a721-f25c679437ed",
+        "operationId": "e28a43b5-e872-4541-bb1c-469a69cb8120",
+        "revision": 6
+      },
+      "nativeBefore": [
+        {
+          "id": 17,
+          "windowId": 104,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        },
+        {
+          "id": 18,
+          "windowId": 104,
+          "index": 1,
+          "pinned": false,
+          "active": false,
+          "groupId": -1,
+          "discarded": true
+        }
+      ],
+      "nativeAfter": [
+        {
+          "id": 17,
+          "windowId": 104,
+          "index": 0,
+          "pinned": false,
+          "active": true,
+          "groupId": -1,
+          "discarded": false
+        },
+        {
+          "id": 18,
+          "windowId": 104,
+          "index": 1,
+          "pinned": false,
+          "active": false,
+          "groupId": -1,
+          "discarded": true
+        }
+      ],
+      "reopened": {
+        "phase": "empty",
+        "hasParse": false,
+        "hasOperation": false,
+        "fileName": null,
+        "operationId": null,
+        "revision": null,
+        "stats": {
+          "parseCalls": 0,
+          "workers": 0,
+          "terminations": 0,
+          "heldParse": false,
+          "windowsDispatched": 0,
+          "tabsDispatched": 0,
+          "heldNative": null,
+          "planId": null
+        }
+      },
+      "rejections": {
+        "unknown": true,
+        "restoreRejected": true,
+        "retryRejected": true
+      },
+      "observationMs": 500
+    }
+  ],
+  "networkRequests": [],
+  "evidenceBoundary": "Document teardown observations with explicit temporary test holds. No crash-resume, secure-erasure, atomic isolation or unobserved worker shutdown claim.",
+  "browser": {
+    "browserVersion": "147.0.4",
+    "moz:buildID": "20260213221455",
+    "platformName": "linux",
+    "moz:headless": true
+  },
+  "stage": "complete",
+  "productionManifest": {
+    "manifest_version": 2,
+    "name": "Group Rescue",
+    "version": "0.1.0",
+    "description": "Recover selected Firefox tab groups from a local session backup into a new window.",
+    "permissions": [
+      "tabGroups"
+    ],
+    "browser_action": {
+      "default_title": "Open Group Rescue"
+    },
+    "background": {
+      "page": "app/background.html",
+      "persistent": false
+    },
+    "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'",
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "group-rescue-preview@example.invalid"
+      }
+    }
+  },
+  "testOnlyManifest": {
+    "manifest_version": 2,
+    "name": "Group Rescue lifecycle test only",
+    "version": "0.1.0",
+    "description": "Recover selected Firefox tab groups from a local session backup into a new window.",
+    "permissions": [
+      "tabGroups"
+    ],
+    "browser_action": {
+      "default_title": "Open Group Rescue"
+    },
+    "background": {
+      "page": "app/background.html",
+      "persistent": false
+    },
+    "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'",
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "group-rescue-lifecycle-test@example.invalid"
+      }
+    }
+  },
+  "packagedSha256": {
+    "manifest.json": "2300bcdc433c4d671a0e2f7fcedeaa3354d87221c913f0453b331bfaeb8cfc74",
+    "types/limits.js": "75da04a09d201f85f9076d9e517b8b205c86d70b1a0fbd7ca11138f47ea29a5a",
+    "types/recovery.js": "c20c6a59a1331cab8a25fa079bc6fe85b990bedf237af9ac1be6d6a8a0eac4c3",
+    "types/limits.d.ts": "642e7fbe24d56dc2d61b64f4669779ba17a6d1390e01ce721c069febf5ee1a77",
+    "types/recovery.d.ts": "5aa6c71184c3221cf51fcd4d608fd8bb2e623c4bed90709de795ccd57c22d170",
+    "types/application.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "types/application.d.ts": "de4e056b6da1fa3f97c662c4ef6d74acb29ed7dbd9e36486b128bf978283bd23",
+    "restore/index.js": "16ba78cadafa3696828688563f745736d86af0b7958d98f8b7dc35ed36cca739",
+    "restore/index.d.ts": "47a87a1d77f4f6ccfd01992c0cd4ade458a93f31f856e4520e8077a021469863",
+    "restore/firefox-api.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "restore/firefox-api.d.ts": "1c7e42193e76b6bc52dfce5618cc1dcee06fb011f3561928ee214b88fd2c0814",
+    "restore/plan.js": "0af462d5c642403ff294c2dca9223da1b8378ba1032ca6862c4d19d66f99db99",
+    "restore/plan.d.ts": "59a349442441d872b32b4dde008866835a8a21fca06cd53ed3d8303458c5483c",
+    "restore/group-restorer.js": "f6c21c91fd7fcc9838411171b3074f193e291d7fd93c11054dcd4da5f2009a40",
+    "restore/group-restorer.d.ts": "ae458296211b9e7811a29577f211bd36cdfea26320281b224859c44317522281",
+    "session/failure.js": "cb56482b764f55aec98772465252da103374edd3e86f22250ab99fcbed6ed8ea",
+    "session/decode.js": "3ba4abb3a1e0ac30d96e9e4fbc11a56bfa6251b94bc07fc70c9ff628506730d0",
+    "session/worker.js": "8d9d7cacf54ebd004fa7ccfb4c42ff7a5108d51d718412ab2fe80539cd4ad344",
+    "session/worker.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/scan.js": "f267b2e0eb27b7512cafc4047517de9278c1b9ec5cd4ec54f258874f847cf578",
+    "session/failure.d.ts": "1ac890c0c05eeb1424557f3fc3c90cc918b1483a512d5d6beb473dda05f6b398",
+    "session/decode.d.ts": "7fcde10c6b6b5f073bb8db8887f64e69fac083c172370468551944039a468b79",
+    "session/protocol.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/protocol.d.ts": "4b0a148700031aeca2c125a27cb875cdb30bdd1cdc616719559501f0a47789aa",
+    "session/scan.d.ts": "f95ed56157dd38615e1fd8483fa0bf29a00e88342bbee050a93ac3ac38f0b884",
+    "session/index.js": "ca77f1dd2aa8e5ae26d202114d844016c281da779fac7ba644aa982a4a496ed6",
+    "session/index.d.ts": "31db1c47f76400460eda2a48569767da007aaae898dd402d3f311cccd17721ae",
+    "session/parser.js": "431d18d1b1fc00ee13677c014d6d1caa8685c5e069b86ac4736b7670b62a4fed",
+    "session/parse.js": "fc25d512323ed277fa62565c265c7e8942cf2a7b53b6bb4df32befd45958ac4c",
+    "session/parser.d.ts": "bf890e6b8dabfc63f649cee06ddea85bf53f04ab7e316e2282294b48d4b177e5",
+    "session/parse.d.ts": "4f4ada2ffcd25b6b2bd30790729f6ca39d6d345f8df8d5bc56ad7176da4ed5b0",
+    "session/normalize.js": "35dc5c7579c0997ba0291b7e97b577d274de434f025bca5c9f0362474faf4553",
+    "session/normalize.d.ts": "c92f14f8320d194cc4e44cbcb990db1cffaa3b74fdca899467b3a5a87540da57",
+    "session/extract.js": "268043f7d7e04653a84108c6023934da912b39d1dc1d2f72b16347ae52840171",
+    "session/extract.d.ts": "d4e742f6ca0b2ce063d94fc54361fe9fdf103c8d905efb8e314106b01e5aec03",
+    "app/main.js": "dae9349259bd5e138635a2dd617e7e6cdacdc1d2600db4534f3488d1365527f6",
+    "app/main.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/background.js": "602ee6404a9855da2c6efc98944654495dbf54a3f2b178b3d7106d3841b99dd5",
+    "app/background.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/controller.js": "b3a7e2e5b74e65d6ef22e93f45a5f02450f00ad38ad9bb8804f191e329cee7c6",
+    "app/controller.d.ts": "71c453c48ef1a1cdacbefea6da8d69184a6db743718398619c860b130a5fa0fc",
+    "app/background.html": "8afe076adebc5b9e145887e4551b7826b0e8efa1d46040ebfb4134960acf4d44",
+    "ui/index.js": "66219aeee596a08faae26f0bc0ccee35648941ecbaf4afc2ecdc8511c4c0666e",
+    "ui/index.d.ts": "3ff593e815bc8656885f552803e0db0b4e223884bcdba42c65144324faf5f3e5",
+    "ui/index.html": "6518067f29c6f042d20d4bdf2037791bf642b0b18b5d14c978ec2453870861bb",
+    "ui/styles.css": "c21cc16007498bc8cab07ece98922975664a3620ace88c314cc2a3e9da02a23c"
+  },
+  "harnessSha256": {
+    "run-lifecycle.py": "444cdd77144738db94f481cb18bb025bf80862d9309da4bd000ac78e57b9cd02",
+    "lifecycle-bootstrap.mjs": "9a25c637715020a59187323efc7afa1ffc34df8bb7c9bf8aa4d3aa985e24d4db"
+  },
+  "passed": true
+}

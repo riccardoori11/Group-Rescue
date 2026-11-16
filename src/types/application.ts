@@ -12,7 +12,7 @@ export interface RecoveryViewState {
   readonly parseResult?: ParseResult;
   readonly operation?: RestoreSnapshot;
   readonly notice?: string;
-  /** Product gate, not a preference/URL flag. Default preview build is false. */
+  /** Product gate, not a preference/URL flag. Shipped bootstrap supplies true. */
   readonly restoreAllowed: boolean;
 }
 

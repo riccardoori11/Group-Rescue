@@ -19,6 +19,13 @@ In Firefox:
 5. Inspect groups, search titles/URLs, and change individual selections. Clear
    loaded backup when finished. Reimporting the same file starts a fresh preview.
 
+Large previews show an initial page of groups and tabs, with explicit **Show more**
+controls to reveal the remaining records. Search covers the entire imported
+backup, including groups and tabs not displayed yet. Selections survive searches;
+the selection summary counts the whole selected group.
+Long names and URLs use display excerpts; search checks the complete text and
+the original URL is retained for recovery.
+
 For a hand-authored synthetic example covering all five collection locations,
 select `/home/riccardo/project/fixtures/collections/session.json`. This additional
 fixture is generated test data, not a Firefox capture.
@@ -41,15 +48,17 @@ stays in memory; no raw file is persisted or sent to a server, and preview does
 not load favicons or imported pages. Clearing releases application/UI references,
 not a promise of secure browser-memory erasure.
 
-**Restore is disabled in the normal preview.** The known concurrent-user-move
-isolation failure is unresolved; there is no URL, preference or UI bypass. The
-preview requests no browser-data permissions. It does not touch existing groups
-or tabs during import/selection. Its action intentionally opens the preview tab.
+**Restore is enabled (since 2026-11-16).** The extension requests only the
+`tabGroups` permission. Import and selection never touch existing groups or
+tabs; recovery opens a new window and adds only the selected tabs. If the window
+or its tabs change while recovery runs, it stops and reports per-tab outcomes;
+it never moves, closes or recreates tabs to compensate. A tab moved at the exact
+moment Firefox groups can still be pulled into the recovery window. This
+residual race is accepted (AGENTS.md "Isolation Policy") and disclosed in the
+UI. Its action intentionally opens the extension tab.
 
-The test harness may create a separate extension clone with tabGroups permission
-and a test-only bootstrap in a disposable Firefox profile. That validates the
-complete recovery path without granting this capability to the normal preview.
-A passing ordinary recovery scenario does not fix the isolation counterexample.
+`tests/browser/run-import.py` exercises import, an ordinary recovery and an
+anchor-removal interference recovery through the shipped package.
 
 Run `npm run check` for the build, component suites and application tests.
 Actual Firefox integration evidence is recorded separately from Node tests;

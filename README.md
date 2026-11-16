@@ -2,11 +2,14 @@
 
 A Firefox extension project for selectively recovering native groups from local
 session backups. The repository contains bounded saved, window-associated and
-closed-group parsing, an
-experimental recovery controller, shared contracts and independent test fixtures.
-The local extension preview imports backups and lets you inspect/select tabs.
-Restore is disabled in that build: the demonstrated concurrent-tab-movement
-isolation failure remains a product acceptance blocker.
+closed-group parsing, a recovery controller, shared contracts and independent
+test fixtures. The local extension imports backups, lets you inspect/select tabs
+and restores a selected group as a native group in a new window.
+
+Isolation is detect-stop-report (user decision 2026-11-16): if tabs or windows
+change during recovery, it stops and reports what happened. Firefox's public
+APIs cannot fully prevent a tab moved at the exact moment of grouping from being
+pulled into the recovery window; the UI discloses this before restoring.
 
 See [how to load and try the preview](docs/preview-testing.md).
 

@@ -15,5 +15,6 @@ for (const source of assets) {
   await copyFile(new URL(source, root), target);
 }
 const manifest = JSON.parse(await readFile(new URL('dist/manifest.json', root), 'utf8'));
-if (manifest.permissions.length !== 0) throw new Error('The preview must not request browser-data permissions.');
+// Restoration needs only tabGroups. Never request tabs, host, storage, cookies or sessions.
+if (JSON.stringify(manifest.permissions) !== JSON.stringify(['tabGroups'])) throw new Error('The extension must request exactly the tabGroups permission.');
 process.stdout.write(`Extension directory: ${fileURLToPath(new URL('dist/', root))}\n`);

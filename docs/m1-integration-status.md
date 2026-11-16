@@ -27,11 +27,12 @@ establish Firefox heap guarantees or compatibility beyond recorded builds.
 | Native collection adapters / shared contract | All five collections implemented in parser 1cadd93, contract v3; targeted security re-review passed |
 | Malformed-context parse-to-plan regressions | Independent security re-review: resolved for reviewed revisions |
 | Structural/diagnostic amplification regressions | Independent security re-review: resolved for reviewed revisions |
-| Main integrated typecheck/build/Node suites | Passed: 187 checks including 18 collection and 23 application checks, zero skips |
+| Main integrated typecheck/build/Node suites | Passed: 197 checks including 20 worker, 18 collection and 23 application checks, zero skips |
 | Packaged Firefox module-worker loading/CSP | Passed on Firefox 147.0.4 Linux headless, build 20260213221455 |
-| Actual backup → preview → tab selection → native group | Passed in separate disposable test-only recovery clone; normal preview keeps restore disabled |
+| Actual backup → preview → tab selection → native group | Passed through the shipped package (2026-11-16, `packaged-recovery.json`), including an interference stage that stops and reports |
 | Page-close/reload | Passed 31 bounded lifecycle checks with explicit test-only holds |
-| Broader browser/platform matrix and maximum capacity | Not established beyond recorded Firefox 147.0.4 Linux headless observations |
+| Maximum-count preview capacity | 16 checks passed on Firefox 147.0.4 Linux headless; synthetic plain JSON at 2,000 groups / 20,000 tabs / 200,000 history entries |
+| Broader browser/platform and compressed-size capacity | Not established beyond recorded build/workloads |
 | Arbitrary concurrent-user-move isolation | FAILED in recorded controller browser test |
 
 The current architecture owner remains responsible for integration; specialist
@@ -134,7 +135,57 @@ corrected runner completed all checks without changing product code or assertion
 The evidence is bounded teardown behavior, not secure erasure, OS worker-shutdown
 proof, crash recovery, or arbitrary concurrent-mutation isolation. Native captures
 for every historical format, additional platforms/builds and maximum-capacity
-benchmarks remain incomplete. Normal restore stays disabled.
+benchmarks remain incomplete. (Restore was later enabled; see the decision below.)
+
+## Preview capacity and resource follow-up
+
+The next implementation checkpoint adds pagination for matching groups (20
+initially) and each diagnostic list (100 initially), while retaining the existing
+100-tab initial page per group. Search scans the entire import; selections and
+container acknowledgements survive filtering and expansion. Long displayed
+titles/URLs/colors use explicit excerpts without changing recovery values.
+Outcome lookup is cached per import rather than rebuilt on every progress event.
+Final expansion controls preserve keyboard focus when their buttons disappear.
+
+Native Firefox file reads now use abortable FileReader. External cancellation and
+the supervisor deadline abort a pending read and detach its handlers/listeners.
+The non-FileReader Node/test fallback remains explicitly non-abortable. The
+[read-only resource review](security-reviews/capacity.md) identifies reviewed
+hashes, resolved findings and the residual synchronous full-string search cost.
+
+The full integrated check passed 197 cases with zero skips: 8 probe, 4 fixture,
+60 parser, 20 worker (including controlled native-reader cases), 22 restore,
+42 security, 18 collection and 23 application. Log:
+`/tmp/group-rescue-capacity-check-20261116-02.log`. The first sandboxed aggregate
+run could not start its required Node subprocesses; the approved rerun passed.
+The final UI focus/excerpt adjustment also passed typecheck/build and is covered
+by the subsequent actual-browser package hashes.
+
+Actual Firefox 147.0.4 build 20260213221455 Linux headless passed all
+[16 capacity checks](../tests/evidence/preview-capacity.json) through the unchanged
+production file input, native reader, packaged worker and UI. A deterministic
+9,774,841-byte plain JSON input at the default group/tab/history count limits
+rendered 20 cards and 200 rows in approximately 646 ms including harness/settling
+overhead; the largest observed 25 ms timer gap was 93 ms. One 20,000-tab group
+initially rendered only 100 rows. Over-budget group, tab, history and input-size
+fixtures were explicitly rejected. Diagnostic expansion exposed all 150 records.
+
+Approximately 1 MiB each of imported name, title, URL and color produced bounded
+display text; searches beyond the excerpts took 2–9 ms of synchronous dispatch
+in this run. Cancel and Clear acted while import was pending, followed by
+10.5 seconds each without stale records; reimport succeeded. No synthetic
+endpoint requests occurred, and package/harness hashes matched final files.
+No reader/worker-start instrumentation is claimed for those timed interruptions.
+
+This is one synthetic plain-JSON workload on one machine/build. It does not
+qualify 32 MiB input or 128 MiB expanded compressed inputs, all combinations of
+limits, other platforms, or universal search responsiveness. Sampled summed
+Firefox process RSS is recorded with shared-page double counting and no heap
+guarantee. Explicit repeated expansion intentionally grows the DOM.
+
+The user asked to defer isolation work during this continuation. No acceptance
+waiver or production restore enablement was inferred. Work stopped at this
+checkpoint at the user's handoff request; see [HANDOFF.md](../HANDOFF.md).
 
 ## Isolation finding and scope boundary
 
@@ -155,3 +206,9 @@ explicit user scope decision: retain the release blocker, or accept a weaker
 best-effort policy with a user-interaction restriction. No reply or elapsed time
 constitutes authorization to weaken the promise. The independent browser runner
 must continue to fail isolation acceptance while the counterexample exists.
+
+**Decision, 2026-11-16:** the user accepted the weaker policy (option 1):
+detect, stop and report; no compensating moves; residual race disclosed in the
+UI. Restore is enabled in the shipped package with `tabGroups` permission. The
+strict-isolation counterexample is now a documented, accepted limitation rather
+than a release blocker. See AGENTS.md "Isolation Policy".

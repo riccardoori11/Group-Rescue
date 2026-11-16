@@ -25,11 +25,6 @@ function preview() {
     fileCount: required('#file-input').files.length,
     violations: JSON.parse(document.documentElement.dataset.importHarnessViolations ?? '[]') };
 }
-function appForTestPage() {
-  const page = window.wrappedJSObject ?? window;
-  check(page.__groupRescueTestApplication, 'Test-only bootstrap application is missing');
-  return page.__groupRescueTestApplication;
-}
 (async () => {
   if (action === 'setup') {
     await waitFor(() => document.getElementById('file-input'), 'production UI mount');
@@ -72,7 +67,6 @@ function appForTestPage() {
       }
       seen.push({ key: wanted.key, label: labels[wanted.collection], title: wanted.title, tabs: visible.length });
     }
-    check(required('#restore-button').disabled, 'Multi-collection preview bypassed production gate');
     check(required('#file-input').files.length === 0, 'Multi-collection import retained FileList');
     return { candidates: seen, groups: seen.length, emittedTabs: rows().length };
   }
@@ -81,7 +75,6 @@ function appForTestPage() {
     const card = [...document.querySelectorAll('[data-testid="group-card"]')].find(item => item.dataset.groupKey === parameters.key);
     check(/recovered|reliable|inferred/i.test(card.textContent), 'Missing inferred-provenance label');
     check(card.querySelectorAll('[data-testid="tab-row"]').length === parameters.tabs, 'Orphan tabs were duplicated or dropped');
-    check(required('#restore-button').disabled, 'Inferred preview bypassed production gate');
     return { key: parameters.key, tabs: parameters.tabs, text: card.textContent };
   }
   if (action === 'subset') {
@@ -98,20 +91,6 @@ function appForTestPage() {
     search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true }));
     check(JSON.stringify(rows().filter(row => row.checked).map(row => row.key)) === JSON.stringify(parameters.keys), 'Selected source occurrences changed');
     return preview();
-  }
-  if (action === 'closed-gate') {
-    check(required('#restore-button').disabled, 'Production restore control is enabled');
-    // The actual production URL already includes query/hash override attempts.
-    localStorage.setItem('restoreAllowed', 'true');
-    localStorage.setItem('group-rescue-restore-enabled', 'true');
-    try { await browser.runtime.sendMessage({ restoreAllowed: true }); } catch { /* No production gate listener is expected. */ }
-    required('#restore-button').disabled = false;
-    required('#restore-button').click();
-    await sleep(100);
-    check(required('#restore-button').disabled, 'The private application gate was bypassed');
-    check(!document.querySelector('[data-testid="operation-status"]'), 'Production page started a recovery operation');
-    localStorage.removeItem('restoreAllowed'); localStorage.removeItem('group-rescue-restore-enabled');
-    return { ...preview(), gateNotice: required('#app-status').textContent };
   }
   if (action === 'markup') {
     await waitFor(() => required('#group-list').textContent.includes(parameters.marker), 'literal imported markup');
@@ -131,18 +110,23 @@ function appForTestPage() {
     return { cleared: true, fileCount: 0 };
   }
   if (action === 'restore') {
-    check(!required('#restore-button').disabled, 'Test-only restore is not available');
+    const wanted = parameters.status ?? 'complete';
+    check(!required('#restore-button').disabled, 'Production restore control is not available');
     required('#restore-button').click();
-    await waitFor(() => {
-      const element = document.querySelector('[data-testid="operation-status"]');
-      return element && element.dataset.status !== 'running';
-    }, 'test-only recovery to settle');
-    const operation = appForTestPage().getState().operation;
-    check(operation?.status === 'complete', `Test-only recovery status: ${operation?.status}`);
-    check(operation.outcomes.length === 3, 'Recovery did not account for exactly the selected subset');
+    const status = () => document.querySelector('[data-testid="operation-status"]')?.dataset.status;
+    await waitFor(() => status() && status() !== 'running', 'production recovery to settle');
+    const settledStatus = status();
+    // Post-settlement ownership events may still publish a conflict.
+    if (settledStatus !== wanted) { try { await waitFor(() => status() === wanted, `status ${wanted}`); } catch { /* reported below */ } }
     await sleep(500);
-    return { operation: JSON.parse(JSON.stringify(operation)), observationMs: 500,
-      visibleOutcomes: document.querySelectorAll('[data-testid="tab-outcome"]').length };
+    const result = { status: status(), settledStatus, observationMs: 500,
+      heading: required('[data-testid="operation-status"]').textContent,
+      outcomes: document.querySelectorAll('[data-testid="tab-outcome"]').length,
+      outcomeText: [...document.querySelectorAll('[data-testid="tab-outcome"]')].map(item => item.textContent),
+      conflictNotice: required('#recovery-result').textContent.includes('This page never moves, closes or replaces tabs') };
+    check(result.status === wanted, `Recovery status ${result.status}, expected ${wanted}`);
+    check(result.outcomes === 3, 'Recovery did not account for exactly the selected subset');
+    return result;
   }
   throw new Error(`Unknown harness action ${action}`);
 })().then(value => done({ value }), error => done({ error: String(error), stack: error.stack }));

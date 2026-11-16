@@ -8,7 +8,7 @@ export interface FileParser {
 export interface ApplicationOptions {
   readonly parser: FileParser;
   readonly restorer: GroupRestorer;
-  /** Test-only capability injection. The normal extension always supplies false. */
+  /** Product gate. Defaults closed; the shipped bootstrap supplies true. */
   readonly restoreAllowed?: boolean;
 }
 
@@ -103,7 +103,7 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
       }
     },
     async restore(selection: RecoverySelection) {
-      if (!restoreAllowed) { notice('Restoration is disabled in this preview build while a Firefox isolation issue is investigated.'); return; }
+      if (!restoreAllowed) { notice('Restoration is disabled in this build.'); return; }
       if (state.phase !== 'preview' || restoreWork) return;
       const group = state.parseResult?.groups.find(candidate => candidate.key === selection.groupKey);
       if (!group) { notice('Select a group from the loaded backup.'); return; }
@@ -117,7 +117,7 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
       return run((signal, onProgress) => options.restorer.restore(planId, { signal, onProgress }));
     },
     async retry() {
-      if (!restoreAllowed) { notice('Restoration is disabled in this preview build while a Firefox isolation issue is investigated.'); return; }
+      if (!restoreAllowed) { notice('Restoration is disabled in this build.'); return; }
       if (state.phase !== 'preview' || restoreWork || !state.operation) return;
       let latest: RestoreSnapshot | undefined;
       try { latest = options.restorer.getSnapshot(state.operation.operationId); }

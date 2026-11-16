@@ -11,6 +11,17 @@ const collectionNames: Readonly<Record<GroupCollection, string>> = {
   '_closedWindows.closedGroups': 'Closed groups in closed-window records',
 };
 const colors = new Set<GroupColor>(['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange']);
+const titleLimit = 256;
+const urlLimit = 512;
+const colorLimit = 64;
+
+function excerpt(value: string, limit: number): string {
+  return value.length > limit ? `${value.slice(0, limit - 1)}…` : value;
+}
+
+function matches(value: string | undefined, term: string): boolean {
+  return value !== undefined && value.toLocaleLowerCase().includes(term);
+}
 
 function eligible(tab: RecoverableTab): boolean {
   if (tab.eligibility !== 'http-https') return false;
@@ -47,6 +58,11 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   const consents = new Map<string, Set<string>>();
   const shownCounts = new Map<string, number>();
   const pageSize = 100;
+  const groupPageSize = 20;
+  let shownGroups = groupPageSize;
+  let sourceTabs = new Map<string, RecoverableTab>();
+  let diagnosticSequence = 0;
+  let diagnosticViews = new WeakMap<readonly Diagnostic[], { id: number; shown: number; open: boolean }>();
   let activeGroupKey: string | undefined;
   let query = '';
   let localError: string | undefined;
@@ -68,14 +84,22 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   const gate = make('aside', undefined, 'callout');
   gate.id = 'restore-gate';
   gate.dataset.testid = 'restore-gate';
-  gate.append(make('strong', 'Preview build'), make('p', 'You can inspect backups and choose tabs. Restoration is disabled while a Firefox isolation issue is investigated.'));
+  const gateTitle = make('strong');
+  const gateText = make('p');
+  gate.append(gateTitle, gateText);
+  function renderGate(): void {
+    gateTitle.textContent = state.restoreAllowed ? 'Before you recover' : 'Restoration unavailable';
+    gateText.textContent = state.restoreAllowed
+      ? 'Recovery opens a new window and adds your tabs one step at a time. Avoid moving, closing, pinning or regrouping tabs until it finishes. If Firefox reports a change, recovery stops and lists what happened. A change made at the exact moment Firefox groups or styles the tabs can still take effect: a tab may be pulled into the recovery window, or a recovered group you moved may receive tabs or its name and color in its new window. Nothing is moved back automatically.'
+      : 'You can inspect backups and choose tabs. Restoration is disabled in this build.';
+  }
 
   const importSection = make('section', undefined, 'panel import-panel');
   importSection.setAttribute('aria-labelledby', 'import-heading');
   const importHeading = make('h2', '1. Choose a backup copy');
   importHeading.id = 'import-heading';
   const guidance = make('p', 'First copy a backup from your Firefox profile’s sessionstore-backups folder. Select the copy so Firefox can continue managing the original files.');
-  const localNote = make('p', 'Files stay on this device. This preview reads saved, window-associated and closed groups from supported, unencrypted Firefox backups. Recovered groups with missing or conflicting details are clearly marked.', 'muted');
+  const localNote = make('p', 'Files stay on this device. Group Rescue reads saved, window-associated and closed groups from supported, unencrypted Firefox backups. Recovered groups with missing or conflicting details are clearly marked.', 'muted');
   const fileLabel = make('label', 'Firefox session backup');
   fileLabel.htmlFor = 'file-input';
   const fileInput = make('input');
@@ -121,9 +145,11 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   search.setAttribute('aria-describedby', 'search-note');
   const searchNote = make('p', 'Searching does not change your selections.', 'muted compact');
   searchNote.id = 'search-note';
+  const excerptNote = make('p', 'Long names and URLs are shortened in this preview. Search checks their full text; recovery retains the original URL.', 'muted compact');
+  excerptNote.id = 'excerpt-note';
   const groupList = make('div', undefined, 'group-list');
   groupList.id = 'group-list';
-  previewSection.append(previewHeading, previewSummary, parseDiagnostics, searchLabel, search, searchNote, groupList);
+  previewSection.append(previewHeading, previewSummary, parseDiagnostics, searchLabel, search, searchNote, excerptNote, groupList);
 
   const restoreSection = make('section', undefined, 'panel restore-panel');
   restoreSection.setAttribute('aria-labelledby', 'restore-heading');
@@ -137,7 +163,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   const consentNote = make('p', undefined, 'muted');
   consentNote.id = 'consent-note';
   restoreButton.setAttribute('aria-describedby', 'consent-note restore-gate');
-  restoreSection.append(restoreHeading, selectionSummary, consentNote, restoreNote, restoreButton);
+  restoreSection.append(restoreHeading, selectionSummary, consentNote, restoreNote, gate, restoreButton);
 
   const resultSection = make('section', undefined, 'panel result-panel');
   resultSection.id = 'recovery-result';
@@ -145,21 +171,63 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   resultSection.setAttribute('aria-labelledby', 'result-heading');
   const retryButton = button('retry-button', 'Retry failed work', 'button secondary');
   const footer = make('footer', 'Imported backup data is kept in memory. Clear the loaded backup when you finish.', 'page-footer');
-  shell.append(header, gate, importSection, statusRegion, errorRegion, previewSection, restoreSection, resultSection, footer);
+  shell.append(header, importSection, statusRegion, errorRegion, previewSection, restoreSection, resultSection, footer);
   root.replaceChildren(shell);
 
   function diagnostics(values: readonly Diagnostic[], label: string): HTMLElement | undefined {
     if (!values.length) return undefined;
+    let view = diagnosticViews.get(values);
+    if (!view) {
+      view = { id: diagnosticSequence++, shown: pageSize, open: false };
+      diagnosticViews.set(values, view);
+    }
+    const record = view;
     const details = make('details', undefined, 'diagnostics');
     details.append(make('summary', `${label} (${values.length})`));
-    const list = make('ul');
-    for (const value of values) {
-      const item = make('li');
-      item.append(make('span', value.message), make('span', ` ${value.sourcePath} · ${value.code}`, 'diagnostic-source'));
-      list.append(item);
-    }
-    details.append(list);
+    details.open = record.open;
+    details.addEventListener('toggle', () => { record.open = details.open; });
+    const content = make('div');
+    details.append(content);
+    const draw = (fallbackId?: string): void => {
+      const activeId = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
+      content.replaceChildren();
+      const list = make('ul');
+      for (const [index, value] of values.slice(0, record.shown).entries()) {
+        const item = make('li');
+        item.id = `diagnostic-${record.id}-${index}`;
+        item.tabIndex = -1;
+        item.append(make('span', excerpt(value.message, urlLimit)), make('span', ` ${excerpt(value.sourcePath, titleLimit)} · ${excerpt(value.code, colorLimit)}`, 'diagnostic-source'));
+        list.append(item);
+      }
+      content.append(list);
+      if (values.length > pageSize) {
+        const count = make('p', `Showing ${Math.min(record.shown, values.length)} of ${values.length} details.`, 'muted compact');
+        count.dataset.testid = 'diagnostic-page-summary';
+        content.append(count);
+      }
+      if (record.shown < values.length) {
+        const more = button(`show-more-diagnostics-${record.id}`, `Show ${Math.min(pageSize, values.length - record.shown)} more details`, 'text-button');
+        more.dataset.testid = 'show-more-diagnostics';
+        more.addEventListener('click', () => {
+          const firstNew = record.shown;
+          record.shown += pageSize;
+          draw(`diagnostic-${record.id}-${firstNew}`);
+        });
+        content.append(more);
+      }
+      // The initial fragment is not mounted yet; focus recovery matters only
+      // for an explicit expansion of an already-mounted diagnostic list.
+      if (fallbackId) restoreFocus(activeId, fallbackId);
+    };
+    draw();
     return details;
+  }
+
+  function restoreFocus(activeId: string, fallbackId?: string): void {
+    const focused = activeId ? document.getElementById(activeId) : null;
+    const fallback = fallbackId ? document.getElementById(fallbackId) : null;
+    if (focused instanceof HTMLElement && root.contains(focused)) focused.focus({ preventScroll: true });
+    else if (fallback instanceof HTMLElement && root.contains(fallback)) fallback.focus({ preventScroll: false });
   }
 
   function selectedGroup(): RecoverableGroup | undefined {
@@ -170,6 +238,9 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     selections.clear();
     consents.clear();
     shownCounts.clear();
+    shownGroups = groupPageSize;
+    diagnosticViews = new WeakMap();
+    diagnosticSequence = 0;
     activeGroupKey = undefined;
     query = '';
     search.value = '';
@@ -192,29 +263,36 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     const group = selectedGroup();
     const selected = group?.tabs.filter(tab => selections.get(group.key)?.has(tab.key)) ?? [];
     const needsConsent = selected.filter(tab => tab.sourceContext === 'container' && !consents.get(group!.key)?.has(tab.key)).length;
-    selectionSummary.textContent = group ? `${selected.length} of ${group.tabs.length} tabs selected in “${group.title || 'Untitled group'}”.` : 'Choose a group to inspect its selection.';
+    selectionSummary.textContent = group ? `${selected.length} of ${group.tabs.length} tabs selected in “${excerpt(group.title || 'Untitled group', titleLimit)}”.` : 'Choose a group to inspect its selection.';
     consentNote.textContent = needsConsent ? `${needsConsent} selected container tab${needsConsent === 1 ? ' needs' : 's need'} explicit acknowledgement below before restoration.` :
       'Duplicate URLs remain separate tabs. Your selection is restored in its original order.';
     const busy = state.phase === 'parsing' || state.phase === 'restoring' || state.phase === 'clearing';
     restoreButton.disabled = !state.restoreAllowed || busy || !selected.length || needsConsent > 0;
-    restoreButton.setAttribute('aria-describedby', state.restoreAllowed ? 'consent-note' : 'consent-note restore-gate');
-    gate.hidden = state.restoreAllowed;
+    restoreButton.setAttribute('aria-describedby', 'consent-note restore-gate');
+    renderGate();
     restoreSection.hidden = !state.parseResult?.groups.length;
   }
 
-  function renderGroups(): void {
+  function renderGroups(fallbackId?: string): void {
     const activeId = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
     groupList.replaceChildren();
     const groups = state.parseResult?.groups ?? [];
     const term = query.trim().toLocaleLowerCase();
     const busy = state.phase === 'parsing' || state.phase === 'restoring' || state.phase === 'clearing';
-    let visibleGroups = 0;
-    for (const [groupIndex, group] of groups.entries()) {
-      const groupMatch = !term || group.title.toLocaleLowerCase().includes(term);
+    const matchingGroups = groups.map((group, groupIndex) => {
+      const groupMatch = !term || matches(group.title, term);
       const visibleTabs = group.tabs.map((tab, tabIndex) => ({ tab, tabIndex })).filter(({ tab }) =>
-        groupMatch || `${tab.title ?? ''}\n${tab.url ?? ''}`.toLocaleLowerCase().includes(term));
-      if (!groupMatch && !visibleTabs.length) continue;
-      visibleGroups++;
+        groupMatch || matches(tab.title, term) || matches(tab.url, term));
+      return { group, groupIndex, groupMatch, visibleTabs };
+    }).filter(value => value.groupMatch || value.visibleTabs.length > 0);
+    if (groups.length) {
+      const summary = make('p', `Showing ${Math.min(shownGroups, matchingGroups.length)} of ${matchingGroups.length} ${term ? 'matching ' : ''}groups${term ? ` (${groups.length} loaded)` : ''}.`, 'muted compact');
+      summary.id = 'group-page-summary';
+      summary.dataset.testid = 'group-page-summary';
+      summary.setAttribute('role', 'status');
+      groupList.append(summary);
+    }
+    for (const { group, groupIndex, groupMatch, visibleTabs } of matchingGroups.slice(0, shownGroups)) {
       const card = make('section', undefined, 'group-card');
       card.dataset.testid = 'group-card';
       card.dataset.groupKey = group.key;
@@ -229,7 +307,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       radio.dataset.groupKey = group.key;
       radio.checked = activeGroupKey === group.key;
       radio.disabled = busy;
-      radio.setAttribute('aria-label', `Choose group ${group.title || 'Untitled group'}`);
+      radio.setAttribute('aria-label', `Choose group ${excerpt(group.title || 'Untitled group', titleLimit)}`);
       radio.addEventListener('change', () => { if (radio.checked) { activeGroupKey = group.key; renderGroups(); renderSelection(); } });
       const color = group.color !== undefined && colors.has(group.color) ? group.color : 'grey';
       const swatch = make('span', undefined, `group-color color-${color}`);
@@ -238,13 +316,13 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       heading.id = headingId;
       const groupLabel = make('label');
       groupLabel.htmlFor = radio.id;
-      groupLabel.append(swatch, make('span', group.title || 'Untitled group'));
+      groupLabel.append(swatch, make('span', excerpt(group.title || 'Untitled group', titleLimit)));
       heading.append(groupLabel);
       groupHeader.append(radio, heading);
       const available = group.tabs.filter(eligible).length;
       const windowRecord = group.provenance.windowOrdinal === undefined ? '' : ` · Window record ${group.provenance.windowOrdinal + 1}`;
       const metadata = make('p', `${collectionNames[group.provenance.collection]}${windowRecord} · ${group.tabs.length} tabs · ${available} available · ${group.tabs.length - available} unavailable`, 'muted compact');
-      const appearance = make('p', `Color: ${group.color ?? group.sourceColor ?? 'unspecified'} · ${group.collapsed === true ? 'Originally collapsed' : group.collapsed === false ? 'Originally expanded' : 'Collapse state unavailable'}`, 'muted compact');
+      const appearance = make('p', `Color: ${excerpt(group.color ?? group.sourceColor ?? 'unspecified', colorLimit)} · ${group.collapsed === true ? 'Originally collapsed' : group.collapsed === false ? 'Originally expanded' : 'Collapse state unavailable'}`, 'muted compact');
       card.append(groupHeader, metadata, appearance);
       if (group.provenance.inferred) card.append(make('p',
         'Recovered without reliable group details. The tab references were preserved; the original name, color or collapse state may be unavailable.', 'callout'));
@@ -268,6 +346,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       const shown = shownCounts.get(group.key) ?? pageSize;
       for (const { tab, tabIndex } of visibleTabs.slice(0, shown)) {
         const item = make('li', undefined, 'tab-row');
+        item.id = `tab-row-${groupIndex}-${tabIndex}`;
+        item.tabIndex = -1;
         item.dataset.testid = 'tab-row';
         item.dataset.tabKey = tab.key;
         const checkbox = make('input');
@@ -283,10 +363,10 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
           renderGroups(); renderSelection();
         });
         const text = make('div', undefined, 'tab-copy');
-        const label = make('label', tab.title || tab.url || `Tab ${tab.ordinal + 1}`, 'tab-title');
+        const label = make('label', tab.title ? excerpt(tab.title, titleLimit) : tab.url ? excerpt(tab.url, urlLimit) : `Tab ${tab.ordinal + 1}`, 'tab-title');
         label.htmlFor = checkbox.id;
         text.append(label);
-        if (tab.url) text.append(make('p', tab.url, 'tab-url'));
+        if (tab.url) text.append(make('p', excerpt(tab.url, urlLimit), 'tab-url'));
         if (!eligible(tab)) text.append(make('p', unavailableReason(tab), 'unavailable-reason'));
         if (tab.sourceContext === 'container' && eligible(tab)) {
           const consentLabel = make('label', undefined, 'container-consent');
@@ -322,19 +402,30 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
           showMore.disabled = busy;
           showMore.addEventListener('click', () => {
             shownCounts.set(group.key, shown + pageSize);
-            renderGroups();
+            renderGroups(`tab-row-${groupIndex}-${visibleTabs[shown]?.tabIndex ?? 0}`);
           });
           card.append(showMore);
         }
       }
       groupList.append(card);
     }
-    if (groups.length && visibleGroups === 0) groupList.append(make('p', 'No groups or tabs match this search. Your selections are unchanged.', 'empty-state'));
-    const focused = activeId ? document.getElementById(activeId) : null;
-    if (focused instanceof HTMLElement && root.contains(focused)) focused.focus({ preventScroll: true });
+    if (matchingGroups.length > shownGroups) {
+      const more = button('show-more-groups', `Show ${Math.min(groupPageSize, matchingGroups.length - shownGroups)} more groups`, 'text-button');
+      more.dataset.testid = 'show-more-groups';
+      more.disabled = busy;
+      more.addEventListener('click', () => {
+        const firstNew = matchingGroups[shownGroups];
+        shownGroups += groupPageSize;
+        renderGroups(firstNew ? `group-select-${firstNew.groupIndex}` : undefined);
+      });
+      groupList.append(more);
+    }
+    if (groups.length && matchingGroups.length === 0) groupList.append(make('p', 'No groups or tabs match this search. Your selections are unchanged.', 'empty-state'));
+    restoreFocus(activeId, fallbackId);
   }
 
-  function renderOperation(operation: RestoreSnapshot | undefined): void {
+  function renderOperation(operation: RestoreSnapshot | undefined, fallbackId?: string): void {
+    const activeId = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
     resultSection.hidden = operation === undefined;
     resultSection.replaceChildren();
     if (!operation) { lastOperationId = undefined; shownOutcomes = pageSize; return; }
@@ -360,19 +451,20 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     summary.setAttribute('aria-live', 'polite');
     resultSection.append(heading, progress, summary);
     if (operation.cancellation.requested) resultSection.append(make('p', 'Cancellation stops further work. Tabs already created are kept. Cancelled operations cannot be retried.', 'muted'));
-    if (operation.status === 'conflicted') resultSection.append(make('p', 'The destination or recovered tabs changed during recovery. Review the created tabs in Firefox; this page will not reclaim or replace them.', 'callout'));
+    if (operation.status === 'conflicted') resultSection.append(make('p', 'The recovery window or its tabs changed while recovery was running, so it stopped. Check the tab outcomes below and your other windows: a change made during a grouping or styling step may still have taken effect, such as a tab pulled into the recovery window or a moved recovered group receiving tabs, name or color in another window. This page never moves, closes or replaces tabs to undo that.', 'callout'));
     const details = make('details', undefined, 'outcome-details');
     details.open = operation.status !== 'running';
     details.append(make('summary', `Individual tab outcomes (${operation.outcomes.length})`));
     const list = make('ul', undefined, 'outcome-list');
-    const sourceTabs = new Map(state.parseResult?.groups.flatMap(group => group.tabs.map(tab => [tab.key, tab] as const)) ?? []);
-    for (const outcome of operation.outcomes.slice(0, shownOutcomes)) {
+    for (const [index, outcome] of operation.outcomes.slice(0, shownOutcomes).entries()) {
       const tab = sourceTabs.get(outcome.key);
       const item = make('li');
+      item.id = `outcome-${index}`;
+      item.tabIndex = -1;
       item.dataset.testid = 'tab-outcome';
       item.dataset.tabKey = outcome.key;
-      item.append(make('strong', tab?.title || tab?.url || 'Selected tab'),
-        make('p', `Creation: ${{ pending: 'not attempted yet', created: 'created', failed: 'failed', cancelled: 'not attempted (cancelled)', uncertain: 'result unconfirmed' }[outcome.creation]} · Location: ${{ 'not-created': 'no created tab', owned: 'recovery window', moved: 'moved outside recovery', removed: 'removed', unknown: 'unconfirmed' }[outcome.presence]} · Grouping: ${{ pending: 'not grouped yet', grouped: 'grouped', failed: 'failed', uncertain: 'unconfirmed' }[outcome.grouping]}`, 'muted compact'));
+      item.append(make('strong', tab?.title ? excerpt(tab.title, titleLimit) : tab?.url ? excerpt(tab.url, urlLimit) : 'Selected tab'),
+        make('p', `Creation: ${outcome.diagnostics.some(item => item.code === 'tab-not-attempted') ? 'not attempted (recovery stopped)' : { pending: 'not attempted yet', created: 'created', failed: 'failed', cancelled: 'not attempted (cancelled)', uncertain: 'result unconfirmed' }[outcome.creation]} · Location: ${{ 'not-created': 'no created tab', owned: 'recovery window', moved: 'moved outside recovery', removed: 'removed', unknown: 'unconfirmed' }[outcome.presence]} · Grouping: ${{ pending: 'not grouped yet', grouped: 'grouped', failed: 'failed', uncertain: 'unconfirmed' }[outcome.grouping]}`, 'muted compact'));
       const warnings = diagnostics(outcome.diagnostics, 'Outcome details');
       if (warnings) item.append(warnings);
       list.append(item);
@@ -383,7 +475,11 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       if (shownOutcomes < operation.outcomes.length) {
         const showMore = button('show-more-outcomes', `Show ${Math.min(pageSize, operation.outcomes.length - shownOutcomes)} more outcomes`, 'text-button');
         showMore.dataset.testid = 'show-more-outcomes';
-        showMore.addEventListener('click', () => { shownOutcomes += pageSize; renderOperation(state.operation); });
+        showMore.addEventListener('click', () => {
+          const firstNew = shownOutcomes;
+          shownOutcomes += pageSize;
+          renderOperation(state.operation, `outcome-${firstNew}`);
+        });
         details.append(showMore);
       }
     }
@@ -397,6 +493,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       Object.values(operation.metadata).some(value => value === 'failed'));
     retryButton.disabled = !state.restoreAllowed || state.phase !== 'preview' || !retryable;
     resultSection.append(retryButton);
+    if (fallbackId) restoreFocus(activeId, fallbackId);
   }
 
   function render(next: RecoveryViewState): void {
@@ -406,11 +503,17 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     const newImport = (state.phase === 'parsing' && lastPhase !== 'parsing') || state.fileName !== lastFileName;
     const newResult = state.parseResult !== undefined && state.parseResult !== lastResult;
     const cleared = (state.phase === 'empty' || state.phase === 'clearing') && !state.parseResult;
+    if (state.parseResult !== lastResult || cleared) {
+      sourceTabs.clear();
+      if (!cleared) for (const group of state.parseResult?.groups ?? []) {
+        for (const tab of group.tabs) sourceTabs.set(tab.key, tab);
+      }
+    }
     if (newImport || newResult || cleared) resetSelection();
     initializeSelection();
     fileInput.disabled = busy;
     if (cleared) fileInput.value = '';
-    fileSummary.textContent = state.fileName ? `Loaded copy: ${state.fileName}` : 'No backup loaded.';
+    fileSummary.textContent = state.fileName ? `Loaded copy: ${excerpt(state.fileName, titleLimit)}` : 'No backup loaded.';
     clearButton.disabled = state.phase === 'clearing' || (!state.fileName && !state.parseResult && !state.operation && state.phase === 'empty');
     cancelButton.hidden = state.phase !== 'parsing' && state.phase !== 'restoring';
     cancelButton.disabled = state.phase === 'clearing';
@@ -459,7 +562,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     fileInput.value = '';
     invoke(() => app.importFile(file), 'The backup could not be processed. Choose another copy or clear the loaded data.');
   });
-  search.addEventListener('input', () => { query = search.value; shownCounts.clear(); renderGroups(); });
+  search.addEventListener('input', () => { query = search.value; shownCounts.clear(); shownGroups = groupPageSize; renderGroups(); });
   cancelButton.addEventListener('click', () => {
     try { app.cancel(); }
     catch { localError = 'Cancellation could not be requested. Keep this page open and review its status.'; render(state); }
@@ -481,6 +584,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     disposed = true;
     unsubscribe();
     selections.clear(); consents.clear(); shownCounts.clear();
+    sourceTabs.clear(); diagnosticViews = new WeakMap();
     state = { phase: 'empty', restoreAllowed: false };
     lastResult = undefined;
     fileInput.value = '';

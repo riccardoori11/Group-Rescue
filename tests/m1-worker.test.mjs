@@ -121,3 +121,95 @@ for (const failure of ['constructor', 'post-message', 'error-event', 'message-er
     assert.equal(terminated, failure === 'constructor' ? 0 : 1);
   });
 }
+
+test('M1 native FileReader supervision: abortable reads release handlers on every terminal path', { skip, timeout: 5_000 }, async t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'FileReader');
+  const readers = [];
+  class MockFileReader {
+    static LOADING = 1;
+    readyState = 0;
+    result = null;
+    onload = null;
+    onerror = null;
+    onabort = null;
+    aborts = 0;
+    readAsArrayBuffer(file) {
+      this.readyState = MockFileReader.LOADING;
+      this.file = file;
+      if (file.throwRead) throw new Error('SYNTHETIC_PRIVATE_READER_ERROR');
+    }
+    abort() { this.aborts++; this.readyState = 2; this.onabort?.({}); }
+    constructor() { readers.push(this); }
+    complete(value = new ArrayBuffer(1)) { this.readyState = 2; this.result = value; this.onload?.({}); }
+    fail() { this.readyState = 2; this.onerror?.({ message: 'SYNTHETIC_PRIVATE_READER_ERROR' }); }
+  }
+  Object.defineProperty(globalThis, 'FileReader', { configurable: true, writable: true, value: MockFileReader });
+  const tick = () => new Promise(resolve => setImmediate(resolve));
+  const released = reader => {
+    assert.equal(reader.onload, null); assert.equal(reader.onerror, null); assert.equal(reader.onabort, null);
+  };
+  const file = { size: 1, arrayBuffer() { throw new Error('Native reader must not use unabortable fallback'); } };
+  try {
+    await t.test('success feeds worker once, releases handlers and does not abort a completed read', async () => {
+      const fake = stalledFactory(), parser = new parserModule.WorkerRecoveryParser({ workerFactory: fake.factory });
+      const running = parser.parseFile(file, limits); await tick();
+      const reader = readers.at(-1); reader.complete(); await fake.entered.promise;
+      released(reader); assert.equal(reader.aborts, 0);
+      fake.state.handler({ data: { status: 'ok', groups: [], diagnostics: [] } });
+      assert.equal((await running).status, 'ok'); assert.equal(fake.state.terminated, 1);
+    });
+    await t.test('pre-abort and size rejection construct no reader or worker', async () => {
+      const fake = stalledFactory(), parser = new parserModule.WorkerRecoveryParser({ workerFactory: fake.factory });
+      const before = readers.length, controller = new AbortController(); controller.abort();
+      assert.equal((await parser.parseFile(file, limits, controller.signal)).status, 'cancelled');
+      assert.equal((await parser.parseFile({ ...file, size: limits.maxInputBytes + 1 }, limits)).status, 'limit-exceeded');
+      assert.equal(readers.length, before); assert.equal(fake.state.created, 0);
+    });
+    for (const mode of ['external-abort', 'deadline']) {
+      await t.test(`${mode} physically aborts loading reader; saved late callback cannot start worker`, async () => {
+        const fake = stalledFactory(), parser = new parserModule.WorkerRecoveryParser({ workerFactory: fake.factory });
+        const controller = new AbortController();
+        const running = parser.parseFile(file, { ...limits, maxDurationMs: mode === 'deadline' ? 30 : limits.maxDurationMs }, controller.signal);
+        await tick(); const reader = readers.at(-1), late = reader.onload;
+        if (mode === 'external-abort') controller.abort();
+        const result = await running;
+        assert.equal(result.status, mode === 'deadline' ? 'limit-exceeded' : 'cancelled');
+        assert.equal(reader.aborts, 1); released(reader); assert.equal(fake.state.created, 0);
+        reader.result = new ArrayBuffer(1); late({}); await tick();
+        assert.equal(fake.state.created, 0); assert.equal(reader.aborts, 1);
+        controller.abort(); assert.equal(reader.aborts, 1);
+      });
+    }
+    for (const mode of ['read-error', 'read-throw', 'invalid-result', 'native-abort']) {
+      await t.test(`${mode} is safely classified and releases native handlers`, async () => {
+        const fake = stalledFactory(), parser = new parserModule.WorkerRecoveryParser({ workerFactory: fake.factory });
+        const running = parser.parseFile({ ...file, throwRead: mode === 'read-throw' }, limits);
+        await tick(); const reader = readers.at(-1);
+        if (mode === 'read-error') reader.fail();
+        if (mode === 'invalid-result') reader.complete('wrong result type');
+        if (mode === 'native-abort') reader.abort();
+        const result = await running;
+        assert.equal(result.status, 'invalid'); assert.deepEqual(result.groups, []);
+        assert.doesNotMatch(JSON.stringify(result), /SYNTHETIC_PRIVATE_READER_ERROR/);
+        released(reader); assert.equal(fake.state.created, 0);
+      });
+    }
+    await t.test('replacement read is independent of stale cancelled-reader callbacks', async () => {
+      const fake = stalledFactory(), parser = new parserModule.WorkerRecoveryParser({ workerFactory: fake.factory });
+      const controller = new AbortController();
+      const old = parser.parseFile(file, limits, controller.signal); await tick();
+      const oldReader = readers.at(-1), late = oldReader.onload;
+      controller.abort(); assert.equal((await old).status, 'cancelled');
+      const fresh = parser.parseFile(file, limits); await tick(); const freshReader = readers.at(-1);
+      assert.notEqual(oldReader, freshReader);
+      oldReader.result = new ArrayBuffer(1); late({}); await tick(); assert.equal(fake.state.created, 0);
+      freshReader.complete(); await fake.entered.promise;
+      fake.state.handler({ data: { status: 'ok', groups: [], diagnostics: [] } });
+      assert.equal((await fresh).status, 'ok'); assert.equal(fake.state.created, 1);
+      released(oldReader); released(freshReader);
+    });
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'FileReader', original);
+    else delete globalThis.FileReader;
+  }
+});

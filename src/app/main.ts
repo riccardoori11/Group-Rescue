@@ -10,8 +10,8 @@ if (!root) throw new Error('Recovery page mount is missing.');
 const app = createRecoveryApplication({
   parser: new WorkerRecoveryParser(),
   restorer: createGroupRestorer(host.browser),
-  // No URL, storage or user-setting override. Restore is test-only until the
-  // documented isolation requirement is resolved by a scoped product decision.
-  restoreAllowed: false,
+  // Product decision 2026-11-16: restoration ships with detect-stop-report
+  // isolation (see AGENTS.md). Still no URL, storage or user-setting override.
+  restoreAllowed: true,
 });
 mountRecoveryUI(root, app);

@@ -1,4 +1,6 @@
 import type { RecoveryApplication, RecoveryViewState } from '../types/application.js';
+import { copyInstructions, limitations, noGroupsOutcome } from './guidance.js';
+import type { BackupDetails } from './guidance.js';
 import type {
   Diagnostic, GroupCollection, GroupColor, RecoverableGroup, RecoverableTab, RestoreSnapshot,
 } from '../types/recovery.js';
@@ -74,6 +76,12 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   let lastBusy = false;
   let shownOutcomes = pageSize;
   let lastOperationId: string | undefined;
+  let outcomesOpen: boolean | undefined;
+  let noticeText: string | undefined;
+  let noticePhase: RecoveryViewState['phase'] | undefined;
+  // Optional parser-supplied facts (last update, window/tab counts). Nothing
+  // provides them yet; assign here when ParseResult grows such a field.
+  const backupDetails = (_result: NonNullable<RecoveryViewState['parseResult']>): BackupDetails | undefined => undefined;
 
   const shell = make('main', undefined, 'app-shell');
   const header = make('header', undefined, 'page-header');
@@ -98,7 +106,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   importSection.setAttribute('aria-labelledby', 'import-heading');
   const importHeading = make('h2', '1. Choose a backup copy');
   importHeading.id = 'import-heading';
-  const guidance = make('p', 'First copy a backup from your Firefox profile’s sessionstore-backups folder. Select the copy so Firefox can continue managing the original files.');
+  const guidance = copyInstructions(make);
+  const limits = limitations(make);
   const localNote = make('p', 'Files stay on this device. Group Rescue reads saved, window-associated and closed groups from supported, unencrypted Firefox backups. Recovered groups with missing or conflicting details are clearly marked.', 'muted');
   const fileLabel = make('label', 'Firefox session backup');
   fileLabel.htmlFor = 'file-input';
@@ -106,8 +115,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   fileInput.type = 'file';
   fileInput.id = 'file-input';
   fileInput.dataset.testid = 'file-input';
-  // Firefox upgrade backups may end in a build date rather than a standard
-  // extension. Recognize content in the parser instead of filtering filenames.
+  // Deliberately no `accept` attribute: upgrade.jsonlz4-<build> names have no
+  // usable extension, and the parser recognizes content rather than file names.
   fileInput.setAttribute('aria-describedby', 'file-guidance');
   localNote.id = 'file-guidance';
   const fileSummary = make('p', 'No backup loaded.', 'file-summary');
@@ -116,7 +125,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   const cancelButton = button('cancel-button', 'Cancel');
   const clearButton = button('clear-button', 'Clear loaded backup', 'button secondary');
   importActions.append(cancelButton, clearButton);
-  importSection.append(importHeading, guidance, localNote, fileLabel, fileInput, fileSummary, importActions);
+  importSection.append(importHeading, guidance, limits, localNote, fileLabel, fileInput, fileSummary, importActions);
 
   const statusRegion = make('div', undefined, 'status-region');
   statusRegion.id = 'app-status';
@@ -125,6 +134,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   statusRegion.setAttribute('aria-live', 'polite');
   const errorRegion = make('div', undefined, 'error-region');
   errorRegion.id = 'app-error';
+  errorRegion.tabIndex = -1;
   errorRegion.setAttribute('role', 'alert');
 
   const previewSection = make('section', undefined, 'preview-section');
@@ -135,6 +145,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   previewSummary.id = 'preview-summary';
   const parseDiagnostics = make('div');
   parseDiagnostics.id = 'parse-diagnostics';
+  const noGroups = make('div');
+  noGroups.id = 'no-groups';
   const searchLabel = make('label', 'Search loaded groups and tabs');
   searchLabel.htmlFor = 'group-search';
   const search = make('input');
@@ -149,7 +161,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   excerptNote.id = 'excerpt-note';
   const groupList = make('div', undefined, 'group-list');
   groupList.id = 'group-list';
-  previewSection.append(previewHeading, previewSummary, parseDiagnostics, searchLabel, search, searchNote, excerptNote, groupList);
+  previewHeading.tabIndex = -1;
+  previewSection.append(previewHeading, previewSummary, parseDiagnostics, noGroups, searchLabel, search, searchNote, excerptNote, groupList);
 
   const restoreSection = make('section', undefined, 'panel restore-panel');
   restoreSection.setAttribute('aria-labelledby', 'restore-heading');
@@ -174,11 +187,11 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
   shell.append(header, importSection, statusRegion, errorRegion, previewSection, restoreSection, resultSection, footer);
   root.replaceChildren(shell);
 
-  function diagnostics(values: readonly Diagnostic[], label: string): HTMLElement | undefined {
+  function diagnostics(values: readonly Diagnostic[], label: string, openByDefault = false): HTMLElement | undefined {
     if (!values.length) return undefined;
     let view = diagnosticViews.get(values);
     if (!view) {
-      view = { id: diagnosticSequence++, shown: pageSize, open: false };
+      view = { id: diagnosticSequence++, shown: pageSize, open: openByDefault };
       diagnosticViews.set(values, view);
     }
     const record = view;
@@ -428,8 +441,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     const activeId = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
     resultSection.hidden = operation === undefined;
     resultSection.replaceChildren();
-    if (!operation) { lastOperationId = undefined; shownOutcomes = pageSize; return; }
-    if (operation.operationId !== lastOperationId) shownOutcomes = pageSize;
+    if (!operation) { lastOperationId = undefined; shownOutcomes = pageSize; outcomesOpen = undefined; return; }
+    if (operation.operationId !== lastOperationId) { shownOutcomes = pageSize; outcomesOpen = undefined; }
     lastOperationId = operation.operationId;
     const labels: Readonly<Record<RestoreSnapshot['status'], string>> = {
       running: 'Recovery in progress', complete: 'Recovery complete', partial: 'Recovery partially completed',
@@ -453,7 +466,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     if (operation.cancellation.requested) resultSection.append(make('p', 'Cancellation stops further work. Tabs already created are kept. Cancelled operations cannot be retried.', 'muted'));
     if (operation.status === 'conflicted') resultSection.append(make('p', 'The recovery window or its tabs changed while recovery was running, so it stopped. Check the tab outcomes below and your other windows: a change made during a grouping or styling step may still have taken effect, such as a tab pulled into the recovery window or a moved recovered group receiving tabs, name or color in another window. This page never moves, closes or replaces tabs to undo that.', 'callout'));
     const details = make('details', undefined, 'outcome-details');
-    details.open = operation.status !== 'running';
+    details.open = outcomesOpen ?? operation.status !== 'running';
+    details.addEventListener('toggle', () => { outcomesOpen = details.open; });
     details.append(make('summary', `Individual tab outcomes (${operation.outcomes.length})`));
     const list = make('ul', undefined, 'outcome-list');
     for (const [index, outcome] of operation.outcomes.slice(0, shownOutcomes).entries()) {
@@ -496,6 +510,24 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     if (fallbackId) restoreFocus(activeId, fallbackId);
   }
 
+  /** Moves focus only when the control the user was on has vanished or been disabled. */
+  function focusLost(): boolean {
+    const active = document.activeElement;
+    return !(active instanceof HTMLElement) || active === document.body || !root.contains(active) ||
+      (active as HTMLElement & { disabled?: boolean }).disabled === true || active.hidden !== false;
+  }
+  function manageFocus(failedImport: boolean): void {
+    if (!focusLost() && document.activeElement !== fileInput) return;
+    if (lastPhase === 'parsing' && state.phase === 'preview') {
+      // Reading finished: the file input was disabled while it ran.
+      if (failedImport) errorRegion.focus();
+      else if (!previewSection.hidden) previewHeading.focus();
+    } else if ((lastPhase === 'parsing' || lastPhase === 'clearing' || lastPhase === 'preview' || lastPhase === 'restoring') && state.phase === 'empty') {
+      // Cancel or Clear removed the control that had focus.
+      if (!fileInput.disabled) fileInput.focus();
+    }
+  }
+
   function render(next: RecoveryViewState): void {
     if (disposed) return;
     state = next;
@@ -517,26 +549,39 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     clearButton.disabled = state.phase === 'clearing' || (!state.fileName && !state.parseResult && !state.operation && state.phase === 'empty');
     cancelButton.hidden = state.phase !== 'parsing' && state.phase !== 'restoring';
     cancelButton.disabled = state.phase === 'clearing';
+    // A notice describes the phase it was raised in. The controller copies it
+    // into later states, so drop it once the phase moves on.
+    if (state.notice !== noticeText || noticePhase === undefined) { noticeText = state.notice; noticePhase = state.phase; }
+    const notice = state.notice !== undefined && noticePhase === state.phase ? state.notice : undefined;
+    // A thrown import (as opposed to a classified parse result) is an error.
+    const failedImport = state.phase === 'preview' && !state.parseResult && state.fileName !== undefined && notice !== undefined;
     const statuses = { empty: 'Choose a local backup copy to begin.', parsing: 'Reading and checking your backup…', preview: 'Backup inspection finished.', restoring: 'Recovering selected tabs. Keep this page open.', clearing: 'Cancelling active work and clearing imported data…' };
-    statusRegion.textContent = state.notice ?? statuses[state.phase];
-    errorRegion.hidden = localError === undefined;
-    errorRegion.textContent = localError ?? '';
+    statusRegion.textContent = failedImport ? statuses.preview : notice ?? statuses[state.phase];
+    const errorText = localError ?? (failedImport ? notice : undefined);
+    errorRegion.hidden = errorText === undefined;
+    errorRegion.textContent = errorText ?? '';
     previewSection.hidden = state.parseResult === undefined || state.phase === 'parsing' || state.phase === 'clearing';
+    const hasGroups = (state.parseResult?.groups.length ?? 0) > 0;
+    search.hidden = searchLabel.hidden = searchNote.hidden = excerptNote.hidden = !hasGroups;
     if (state.parseResult) {
       const result = state.parseResult;
       const totalTabs = result.groups.reduce((total, group) => total + group.tabs.length, 0);
       const resultLabels = { ok: 'Backup parsed.', partial: 'Some records need attention.', unsupported: 'This backup format or group layout is not supported.', invalid: 'This backup could not be read safely.', 'limit-exceeded': 'The backup exceeds the current processing limits.', cancelled: 'Backup inspection was cancelled.' };
-      previewSummary.textContent = `${resultLabels[result.status]} ${result.groups.length} groups · ${totalTabs} tab occurrences.`;
+      const failure = result.status !== 'ok' && result.status !== 'partial';
+      previewSummary.textContent = failure ? resultLabels[result.status] : `${resultLabels[result.status]} ${result.groups.length} groups · ${totalTabs} tab occurrences.`;
       if (result !== lastResult) {
         parseDiagnostics.replaceChildren();
-        const warnings = diagnostics(result.diagnostics, 'Import warnings');
+        noGroups.replaceChildren();
+        // Warnings on a clean import stay folded; anything worse is shown open.
+        const warnings = diagnostics(result.diagnostics, result.status === 'ok' ? 'Import warnings' : 'Import problems and warnings', result.status !== 'ok');
         if (warnings) parseDiagnostics.append(warnings);
-        if (result.groups.length === 0 && result.status === 'ok') parseDiagnostics.append(make('p', 'No saved groups were found in the supported collections. A different backup may contain them.', 'empty-state'));
+        if (result.groups.length === 0) noGroups.append(noGroupsOutcome(make, result, state.fileName === undefined ? undefined : excerpt(state.fileName, titleLimit), backupDetails(result)));
       }
-    } else parseDiagnostics.replaceChildren();
+    } else { parseDiagnostics.replaceChildren(); noGroups.replaceChildren(); }
     if (state.parseResult !== lastResult || newImport || cleared || busy !== lastBusy) renderGroups();
     renderSelection();
     renderOperation(state.operation);
+    manageFocus(failedImport);
     lastResult = state.parseResult;
     lastPhase = state.phase;
     lastFileName = state.fileName;

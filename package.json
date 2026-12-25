@@ -12,7 +12,7 @@
     "test": "npm run test:probe && npm run test:m1 && npm run test:app",
     "test:probe": "node tests/restore-probe.test.mjs && node tests/restore-probe-known-defects.test.mjs",
     "test:m1": "node tests/run-m1.mjs --require-implementations",
-    "test:app": "node tests/application.test.mjs",
+    "test:app": "node tests/application.test.mjs && node tests/ui.test.mjs",
     "check": "npm run typecheck && npm run build && npm test"
   },
   "devDependencies": {

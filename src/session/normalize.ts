@@ -41,9 +41,20 @@ export function normalizeTab(source: TabSource, diagnostic: DiagnosticFactory): 
     return { ...base, ...containerMetadata, eligibility: eligibility('invalid-history') };
   }
   const index = own(state, 'index');
-  // Only absence permits the documented last-entry fallback. Zero/null/floats
-  // and out-of-range explicit selections must never select another URL.
-  const current = index === undefined ? entries.length : index;
+  // Firefox 147 SessionHistory.collectCommon writes an empty entries array with
+  // no index for a blank tab. SessionWriter.write's final shutdown trim computes
+  // `tab.index -= lower` on that absent index, which JSON-serializes as null.
+  if (entries.length === 0 && (index === undefined || index === null)) {
+    diagnostics.push(diagnostic('empty-history', `${statePath}.entries`, 'The tab has no history entries, as Firefox records for a blank tab.', 'warning'));
+    return { ...base, ...containerMetadata, eligibility: eligibility('missing-url') };
+  }
+  // Absence, or the null that the final shutdown trim produces from absence,
+  // selects the final entry (Firefox reads `(index || entries.length) - 1`).
+  // Zero/floats/strings and out-of-range selections never select another URL.
+  if (index === null) {
+    diagnostics.push(diagnostic('null-history-index', `${statePath}.index`, 'The history index is null; the final entry is used, as Firefox does.', 'warning'));
+  }
+  const current = index === undefined || index === null ? entries.length : index;
   if (typeof current !== 'number' || !Number.isSafeInteger(current) || current < 1 || current > entries.length) {
     diagnostics.push(diagnostic('invalid-history-index', `${statePath}.index`, 'The current history entry cannot be resolved.'));
     return { ...base, ...containerMetadata, eligibility: eligibility('invalid-history') };

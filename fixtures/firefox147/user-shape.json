@@ -1,0 +1,331 @@
+{
+  "version": [
+    "sessionrestore",
+    1
+  ],
+  "windows": [
+    {
+      "selected": 1,
+      "busy": false,
+      "width": 1280,
+      "height": 800,
+      "screenX": 0,
+      "screenY": 0,
+      "sizemode": "normal",
+      "_lastClosedTabGroupCount": -1,
+      "lastClosedTabGroupId": null,
+      "tabs": [
+        {
+          "entries": [
+            {
+              "url": "https://ff147.example.invalid/home",
+              "title": "Synthetic home",
+              "cacheKey": 0,
+              "ID": 1,
+              "docshellUUID": "{00000000-0000-4000-8000-000000000001}",
+              "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+              "hasUserInteraction": false,
+              "docIdentifier": 1,
+              "persist": true
+            }
+          ],
+          "lastAccessed": 1766000000001,
+          "hidden": false,
+          "searchMode": null,
+          "userContextId": 0,
+          "attributes": {},
+          "index": 1,
+          "requestedIndex": 0,
+          "image": null
+        }
+      ],
+      "groups": [],
+      "closedGroups": [],
+      "_closedTabs": [
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/vanished-b1",
+                "title": "Synthetic vanished-b1",
+                "cacheKey": 0,
+                "ID": 2,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000002}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 2,
+                "persist": true
+              },
+              {
+                "url": "https://ff147.example.invalid/vanished-b2",
+                "title": "Synthetic vanished-b2",
+                "cacheKey": 0,
+                "ID": 3,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000003}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 3,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000003,
+            "hidden": false,
+            "groupId": "1766000000002-17",
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 2,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic vanished-b2",
+          "image": null,
+          "pos": 2,
+          "closedAt": 1766000099991,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 9
+        },
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/ungrouped-closed",
+                "title": "Synthetic ungrouped-closed",
+                "cacheKey": 0,
+                "ID": 4,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000004}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 4,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000004,
+            "hidden": false,
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 1,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic ungrouped-closed",
+          "image": null,
+          "pos": 1,
+          "closedAt": 1766000099992,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 8
+        },
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/vanished-a",
+                "title": "Synthetic vanished-a",
+                "cacheKey": 0,
+                "ID": 5,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000005}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 5,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000005,
+            "hidden": false,
+            "groupId": "1766000000001-4",
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 1,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic vanished-a",
+          "image": null,
+          "pos": 1,
+          "closedAt": 1766000099993,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 7
+        },
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/vanished-b1",
+                "title": "Synthetic vanished-b1",
+                "cacheKey": 0,
+                "ID": 6,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000006}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 6,
+                "persist": true
+              },
+              {
+                "url": "https://ff147.example.invalid/vanished-b2",
+                "title": "Synthetic vanished-b2",
+                "cacheKey": 0,
+                "ID": 7,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000007}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 7,
+                "persist": true
+              },
+              {
+                "url": "https://ff147.example.invalid/vanished-b3",
+                "title": "Synthetic vanished-b3",
+                "cacheKey": 0,
+                "ID": 8,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000008}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 8,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000008,
+            "hidden": false,
+            "groupId": "1766000000002-17",
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 2,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic vanished-b3",
+          "image": null,
+          "pos": 1,
+          "closedAt": 1766000099994,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 6
+        },
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/vanished-b1",
+                "title": "Synthetic vanished-b1",
+                "cacheKey": 0,
+                "ID": 9,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000009}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 9,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000009,
+            "hidden": false,
+            "groupId": "1766000000002-17",
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 1,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic vanished-b1",
+          "image": null,
+          "pos": 1,
+          "closedAt": 1766000099995,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 5
+        }
+      ]
+    }
+  ],
+  "_closedWindows": [
+    {
+      "selected": 1,
+      "busy": false,
+      "width": 1280,
+      "height": 800,
+      "screenX": 0,
+      "screenY": 0,
+      "sizemode": "normal",
+      "_lastClosedTabGroupCount": -1,
+      "lastClosedTabGroupId": null,
+      "closedAt": 1766000050000,
+      "closedId": 3,
+      "tabs": [
+        {
+          "entries": [
+            {
+              "url": "https://ff147.example.invalid/closed-window-ungrouped",
+              "title": "Synthetic closed-window-ungrouped",
+              "cacheKey": 0,
+              "ID": 10,
+              "docshellUUID": "{00000000-0000-4000-8000-000000000010}",
+              "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+              "hasUserInteraction": false,
+              "docIdentifier": 10,
+              "persist": true
+            }
+          ],
+          "lastAccessed": 1766000000010,
+          "hidden": false,
+          "searchMode": null,
+          "userContextId": 0,
+          "attributes": {},
+          "index": 1,
+          "requestedIndex": 0,
+          "image": null
+        }
+      ],
+      "groups": [],
+      "closedGroups": [],
+      "_closedTabs": [
+        {
+          "state": {
+            "entries": [
+              {
+                "url": "https://ff147.example.invalid/closed-window-vanished",
+                "title": "Synthetic closed-window-vanished",
+                "cacheKey": 0,
+                "ID": 11,
+                "docshellUUID": "{00000000-0000-4000-8000-000000000011}",
+                "triggeringPrincipal_base64": "SmIS26zLEdO3ZQBgsLbOywAAAAAAAAAAwAAAAAAAAEY=",
+                "hasUserInteraction": false,
+                "docIdentifier": 11,
+                "persist": true
+              }
+            ],
+            "lastAccessed": 1766000000011,
+            "hidden": false,
+            "groupId": "1766000000003-88",
+            "searchMode": null,
+            "userContextId": 0,
+            "attributes": {},
+            "index": 1,
+            "requestedIndex": 0,
+            "image": null
+          },
+          "title": "Synthetic closed-window-vanished",
+          "image": null,
+          "pos": 1,
+          "closedAt": 1766000099998,
+          "closedInTabGroupId": null,
+          "sourceWindowId": "window0",
+          "closedId": 2
+        }
+      ]
+    }
+  ],
+  "savedGroups": [],
+  "selectedWindow": 1,
+  "session": {
+    "lastUpdate": 1766000200000,
+    "startTime": 1766000000000,
+    "recentCrashes": 0
+  },
+  "global": {},
+  "cookies": []
+}

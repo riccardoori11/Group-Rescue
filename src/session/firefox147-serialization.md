@@ -138,4 +138,6 @@ come to about 100k entries and about 1.5M members, which exceeds
 `maxJsonMembers` 1,000,000 and likely `maxJsonValues` 2,000,000. 5,000 tabs
 exceed `maxHistoryEntries` 200,000. Any one overflow returns `limit-exceeded`
 with no groups at all. `maxExpandedBytes` 128 MiB is also within reach of heavy
-sessions. These defaults need a measured revision by the integrator.
+sessions. The count limits above were raised on
+2026-12-26 to 500,000 history entries, 5,000,000 values and 4,000,000 members
+(`src/types/limits.ts`); the byte limits are unchanged.

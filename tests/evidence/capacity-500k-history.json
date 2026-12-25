@@ -1,0 +1,1935 @@
+{
+  "schemaVersion": 1,
+  "limits": {
+    "maxInputBytes": 33554432,
+    "maxExpandedBytes": 134217728,
+    "maxGroups": 2000,
+    "maxTabs": 20000,
+    "maxHistoryEntries": 500000,
+    "maxJsonValues": 5000000,
+    "maxJsonMembers": 4000000,
+    "maxWindows": 2000,
+    "maxDiagnostics": 10000,
+    "maxNestingDepth": 128,
+    "maxDurationMs": 10000
+  },
+  "productionManifest": {
+    "manifest_version": 2,
+    "name": "Group Rescue",
+    "version": "0.1.0",
+    "description": "Recover selected Firefox tab groups from a local session backup into a new window.",
+    "permissions": [
+      "tabGroups"
+    ],
+    "browser_action": {
+      "default_title": "Open Group Rescue"
+    },
+    "background": {
+      "page": "app/background.html",
+      "persistent": false
+    },
+    "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'",
+    "browser_specific_settings": {
+      "gecko": {
+        "id": "group-rescue-preview@example.invalid"
+      }
+    }
+  },
+  "harnessSha256": {
+    "run-capacity.py": "b372e19aa9de111a46e2d16453bb00bb42cd2e1a440211c0417694f65040a638",
+    "capacity-scenario.mjs": "711d81d4c7032e59d9c960f357286886d686cd20e91005db0dc6342868fd9751",
+    "capture-saved-group.py": "1ede2cd6fa9793e45b86faa6edae8fff70eb443e1c911e89f54082d7e8f5704e"
+  },
+  "fixtureOrigin": "Deterministic synthetic JSON, not a Firefox-captured backup.",
+  "checks": {
+    "productionPermissionsTabGroupsOnly": true,
+    "productionGateTrue": true,
+    "atDefaultCountsAndBoundedDOM": true,
+    "farEndSearchAndPagination": true,
+    "singleGroupRowsBounded": true,
+    "diagnosticsBounded": true,
+    "importedTextAndAriaBounded": true,
+    "over-groups.json:rejected": true,
+    "over-tabs.json:rejected": true,
+    "over-history.json:rejected": true,
+    "over-input-bytes.json:rejected": true,
+    "cancel:noStaleResults": true,
+    "clear:noStaleResults": true,
+    "reimportAfterInterruption": true,
+    "noSyntheticEndpointRequests": true,
+    "productionPackageUnchanged": true
+  },
+  "observations": [
+    {
+      "fixture": "at-default-counts.json",
+      "wallMs": 1119.9542809999912,
+      "summary": "Backup parsed. 2000 groups \u00b7 20000 tab occurrences.",
+      "cards": 20,
+      "rows": 200,
+      "elements": 1324,
+      "restoreDisabled": false,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 40,
+        "maxGapMs": 112,
+        "intervalMs": 25,
+        "elapsedMs": 1095
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "one-large-group.json",
+      "wallMs": 1017.0575700001336,
+      "summary": "Backup parsed. 1 groups \u00b7 20000 tab occurrences.",
+      "cards": 1,
+      "rows": 100,
+      "elements": 578,
+      "restoreDisabled": false,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 36,
+        "maxGapMs": 101,
+        "intervalMs": 25,
+        "elapsedMs": 1010
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "many-diagnostics.json",
+      "wallMs": 157.67644300012762,
+      "summary": "Some records need attention. 1 groups \u00b7 10 tab occurrences.",
+      "cards": 1,
+      "rows": 10,
+      "elements": 432,
+      "restoreDisabled": false,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 5,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 142
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "huge-display-strings.json",
+      "wallMs": 217.46748800001114,
+      "summary": "Some records need attention. 1 groups \u00b7 1 tab occurrences.",
+      "cards": 1,
+      "rows": 1,
+      "elements": 96,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 7,
+        "maxGapMs": 27,
+        "intervalMs": 25,
+        "elapsedMs": 187
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "over-groups.json",
+      "wallMs": 642.7796919999764,
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 84,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 25,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 637
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "over-tabs.json",
+      "wallMs": 653.9875319999737,
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 84,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 25,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 649
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "over-history.json",
+      "wallMs": 642.1600020000824,
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 84,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 25,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 636
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "over-input-bytes.json",
+      "wallMs": 112.3457580001741,
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 84,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 4,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 106
+      },
+      "interruption": null
+    },
+    {
+      "fixture": "at-default-counts.json",
+      "mode": "cancel",
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 62,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 420,
+        "maxGapMs": 31,
+        "intervalMs": 25,
+        "elapsedMs": 10580
+      },
+      "interruption": {
+        "mode": "cancel",
+        "wasPending": true,
+        "elapsedMs": 50
+      },
+      "samples": 209,
+      "observationMs": 10500,
+      "boundary": "Real UI reported pending at interruption; worker start/termination is not instrumented."
+    },
+    {
+      "fixture": "at-default-counts.json",
+      "mode": "clear",
+      "summary": "The backup exceeds the current processing limits.",
+      "cards": 0,
+      "rows": 0,
+      "elements": 62,
+      "restoreDisabled": true,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 420,
+        "maxGapMs": 26,
+        "intervalMs": 25,
+        "elapsedMs": 10581
+      },
+      "interruption": {
+        "mode": "clear",
+        "wasPending": true,
+        "elapsedMs": 50
+      },
+      "samples": 209,
+      "observationMs": 10500,
+      "boundary": "Real UI reported pending at interruption; worker start/termination is not instrumented."
+    },
+    {
+      "fixture": "at-default-counts.json",
+      "wallMs": 949.9202730000889,
+      "summary": "Backup parsed. 2000 groups \u00b7 20000 tab occurrences.",
+      "cards": 20,
+      "rows": 200,
+      "elements": 1324,
+      "restoreDisabled": false,
+      "fileCount": 0,
+      "heartbeat": {
+        "ticks": 34,
+        "maxGapMs": 86,
+        "intervalMs": 25,
+        "elapsedMs": 934
+      },
+      "interruption": null
+    }
+  ],
+  "networkRequests": [],
+  "evidenceBoundary": "Import/preview capacity only; this harness never clicks restore. No recovery, activation, native isolation or secure-erasure claims. Timer gaps observe main-thread scheduling, not worker CPU. RSS is sampled process-tree sum including shared pages, not peak/unique/live-object memory.",
+  "heartbeatThresholdMs": 1000,
+  "fixtures": {
+    "at-default-counts.json": {
+      "sha256": "ef03d1f3be3103a50589cf6cce02bac912b014b907af9ebb3285f6687c04a71c",
+      "bytes": 23408341,
+      "counts": {
+        "groups": 2000,
+        "tabs": 20000,
+        "historyEntries": 500000,
+        "jsonValues": 1092006,
+        "jsonMembers": 570003,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "ok",
+      "exceededBudget": null
+    },
+    "over-groups.json": {
+      "sha256": "a2e317f7ab96ba6f775d4c846ef2d7f0987f80e1c7476000d82ddd82c76fb274",
+      "bytes": 23408393,
+      "counts": {
+        "groups": 2001,
+        "tabs": 20000,
+        "historyEntries": 500000,
+        "jsonValues": 1092010,
+        "jsonMembers": 570006,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "limit-exceeded",
+      "exceededBudget": "maxGroups"
+    },
+    "over-tabs.json": {
+      "sha256": "045b8606bf99a6aeb5650c169bd2d21aa9f4403ef0faa893e8062b32da712f52",
+      "bytes": 23408376,
+      "counts": {
+        "groups": 2000,
+        "tabs": 20001,
+        "historyEntries": 500000,
+        "jsonValues": 1092010,
+        "jsonMembers": 570006,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "limit-exceeded",
+      "exceededBudget": "maxTabs"
+    },
+    "over-history.json": {
+      "sha256": "2595d0834460afb70ad41c8fe6ec39f8bbf5eb275052f6ff3d4a70081d70945a",
+      "bytes": 23408388,
+      "counts": {
+        "groups": 2000,
+        "tabs": 20000,
+        "historyEntries": 500001,
+        "jsonValues": 1092008,
+        "jsonMembers": 570004,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "limit-exceeded",
+      "exceededBudget": "maxHistoryEntries"
+    },
+    "one-large-group.json": {
+      "sha256": "0ab039a514d1a1ec22bfb75db91ae155c57731d0a351856e24f6dc27cd3b5b70",
+      "bytes": 23222615,
+      "counts": {
+        "groups": 1,
+        "tabs": 20000,
+        "historyEntries": 500000,
+        "jsonValues": 1080010,
+        "jsonMembers": 560006,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "ok",
+      "exceededBudget": null
+    },
+    "many-diagnostics.json": {
+      "sha256": "6f11f7b33f2361d7d610e6e9a60cf275481afb845f94608e1c35dfdab89cd3a4",
+      "bytes": 11899,
+      "counts": {
+        "groups": 151,
+        "tabs": 10,
+        "historyEntries": 250,
+        "jsonValues": 702,
+        "jsonMembers": 288,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "partial",
+      "exceededBudget": null
+    },
+    "huge-display-strings.json": {
+      "sha256": "b4646bf708fa94a3adbeb8f49b7b93d7d3a94b3122cf3522f933b25728c72dc9",
+      "bytes": 4194546,
+      "counts": {
+        "groups": 1,
+        "tabs": 1,
+        "historyEntries": 1,
+        "jsonValues": 18,
+        "jsonMembers": 12,
+        "nestingDepth": 8
+      },
+      "expectedStatus": "partial",
+      "exceededBudget": null
+    },
+    "over-input-bytes.json": {
+      "sha256": "2bf190d58998f54d99a10bfaee698f191e3e529cb627e777ec83103437661fbb",
+      "bytes": 33554433,
+      "counts": null,
+      "expectedStatus": "limit-exceeded",
+      "exceededBudget": "maxInputBytes",
+      "note": "Whitespace payload intentionally exceeds File.size budget; must reject before content parsing."
+    }
+  },
+  "preferences": {
+    "marionette.port": 40967,
+    "browser.shell.checkDefaultBrowser": false,
+    "browser.startup.page": 0,
+    "browser.startup.homepage": "about:blank",
+    "browser.startup.homepage_override.mstone": "ignore",
+    "browser.sessionstore.restore_on_demand": true,
+    "browser.sessionstore.encryption.enabled": false,
+    "browser.tabs.groups.enabled": true,
+    "datareporting.policy.dataSubmissionEnabled": false,
+    "toolkit.telemetry.enabled": false,
+    "app.update.auto": false
+  },
+  "browserExecuted": true,
+  "browser": {
+    "browserVersion": "147.0.4",
+    "moz:buildID": "20260213221455",
+    "platformName": "linux",
+    "moz:headless": true
+  },
+  "stage": "normal:at-default-counts.json",
+  "paginationSearch": {
+    "results": [
+      {
+        "query": "Capacity group 1999",
+        "elapsedMs": 54,
+        "rows": 10
+      },
+      {
+        "query": "/g1999/t9/h24",
+        "elapsedMs": 54,
+        "rows": 1
+      }
+    ],
+    "selectionPreserved": true
+  },
+  "singleGroupMore": {
+    "summary": "Backup parsed. 1 groups \u00b7 20000 tab occurrences.",
+    "cards": 1,
+    "rows": 200,
+    "elements": 1078,
+    "restoreDisabled": false,
+    "fileCount": 0,
+    "heartbeat": {
+      "ticks": 36,
+      "maxGapMs": 101,
+      "intervalMs": 25,
+      "elapsedMs": 1024
+    },
+    "interruption": null
+  },
+  "diagnosticsPagination": {
+    "initial": 100,
+    "afterMore": 150
+  },
+  "hugeDisplay": {
+    "maxTextNodeLength": 512,
+    "maxAriaLabelLength": 269,
+    "fullSourceSearch": true,
+    "searchTimings": [
+      {
+        "query": "HIDDEN_GROUP_TAIL",
+        "synchronousDispatchMs": 3,
+        "elapsedWithSettlingMs": 104,
+        "heartbeatTicks": 4,
+        "maxTimerGapMs": 36,
+        "timerIntervalMs": 25,
+        "settlingWaitMs": 100
+      },
+      {
+        "query": "HIDDEN_URL_TAIL",
+        "synchronousDispatchMs": 9,
+        "elapsedWithSettlingMs": 110,
+        "heartbeatTicks": 4,
+        "maxTimerGapMs": 36,
+        "timerIntervalMs": 25,
+        "settlingWaitMs": 100
+      },
+      {
+        "query": "HIDDEN_TITLE_TAIL",
+        "synchronousDispatchMs": 5,
+        "elapsedWithSettlingMs": 108,
+        "heartbeatTicks": 4,
+        "maxTimerGapMs": 29,
+        "timerIntervalMs": 25,
+        "settlingWaitMs": 100
+      }
+    ],
+    "heartbeatThresholdMs": 1000,
+    "timingBoundary": "Observed full-source search/render dispatch and page scheduling on this workload only; not a general CPU or allocation bound."
+  },
+  "packagedSha256": {
+    "app/background.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/background.html": "8afe076adebc5b9e145887e4551b7826b0e8efa1d46040ebfb4134960acf4d44",
+    "app/background.js": "602ee6404a9855da2c6efc98944654495dbf54a3f2b178b3d7106d3841b99dd5",
+    "app/controller.d.ts": "71c453c48ef1a1cdacbefea6da8d69184a6db743718398619c860b130a5fa0fc",
+    "app/controller.js": "64f0a872727d97d7098481c1d61e71f6d8f9c826820b2662910416797de701e8",
+    "app/main.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "app/main.js": "dae9349259bd5e138635a2dd617e7e6cdacdc1d2600db4534f3488d1365527f6",
+    "manifest.json": "2300bcdc433c4d671a0e2f7fcedeaa3354d87221c913f0453b331bfaeb8cfc74",
+    "restore/firefox-api.d.ts": "7dcf9ef037c5e4c6017978cc030c6290e192d3720d34342af8f24fa9de1494a2",
+    "restore/firefox-api.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "restore/group-restorer.d.ts": "ae458296211b9e7811a29577f211bd36cdfea26320281b224859c44317522281",
+    "restore/group-restorer.js": "fbf350ee0d6ba2992fe56b99b1d5f83266978f23e78eb1b32d0595f4e8a96975",
+    "restore/index.d.ts": "47a87a1d77f4f6ccfd01992c0cd4ade458a93f31f856e4520e8077a021469863",
+    "restore/index.js": "16ba78cadafa3696828688563f745736d86af0b7958d98f8b7dc35ed36cca739",
+    "restore/plan.d.ts": "59a349442441d872b32b4dde008866835a8a21fca06cd53ed3d8303458c5483c",
+    "restore/plan.js": "266967d503a850be911f312131918dcd8e2d44a81f21065996a264fd84621403",
+    "session/decode.d.ts": "7fcde10c6b6b5f073bb8db8887f64e69fac083c172370468551944039a468b79",
+    "session/decode.js": "3ba4abb3a1e0ac30d96e9e4fbc11a56bfa6251b94bc07fc70c9ff628506730d0",
+    "session/extract.d.ts": "d4e742f6ca0b2ce063d94fc54361fe9fdf103c8d905efb8e314106b01e5aec03",
+    "session/extract.js": "bdb09220d137462546c0228a4b80fe9b47f94ffeef0caff33d2abdee41bc3ac5",
+    "session/failure.d.ts": "1ac890c0c05eeb1424557f3fc3c90cc918b1483a512d5d6beb473dda05f6b398",
+    "session/failure.js": "cb56482b764f55aec98772465252da103374edd3e86f22250ab99fcbed6ed8ea",
+    "session/index.d.ts": "31db1c47f76400460eda2a48569767da007aaae898dd402d3f311cccd17721ae",
+    "session/index.js": "ca77f1dd2aa8e5ae26d202114d844016c281da779fac7ba644aa982a4a496ed6",
+    "session/normalize.d.ts": "c92f14f8320d194cc4e44cbcb990db1cffaa3b74fdca899467b3a5a87540da57",
+    "session/normalize.js": "d0a45b4711a5acd66c1cc3f24c2e183916b778c3695ab2881c86d105c830fe68",
+    "session/parse.d.ts": "150b9631092dcd4dca36ffe9cbe914d6197d029aeb6dbb3139aff051bfdbd92a",
+    "session/parse.js": "30fb075c3407308b91995fd710276dd4650209dd15c058bf33cd9a1a22f14649",
+    "session/parser.d.ts": "bf890e6b8dabfc63f649cee06ddea85bf53f04ab7e316e2282294b48d4b177e5",
+    "session/parser.js": "431d18d1b1fc00ee13677c014d6d1caa8685c5e069b86ac4736b7670b62a4fed",
+    "session/protocol.d.ts": "4b0a148700031aeca2c125a27cb875cdb30bdd1cdc616719559501f0a47789aa",
+    "session/protocol.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/scan.d.ts": "f95ed56157dd38615e1fd8483fa0bf29a00e88342bbee050a93ac3ac38f0b884",
+    "session/scan.js": "a8d4a3f22f52535be057483697746d68b0350d46678a5dffc1bef0b1d90cac9b",
+    "session/worker.d.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "session/worker.js": "8d9d7cacf54ebd004fa7ccfb4c42ff7a5108d51d718412ab2fe80539cd4ad344",
+    "types/application.d.ts": "de4e056b6da1fa3f97c662c4ef6d74acb29ed7dbd9e36486b128bf978283bd23",
+    "types/application.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "types/limits.d.ts": "642e7fbe24d56dc2d61b64f4669779ba17a6d1390e01ce721c069febf5ee1a77",
+    "types/limits.js": "037ad56cc574a516252dc94a1ca23a7ef6353eac87cf6bc77c1103013f57f413",
+    "types/recovery.d.ts": "f9fba1271477230bc2dbd6fd5b3eacdfab7e833b4cc7ae129da744ca74b63462",
+    "types/recovery.js": "c20c6a59a1331cab8a25fa079bc6fe85b990bedf237af9ac1be6d6a8a0eac4c3",
+    "ui/guidance.d.ts": "9b5751c97db8d0be3aaede8e2eb6f4d519d1e296613d5450afeddc1fba6bd7b0",
+    "ui/guidance.js": "4f6ec54c358d9e37f9d006df07c619cabbccca400ea20ba94bd78183876dec1b",
+    "ui/index.d.ts": "3ff593e815bc8656885f552803e0db0b4e223884bcdba42c65144324faf5f3e5",
+    "ui/index.html": "6518067f29c6f042d20d4bdf2037791bf642b0b18b5d14c978ec2453870861bb",
+    "ui/index.js": "c942e1e436990ab4dd5b644879053c92c2b7dc9325551cb4c39cd7faea52e7a9",
+    "ui/styles.css": "8d9c8d3283b53e4997d374c2290443434d14b6231bd6addd95293ba51f8bd334"
+  },
+  "passed": true,
+  "rss": {
+    "samplingIntervalMs": 100,
+    "samples": [
+      {
+        "atMonotonic": 1039.437784658,
+        "stage": null,
+        "rssBytesSum": 104042496,
+        "processes": 2
+      },
+      {
+        "atMonotonic": 1039.553882696,
+        "stage": null,
+        "rssBytesSum": 166387712,
+        "processes": 2
+      },
+      {
+        "atMonotonic": 1039.668038562,
+        "stage": null,
+        "rssBytesSum": 186810368,
+        "processes": 1
+      },
+      {
+        "atMonotonic": 1039.784028338,
+        "stage": null,
+        "rssBytesSum": 299450368,
+        "processes": 3
+      },
+      {
+        "atMonotonic": 1039.900451186,
+        "stage": null,
+        "rssBytesSum": 489426944,
+        "processes": 5
+      },
+      {
+        "atMonotonic": 1040.014925523,
+        "stage": null,
+        "rssBytesSum": 545304576,
+        "processes": 5
+      },
+      {
+        "atMonotonic": 1040.130036873,
+        "stage": null,
+        "rssBytesSum": 679137280,
+        "processes": 6
+      },
+      {
+        "atMonotonic": 1040.248394813,
+        "stage": null,
+        "rssBytesSum": 727724032,
+        "processes": 6
+      },
+      {
+        "atMonotonic": 1040.366335596,
+        "stage": null,
+        "rssBytesSum": 748785664,
+        "processes": 6
+      },
+      {
+        "atMonotonic": 1040.482947758,
+        "stage": null,
+        "rssBytesSum": 761286656,
+        "processes": 6
+      },
+      {
+        "atMonotonic": 1040.598925585,
+        "stage": null,
+        "rssBytesSum": 927518720,
+        "processes": 8
+      },
+      {
+        "atMonotonic": 1040.720391252,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 897048576,
+        "processes": 7
+      },
+      {
+        "atMonotonic": 1040.843401656,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1033039872,
+        "processes": 7
+      },
+      {
+        "atMonotonic": 1040.958116882,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1318215680,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.072554671,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1317560320,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.188301658,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1330507776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.30322184,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1334398976,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.41811483,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1364639744,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.533723348,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1418297344,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.648623692,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1420431360,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.776822207,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1335169024,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1041.899331295,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1341698048,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.014083116,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1369903104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.129871212,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1444519936,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.24437748,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1451278336,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.359049746,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1466736640,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.473722167,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1459843072,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.598680674,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1496961024,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.724762658,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1471234048,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.850872732,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1497997312,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1042.966082172,
+        "stage": "normal:one-large-group.json",
+        "rssBytesSum": 1368813568,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.0912407,
+        "stage": "normal:many-diagnostics.json",
+        "rssBytesSum": 1369542656,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.228979674,
+        "stage": "normal:many-diagnostics.json",
+        "rssBytesSum": 1366659072,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.362597386,
+        "stage": "normal:huge-display-strings.json",
+        "rssBytesSum": 1368891392,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.506167011,
+        "stage": "normal:huge-display-strings.json",
+        "rssBytesSum": 1381789696,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.638378405,
+        "stage": "normal:huge-display-strings.json",
+        "rssBytesSum": 1384235008,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.758314288,
+        "stage": "normal:huge-display-strings.json",
+        "rssBytesSum": 1386356736,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.874763283,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1454665728,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1043.989661629,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1475420160,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.104534096,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1475645440,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.219251971,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1475825664,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.333987582,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1476136960,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.455599331,
+        "stage": "normal:over-groups.json",
+        "rssBytesSum": 1406119936,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.578866228,
+        "stage": "normal:over-tabs.json",
+        "rssBytesSum": 1508708352,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.702383845,
+        "stage": "normal:over-tabs.json",
+        "rssBytesSum": 1508081664,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.823929216,
+        "stage": "normal:over-tabs.json",
+        "rssBytesSum": 1504911360,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1044.938932111,
+        "stage": "normal:over-tabs.json",
+        "rssBytesSum": 1500819456,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.054480847,
+        "stage": "normal:over-tabs.json",
+        "rssBytesSum": 1398034432,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.171717708,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1384136704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.287934388,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1432002560,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.402848809,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1432264704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.518163541,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1432551424,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.633495755,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1433796608,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.751936292,
+        "stage": "normal:over-history.json",
+        "rssBytesSum": 1359843328,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.867445279,
+        "stage": "normal:over-input-bytes.json",
+        "rssBytesSum": 1359917056,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1045.986966641,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383317504,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.103169807,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383317504,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.218845361,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383321600,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.334492463,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383321600,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.450159811,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383325696,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.566892737,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383727104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.682256886,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383727104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.797827318,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383727104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1046.913300322,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383727104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.030903986,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383723008,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.14711715,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383723008,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.270398783,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1383723008,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.396726923,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.5125384,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.62946011,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.744892358,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.860612012,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1047.976476816,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.104318455,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.219931564,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.335872546,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.453265089,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317752832,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.572055152,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1317883904,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.688563287,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.804388296,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1048.923270794,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.039687873,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.159186191,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.274712584,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.401294228,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.52388561,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.646729896,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.766403665,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1049.889133974,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.0148938,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.131265175,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.256946083,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.374229351,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.493307501,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1316532224,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.621269132,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313550336,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.736591681,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313189888,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.861374506,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313193984,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1050.989396851,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313214464,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.11361871,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313214464,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.239742589,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313214464,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.3672302,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1313214464,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.494853731,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.610047398,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.737555803,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.866487335,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1051.98980444,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.119119898,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.244501974,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.372367536,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.487931725,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.614696348,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311150080,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.739075545,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311076352,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.866481192,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1311076352,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1052.991791449,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.119893768,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.247710863,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.374222063,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.501709047,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.617814331,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.743574852,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.871535946,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1053.999566009,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.124987241,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.252992928,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.378972086,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.505806176,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.633501744,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.759608768,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.875758219,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310552064,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1054.997153785,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310556160,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.118056709,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310560256,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.245631757,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310560256,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.371904791,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310560256,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.49881715,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310560256,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.616695085,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310560256,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.742495282,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.870006088,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1055.99826669,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.123791042,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.252563835,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.378437883,
+        "stage": "cancel:at-default-counts.json",
+        "rssBytesSum": 1310707712,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.507388183,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1319522304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.634388711,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.757724981,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1056.875968837,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.004401838,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.122699025,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.247472542,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.374733124,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.502334051,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.629357322,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333264384,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.754392338,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1057.882543074,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.00896686,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.137726249,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.265016083,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.391748743,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.519692913,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.647208563,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.774455109,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1058.90193913,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.027534102,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.156190895,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.284259072,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.407704463,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333346304,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.540548869,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333358592,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.668801265,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333358592,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.79330871,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333358592,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1059.91209592,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.028235102,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.14506979,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.26848762,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.39169064,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.516635252,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.644784396,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.768835182,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1060.886827903,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.006295955,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.133948,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.270123864,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.397518834,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.518222983,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333460992,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.645048864,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.772269731,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1061.898338141,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.023169291,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.144264558,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.270676345,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.386621552,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.502076622,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.628234753,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.755460114,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1062.882566,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.008558597,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.136566217,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.26379822,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.381233594,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.508637802,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.636982448,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.76482681,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1063.887548184,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.004104787,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.120540875,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.244771589,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.370739,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.496643112,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.623014723,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332936704,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.749924173,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333071872,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1064.877289148,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333071872,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.004345125,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.127115889,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.254768084,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.385840943,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.512874342,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.639936673,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.768638185,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1065.896237257,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.022797935,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.137818353,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.25284225,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.381243911,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.507763037,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1333067776,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.632318266,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332805632,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.754433381,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332805632,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1066.881272778,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332805632,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.008498373,
+        "stage": "clear:at-default-counts.json",
+        "rssBytesSum": 1332805632,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.124466428,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1365659648,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.23969942,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1428721664,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.355094588,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1429045248,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.471275965,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1429295104,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.585615193,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1429540864,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.701167349,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1469349888,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.816892699,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1497354240,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1067.933662977,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1371684864,
+        "processes": 10
+      },
+      {
+        "atMonotonic": 1068.058076543,
+        "stage": "normal:at-default-counts.json",
+        "rssBytesSum": 1371897856,
+        "processes": 10
+      }
+    ],
+    "maxObservedBytesSum": 1508708352,
+    "boundary": "Linux /proc process-tree RSS sum includes shared pages repeatedly; sampling can miss peaks. No GC or live-object memory claim."
+  }
+}

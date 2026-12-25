@@ -135,6 +135,10 @@ with tempfile.TemporaryDirectory(prefix='group-rescue-journey-') as directory:
             check('backup saved after the loss lists open, saved, deleted and closed-window groups',
                   {'Still open', 'Saved and closed', 'Deleted', 'Window closed'} <= set(names(listed)), listed)
 
+            check('each lost group is listed once', len(names(listed)) == len(set(names(listed))), names(listed))
+            closed = [g for g in listed if '_closedTabs' in g['key'] or g['key'].endswith('::closed-tabs')]
+            check('tabs closed one by one are recovered as a group', [g['tabs'] for g in closed] == [3], closed)
+
             browser.page('''const card=()=>[...document.querySelectorAll('[data-testid=group-card]')].find(c=>c.querySelector('h3').textContent==='Deleted');
               card().querySelector('[data-testid=group-select]').click();await sleep(200);document.querySelector('#restore-button').click();
               await until(()=>{const s=document.querySelector('[data-testid=operation-status]')?.dataset.status;return s&&s!=='running'},'restore');await sleep(500);''')

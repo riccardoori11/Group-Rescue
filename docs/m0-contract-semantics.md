@@ -24,9 +24,9 @@ Default budgets are exported from `src/types/limits.ts`:
 | Expanded/plain JSON bytes | 128 MiB | Check header before allocation; bound every decompressor output write; check plain input too |
 | Groups | 2,000 | Global encountered candidates, before eligibility filtering |
 | Tabs | 20,000 | Global encountered serialized candidates, once each |
-| History entries | 200,000 | Global entries across visited histories |
-| JSON values | 2,000,000 | Every value including root, containers, primitives and unknown fields; pre-object construction |
-| JSON object members | 1,000,000 | Every member globally before storing a decoded key in scanner sets |
+| History entries | 500,000 | Global entries across visited histories |
+| JSON values | 5,000,000 | Every value including root, containers, primitives and unknown fields; pre-object construction |
+| JSON object members | 4,000,000 | Every member globally before storing a decoded key in scanner sets |
 | Windows | 2,000 | All windows/_closedWindows candidates, including malformed values, before JSON.parse |
 | Diagnostics | 10,000 | Global total across result, group and tab diagnostics, checked before accumulation/postMessage |
 | Nesting | 128 | Object/array depth, root 1; enforce before unbounded JSON object construction |

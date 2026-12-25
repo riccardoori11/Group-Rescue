@@ -31,7 +31,7 @@ establish Firefox heap guarantees or compatibility beyond recorded builds.
 | Packaged Firefox module-worker loading/CSP | Passed on Firefox 147.0.4 Linux headless, build 20260213221455 |
 | Actual backup → preview → tab selection → native group | Passed through the shipped package (2026-11-16, `packaged-recovery.json`), including an interference stage that stops and reports |
 | Page-close/reload | Passed 31 bounded lifecycle checks with explicit test-only holds |
-| Maximum-count preview capacity | 16 checks passed on Firefox 147.0.4 Linux headless; synthetic plain JSON at 2,000 groups / 20,000 tabs / 200,000 history entries |
+| Maximum-count preview capacity | 16 checks passed on Firefox 147.0.4 Linux headless; synthetic plain JSON at 2,000 groups / 20,000 tabs / 500,000 history entries |
 | Broader browser/platform and compressed-size capacity | Not established beyond recorded build/workloads |
 | Arbitrary concurrent-user-move isolation | FAILED in recorded controller browser test |
 

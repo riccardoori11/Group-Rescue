@@ -14,6 +14,16 @@ the source manifest moved to `src/manifest.source.json` so the repo root cannot 
 loaded as an add-on without a background page; empty and failed imports explain
 what to do next; stale command notices are dropped when a restore settles.
 
+Parser (`collections/4`, see `src/session/firefox147-serialization.md`): recovers
+tabs closed one by one from a group and groups in `lastSessionState`; identical
+copies of a closed window's group are listed once. Count limits raised to 500,000
+history entries, 5M JSON values and 4M members after measuring synthetic profiles
+(2,000 tabs x 50 entries, 76 MB expanded: about 1 s and 500 MB in Node).
+
+Firefox 147.0.4 headless on this build: journey 12/12, import 21/21, lifecycle
+31/31, capacity 16/16, interference 4 stages x 1 run (three detected; anchor
+navigation still undetected, as documented). Only Linux was tested.
+
 `tests/browser/run-user-journey.py` covers this end to end using Firefox's own
 session saves. `tests/evidence/user-journey-before.json` is commit 7e93a9b.
 

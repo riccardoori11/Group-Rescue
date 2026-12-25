@@ -72,7 +72,7 @@ const snapshot = () => ({
     check(required('#selection-summary').textContent === selected, 'Pagination changed selection');
     const search = required('#group-search');
     const results = [];
-    for (const query of ['Capacity group 1999', '/g1999/t9/h9']) {
+    for (const query of ['Capacity group 1999', '/g1999/t9/h24']) {
       const start = performance.now();
       search.value = query; search.dispatchEvent(new Event('input', { bubbles: true }));
       await sleep(50);

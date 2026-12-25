@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "boundary": "Firefox internals create, lose and activate tabs through the functions the menus call; no OS-level mouse input. Session files are written by Firefox on its own schedule.",
+  "checks": {
+    "toolbar button opens the extension page": {
+      "passed": true,
+      "detail": {
+        "button": true,
+        "page": true
+      }
+    },
+    "backup saved before the loss lists all six groups": {
+      "passed": true,
+      "detail": [
+        {
+          "title": "Still open",
+          "tabs": 3,
+          "key": "windows[0].groups[0]"
+        },
+        {
+          "title": "Saved and closed",
+          "tabs": 3,
+          "key": "windows[0].groups[1]"
+        },
+        {
+          "title": "Deleted",
+          "tabs": 3,
+          "key": "windows[0].groups[2]"
+        },
+        {
+          "title": "Ungrouped",
+          "tabs": 3,
+          "key": "windows[0].groups[3]"
+        },
+        {
+          "title": "Closed one by one",
+          "tabs": 3,
+          "key": "windows[0].groups[4]"
+        },
+        {
+          "title": "Window closed",
+          "tabs": 3,
+          "key": "windows[1].groups[0]"
+        }
+      ]
+    },
+    "backup saved after the loss lists open, saved, deleted and closed-window groups": {
+      "passed": true,
+      "detail": [
+        {
+          "title": "Saved and closed",
+          "tabs": 3,
+          "key": "savedGroups[0]"
+        },
+        {
+          "title": "Window closed",
+          "tabs": 3,
+          "key": "savedGroups[1]"
+        },
+        {
+          "title": "Still open",
+          "tabs": 3,
+          "key": "windows[1].groups[0]"
+        },
+        {
+          "title": "Deleted",
+          "tabs": 3,
+          "key": "windows[1].closedGroups[0]"
+        },
+        {
+          "title": "Recovered group",
+          "tabs": 3,
+          "key": "windows[1]._closedTabs[0]::inferred-group"
+        }
+      ]
+    },
+    "each lost group is listed once": {
+      "passed": true,
+      "detail": [
+        "Deleted",
+        "Recovered group",
+        "Saved and closed",
+        "Still open",
+        "Window closed"
+      ]
+    },
+    "tabs closed one by one are recovered as a group": {
+      "passed": true,
+      "detail": [
+        {
+          "title": "Recovered group",
+          "tabs": 3,
+          "key": "windows[1]._closedTabs[0]::inferred-group"
+        }
+      ]
+    },
+    "restore reports complete": {
+      "passed": true,
+      "detail": {
+        "status": "complete",
+        "heading": "Recovery complete"
+      }
+    },
+    "native group has its color, order and unloaded tabs": {
+      "passed": true,
+      "detail": {
+        "color": "orange",
+        "tabs": [
+          {
+            "label": "Page Deleted-1",
+            "url": "http://127.0.0.1:PORT/Deleted-1",
+            "loaded": false
+          },
+          {
+            "label": "Page Deleted-2",
+            "url": "http://127.0.0.1:PORT/Deleted-2",
+            "loaded": false
+          },
+          {
+            "label": "Page Deleted-3",
+            "url": "http://127.0.0.1:PORT/Deleted-3",
+            "loaded": false
+          }
+        ]
+      }
+    },
+    "unloaded tabs show their saved titles": {
+      "passed": true,
+      "detail": [
+        "Page Deleted-1",
+        "Page Deleted-2",
+        "Page Deleted-3"
+      ]
+    },
+    "still complete after opening a restored tab": {
+      "passed": true,
+      "detail": {
+        "status": "complete",
+        "heading": "Recovery complete"
+      }
+    },
+    "still complete after closing the blank tab": {
+      "passed": true,
+      "detail": {
+        "status": "complete",
+        "heading": "Recovery complete"
+      }
+    },
+    "extension page can add a retried tab to a group in another window": {
+      "passed": true,
+      "detail": {
+        "same": true,
+        "members": 2,
+        "windows": true
+      }
+    },
+    "after quit and restart, previous.jsonlz4 still lists the saved and open groups": {
+      "passed": true,
+      "detail": [
+        {
+          "title": "Saved and closed",
+          "tabs": 3,
+          "key": "savedGroups[0]"
+        },
+        {
+          "title": "Window closed",
+          "tabs": 3,
+          "key": "savedGroups[1]"
+        },
+        {
+          "title": "Still open",
+          "tabs": 3,
+          "key": "windows[0].groups[0]"
+        },
+        {
+          "title": "Deleted",
+          "tabs": 3,
+          "key": "windows[0].closedGroups[0]"
+        },
+        {
+          "title": "Recovered group",
+          "tabs": 3,
+          "key": "windows[0]._closedTabs[0]::inferred-group"
+        },
+        {
+          "title": "Deleted",
+          "tabs": 3,
+          "key": "windows[1].groups[0]"
+        },
+        {
+          "title": "Untitled group",
+          "tabs": 2,
+          "key": "windows[2].groups[0]"
+        }
+      ]
+    }
+  },
+  "browser": {
+    "version": "147.0.4",
+    "buildID": "20260213221455"
+  },
+  "secondsUntilNaturalSave": [
+    1.3,
+    13.9
+  ],
+  "toolbarAction": {
+    "button": true,
+    "page": true
+  },
+  "listedAfterLoss": [
+    {
+      "title": "Saved and closed",
+      "tabs": 3,
+      "key": "savedGroups[0]"
+    },
+    {
+      "title": "Window closed",
+      "tabs": 3,
+      "key": "savedGroups[1]"
+    },
+    {
+      "title": "Still open",
+      "tabs": 3,
+      "key": "windows[1].groups[0]"
+    },
+    {
+      "title": "Deleted",
+      "tabs": 3,
+      "key": "windows[1].closedGroups[0]"
+    },
+    {
+      "title": "Recovered group",
+      "tabs": 3,
+      "key": "windows[1]._closedTabs[0]::inferred-group"
+    }
+  ],
+  "restored": {
+    "color": "orange",
+    "tabs": [
+      {
+        "label": "Page Deleted-1",
+        "url": "http://127.0.0.1:PORT/Deleted-1",
+        "loaded": false
+      },
+      {
+        "label": "Page Deleted-2",
+        "url": "http://127.0.0.1:PORT/Deleted-2",
+        "loaded": false
+      },
+      {
+        "label": "Page Deleted-3",
+        "url": "http://127.0.0.1:PORT/Deleted-3",
+        "loaded": false
+      }
+    ]
+  },
+  "secondsUntilPreviousBackup": 17.0,
+  "listedAfterRestart": [
+    {
+      "title": "Saved and closed",
+      "tabs": 3,
+      "key": "savedGroups[0]"
+    },
+    {
+      "title": "Window closed",
+      "tabs": 3,
+      "key": "savedGroups[1]"
+    },
+    {
+      "title": "Still open",
+      "tabs": 3,
+      "key": "windows[0].groups[0]"
+    },
+    {
+      "title": "Deleted",
+      "tabs": 3,
+      "key": "windows[0].closedGroups[0]"
+    },
+    {
+      "title": "Recovered group",
+      "tabs": 3,
+      "key": "windows[0]._closedTabs[0]::inferred-group"
+    },
+    {
+      "title": "Deleted",
+      "tabs": 3,
+      "key": "windows[1].groups[0]"
+    },
+    {
+      "title": "Untitled group",
+      "tabs": 2,
+      "key": "windows[2].groups[0]"
+    }
+  ],
+  "passed": 12,
+  "failed": 0
+}

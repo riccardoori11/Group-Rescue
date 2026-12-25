@@ -12,6 +12,12 @@ const collectionNames: Readonly<Record<GroupCollection, string>> = {
   'windows.closedGroups': 'Closed groups in window records',
   '_closedWindows.closedGroups': 'Closed groups in closed-window records',
 };
+/** Closed-tab and previous-session sources share a collection but differ by path. */
+function sourceLabel(group: RecoverableGroup): string {
+  const { collection, sourcePath } = group.provenance;
+  const closedTabs = group.key.endsWith('::closed-tabs') || sourcePath.endsWith('._closedTabs');
+  return `${sourcePath.startsWith('lastSessionState.') ? 'Previous session · ' : ''}${closedTabs ? 'Tabs closed from a group' : collectionNames[collection]}`;
+}
 const colors = new Set<GroupColor>(['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange']);
 const titleLimit = 256;
 const urlLimit = 512;
@@ -334,7 +340,7 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
       groupHeader.append(radio, heading);
       const available = group.tabs.filter(eligible).length;
       const windowRecord = group.provenance.windowOrdinal === undefined ? '' : ` · Window record ${group.provenance.windowOrdinal + 1}`;
-      const metadata = make('p', `${collectionNames[group.provenance.collection]}${windowRecord} · ${group.tabs.length} tabs · ${available} available · ${group.tabs.length - available} unavailable`, 'muted compact');
+      const metadata = make('p', `${sourceLabel(group)}${windowRecord} · ${group.tabs.length} tabs · ${available} available · ${group.tabs.length - available} unavailable`, 'muted compact');
       const appearance = make('p', `Color: ${excerpt(group.color ?? group.sourceColor ?? 'unspecified', colorLimit)} · ${group.collapsed === true ? 'Originally collapsed' : group.collapsed === false ? 'Originally expanded' : 'Collapse state unavailable'}`, 'muted compact');
       card.append(groupHeader, metadata, appearance);
       if (group.provenance.inferred) card.append(make('p',

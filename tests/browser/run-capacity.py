@@ -52,14 +52,14 @@ def metrics(value):
 
 
 def generate(output, limits):
-    if (limits['maxGroups'], limits['maxTabs'], limits['maxHistoryEntries']) != (2000, 20000, 200000):
+    if (limits['maxGroups'], limits['maxTabs'], limits['maxHistoryEntries']) != (2000, 20000, 500000):
         raise ValueError('Default count budgets changed; update the explicit scenario expectations')
     groups = []
     for group_index in range(2000):
         tabs = []
         for tab_index in range(10):
-            entries = [{'url': f'{URL}/g{group_index}/t{tab_index}/h{history_index}'} for history_index in range(10)]
-            tabs.append({'state': {'entries': entries, 'index': 10}})
+            entries = [{'url': f'{URL}/g{group_index}/t{tab_index}/h{history_index}'} for history_index in range(25)]
+            tabs.append({'state': {'entries': entries, 'index': 25}})
         groups.append({'id': f'capacity-{group_index}', 'name': f'Capacity group {group_index}',
                        'color': 'blue', 'collapsed': False, 'tabs': tabs})
     session = {'version': ['sessionrestore', 1], 'windows': [], 'savedGroups': groups}

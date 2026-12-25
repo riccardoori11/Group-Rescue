@@ -44,8 +44,8 @@ Marionette protocol; no capture code is executed.
 
 | Input | Expected behavior |
 | --- | --- |
-| `at-default-counts.json` | Exactly 2,000 saved groups, 20,000 tab occurrences and 200,000 history entries; `ok`. Initial DOM has 20 group cards and 200 tab rows. Show more exposes 40 cards without selection changes; searching the last group and last tab URL finds unrendered records; clearing search resets group pagination to 20. |
-| `one-large-group.json` | One group with 20,000 tabs and 200,000 history entries; `ok`. Initial 100 tab rows, then 200 after Show more. |
+| `at-default-counts.json` | Exactly 2,000 saved groups, 20,000 tab occurrences and 500,000 history entries; `ok`. Initial DOM has 20 group cards and 200 tab rows. Show more exposes 40 cards without selection changes; searching the last group and last tab URL finds unrendered records; clearing search resets group pagination to 20. |
+| `one-large-group.json` | One group with 20,000 tabs and 500,000 history entries; `ok`. Initial 100 tab rows, then 200 after Show more. |
 | `over-groups.json` | Same boundary input plus one empty group; explicit `limit-exceeded`, no groups rendered. |
 | `over-tabs.json` | Same boundary input plus one history-empty tab; explicit `limit-exceeded`, no groups rendered. |
 | `over-history.json` | Same boundary input plus one history entry; explicit `limit-exceeded`, no groups rendered. |

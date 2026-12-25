@@ -197,10 +197,11 @@ test('application: restore cancellation signals the attempt while preserving its
   await app.importFile(file('cancel-restore.json'));
   const running = app.restore(selection()); await entered.promise;
   app.cancel(); assert.equal(calls.find(call => call.name === 'restore').options.signal.aborted, true);
-  assert.equal(app.getState().phase, 'restoring');
+  assert.equal(app.getState().phase, 'restoring'); assert.match(app.getState().notice, /Cancellation requested/);
   const retained = snapshot({ status: 'cancelled', cancellation: { requested: true, observedAt: 'creating' } });
   result.resolve(retained); await running;
   assert.deepEqual(app.getState().operation, retained); assert.equal(app.getState().phase, 'preview');
+  assert.equal(app.getState().notice, undefined, 'a settled restore must not keep the stale cancellation notice');
 });
 
 test('application: clear coalesces disposal, blocks commands and drains a fulfilled in-flight action', { timeout: 5_000 }, async () => {

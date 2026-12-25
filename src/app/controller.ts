@@ -57,7 +57,11 @@ export function createRecoveryApplication(options: ApplicationOptions): Recovery
       try {
         if (token !== generation) return;
         const result = await action(abort.signal, snapshot => operation(snapshot, token, attempt));
-        if (token === generation && attempt === runGeneration) publish({ ...state, phase: 'preview', operation: result });
+        if (token === generation && attempt === runGeneration) {
+          // A settled command ends any command-scoped notice (e.g. "Cancellation requested").
+          const { notice: _settled, ...rest } = state;
+          publish({ ...rest, phase: 'preview', operation: result });
+        }
       } catch {
         if (token === generation && attempt === runGeneration) publish({ ...state, phase: 'preview',
           notice: 'Recovery could not continue. Created browser tabs are retained; inspect the reported result before trying again.' });

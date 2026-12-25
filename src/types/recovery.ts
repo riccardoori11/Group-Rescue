@@ -118,6 +118,8 @@ export interface PlannedTab {
   readonly key: string;
   readonly ordinal: number;
   readonly url: string;
+  /** Saved label shown while the restored tab is still unloaded. */
+  readonly title?: string;
   readonly context: 'default' | 'acknowledged-default-fallback';
 }
 

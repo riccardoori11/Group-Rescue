@@ -272,7 +272,8 @@ export class FirefoxGroupRestorer implements GroupRestorer {
       if (reconcileCollapse) op.state.metadata.collapsed = 'pending';
       try {
         const created = await this.api.tabs.create({ windowId: op.state.destination.id,
-          index, url: tab.url, active: false, discarded: true });
+          index, url: tab.url, active: false, discarded: true,
+          ...(tab.title === undefined ? {} : { title: tab.title }) });
         if (validId(created.id) && !before.has(created.id)) {
           row.creation = 'created';
           row.browserTabId = created.id;
@@ -496,6 +497,10 @@ export class FirefoxGroupRestorer implements GroupRestorer {
     };
     const each = (callback: (op: Operation) => boolean): void => {
       for (const op of this.operations.values()) {
+        // Complete and cancelled operations can never be retried, so there is no
+        // authority left to revoke. The user now owns that window: using it must
+        // not rewrite a truthful final result as a conflict.
+        if (op !== this.active && (op.state.status === 'complete' || op.state.status === 'cancelled')) continue;
         if (!callback(op)) continue;
         if (op.state.status !== 'running') this.settle(op);
         this.publish(op);

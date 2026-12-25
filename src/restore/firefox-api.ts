@@ -39,6 +39,8 @@ export interface FirefoxRestoreApi {
     create(properties: {
       windowId: number; index: number; url: string;
       active: false; discarded: true;
+      /** Firefox accepts a title only together with discarded: true. */
+      title?: string;
     }): Promise<FirefoxTab>;
     /** Unfiltered query needs no tabs/host permission for IDs and ownership. */
     query(properties: Record<string, never>): Promise<FirefoxTab[]>;

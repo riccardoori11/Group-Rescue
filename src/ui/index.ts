@@ -464,7 +464,8 @@ export function mountRecoveryUI(root: HTMLElement, app: RecoveryApplication): ()
     summary.setAttribute('aria-live', 'polite');
     resultSection.append(heading, progress, summary);
     if (operation.cancellation.requested) resultSection.append(make('p', 'Cancellation stops further work. Tabs already created are kept. Cancelled operations cannot be retried.', 'muted'));
-    if (operation.status === 'conflicted') resultSection.append(make('p', 'The recovery window or its tabs changed while recovery was running, so it stopped. Check the tab outcomes below and your other windows: a change made during a grouping or styling step may still have taken effect, such as a tab pulled into the recovery window or a moved recovered group receiving tabs, name or color in another window. This page never moves, closes or replaces tabs to undo that.', 'callout'));
+    if (operation.status === 'complete') resultSection.append(make('p', 'Your group is in the new window. Its tabs load when you open them. You can close the blank tab there.'));
+    if (operation.status === 'conflicted') resultSection.append(make('p', 'The recovery window or its tabs changed before recovery was finished, so it cannot continue. Check the tab outcomes below and your other windows: a change made during a grouping or styling step may still have taken effect, such as a tab pulled into the recovery window or a moved recovered group receiving tabs, name or color in another window. This page never moves, closes or replaces tabs to undo that.', 'callout'));
     const details = make('details', undefined, 'outcome-details');
     details.open = outcomesOpen ?? operation.status !== 'running';
     details.addEventListener('toggle', () => { outcomesOpen = details.open; });

@@ -1,6 +1,23 @@
 # Group Rescue — safe-stop handoff
 
-## Current checkpoint — 2026-11-16, restore enabled (detect-stop-report)
+## Current checkpoint — 2026-12-26, false failure after a successful restore
+
+Reproduced in Firefox 147.0.4: a restore finished as `complete`, then opening a
+restored tab, or closing the blank tab, republished it as `conflicted`
+("Recovery stopped after browser changes"). Ownership listeners stay registered
+after settlement to protect Retry, but complete and cancelled operations have no
+retry authority to revoke. `group-restorer.ts` now ignores later events for them;
+running, partial and failed operations are still tracked.
+
+Also changed: unloaded tabs keep their saved title (bounded to 1024 characters);
+the source manifest moved to `src/manifest.source.json` so the repo root cannot be
+loaded as an add-on without a background page; empty and failed imports explain
+what to do next; stale command notices are dropped when a restore settles.
+
+`tests/browser/run-user-journey.py` covers this end to end using Firefox's own
+session saves. `tests/evidence/user-journey-before.json` is commit 7e93a9b.
+
+## Earlier checkpoint — 2026-11-16, restore enabled (detect-stop-report)
 
 Work moved from Codex to Claude Code. Specialist definitions were ported from
 `codex/agents/*.toml` to `.claude/agents/*.md` (instructions verbatim;

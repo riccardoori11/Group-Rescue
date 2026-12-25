@@ -31,6 +31,40 @@ test('M1 restore: subset, duplicates, source order, metadata and sentinel isolat
   await rejected(() => restorer.restore(plan.planId));
 });
 
+for (const [action, use] of Object.entries({
+  'opens a restored tab': (fake, result) => fake.api.tabs.onActivated.emit({ tabId: result.outcomes[0].browserTabId,
+    windowId: result.destination.id, previousTabId: result.anchor.id }),
+  'closes the blank tab': (fake, result) => fake.removeTab(result.anchor.id),
+  'closes a restored tab': (fake, result) => fake.removeTab(result.outcomes[0].browserTabId),
+  'closes the window': (fake, result) => fake.removeWindow(result.destination.id),
+})) {
+  test(`M1 restore: a complete result stays complete when the user ${action}`, { skip, timeout: 5_000 }, async () => {
+    const { browser, restorer, plan } = setup();
+    const published = [];
+    const result = await restorer.restore(plan.planId, { onProgress: snapshot => published.push(snapshot.status) });
+    assert.equal(result.status, 'complete');
+    const count = published.length, mutations = browser.mutations().length;
+    use(browser, result);
+    assert.equal(restorer.getSnapshot(result.operationId).status, 'complete');
+    assert.equal(published.length, count, 'using the restored window must not republish a finished result');
+    assert.equal(browser.mutations().length, mutations);
+  });
+}
+
+test('M1 restore: unloaded tabs keep their bounded saved title and omit an absent one', { skip, timeout: 5_000 }, async () => {
+  const request = selectedRequest();
+  const [first, second] = request.group.tabs.filter(tab => request.selectedTabKeys.includes(tab.key));
+  const tabs = request.group.tabs.map(tab => {
+    const { title: _title, ...rest } = tab;
+    return tab === first ? { ...rest, title: 'Saved label' } : tab === second ? { ...rest, title: 'x'.repeat(5_000) } : rest;
+  });
+  const { browser, restorer, plan } = setup({ ...request, group: { ...request.group, tabs } });
+  assert.equal((await restorer.restore(plan.planId)).status, 'complete');
+  const creates = browser.calls.filter(call => call.name === 'tabs.create').map(call => call.args);
+  assert.equal(creates[0].title, 'Saved label'); assert.equal(creates[1].title.length, 1024);
+  assert.equal('title' in creates[2], false);
+});
+
 test('M1 restore: preflight rejects invalid selections and independently rejects unsafe URLs', { skip, timeout: 5_000 }, () => {
   const browser = new FirefoxFake(), restorer = restorerModule.createGroupRestorer(browser.api);
   const request = selectedRequest();

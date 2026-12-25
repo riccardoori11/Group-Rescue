@@ -11,8 +11,9 @@ In Firefox:
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Choose **Load Temporary Add-on** and select
-   `/home/riccardo/project/dist/manifest.json`.
-3. Open **Group Rescue Preview** from the extensions menu/toolbar. Its action
+   `/home/riccardo/project/dist/manifest.json`. Only the `dist/` directory is
+   loadable; the source manifest is deliberately named `src/manifest.source.json`.
+3. Open **Group Rescue** from the extensions menu/toolbar. Its action
    opens a full extension tab so closing an action popup cannot interrupt import.
 4. Choose a local backup copy. To start with synthetic data, select
    `/home/riccardo/project/fixtures/m1/saved-group.jsonlz4`.

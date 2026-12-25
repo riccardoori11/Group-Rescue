@@ -92,6 +92,8 @@ export function validatePlan(request: RestoreRequest, planId: string): PlanValid
       return invalid('container-consent-required', 'A selected container tab requires default-context acknowledgement.');
     }
     tabs.push({ key: tab.key, ordinal: tab.ordinal, url: url.href,
+      // Bounded: this untrusted text is handed to the browser's tab strip.
+      ...(typeof tab.title === 'string' && tab.title ? { title: tab.title.slice(0, 1024) } : {}),
       context: fallback ? 'acknowledged-default-fallback' : 'default' });
   }
   tabs.sort((a, b) => a.ordinal - b.ordinal);

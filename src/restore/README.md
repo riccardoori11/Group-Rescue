@@ -34,6 +34,10 @@ listeners after draining any in-flight call. Clear never closes browser objects.
 It does not erase references retained by callers or promise secure memory erasure.
 Closing/reloading the page destroys retry authority; no crash-resume is provided.
 
+Complete and cancelled operations are final. They cannot be retried, so later
+events in their window (opening a restored tab, closing the blank anchor, closing
+the window) neither change the result nor publish a new snapshot.
+
 ## Selection, creation and ownership
 
 Validation rejects empty/unknown/repeated selections, invalid occurrence keys or

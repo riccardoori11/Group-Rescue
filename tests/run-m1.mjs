@@ -53,7 +53,7 @@ const report = { schemaVersion: 1, recordedAt: new Date().toISOString(), node: p
   results: [],
 };
 let failed = false;
-for (const name of ['m1-fixtures.test.mjs', 'm1-parser.test.mjs', 'm1-worker.test.mjs', 'm1-restore.test.mjs', 'm1-security.test.mjs', 'collections.test.mjs']) {
+for (const name of ['m1-fixtures.test.mjs', 'm1-parser.test.mjs', 'm1-worker.test.mjs', 'm1-restore.test.mjs', 'm1-security.test.mjs', 'collections.test.mjs', 'firefox147.test.mjs']) {
   const result = spawnSync(process.execPath, [resolve(root, 'tests', name)], { encoding: 'utf8', cwd: root, timeout: 30_000 });
   process.stdout.write(result.stdout ?? ''); process.stderr.write(result.stderr ?? '');
   const counts = {};

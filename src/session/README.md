@@ -83,7 +83,10 @@ provenance are insufficient.
   `invalid`, never default. Invalid-context tabs have `invalid-context` eligibility
   even if their current URL is HTTP(S); independently recoverable URL/title are
   retained. Malformed IDs are not coerced or repaired by generic consent.
-- Only an absent history index selects the final entry. Explicit zero, null,
+- An absent history index, or the `null` that Firefox's final shutdown write
+  produces from an absent index (warning `null-history-index`), selects the final
+  entry. `entries: []` without an index is a Firefox blank tab: a visible
+  `missing-url` tab with the non-damaging warning `empty-history`. Explicit zero,
   fractions, negatives, strings and out-of-range indexes produce visible
   `invalid-history` tabs when context is valid. Unsupported/invalid current URLs
   stay visible; no earlier history URL is substituted. Runtime URL parsing with exact http:/https:
@@ -101,6 +104,17 @@ provenance are insufficient.
 | _closedWindows[w].groups[g] | Exact same-window groupId association against _closedWindows[w].tabs[t]; own wrapped tabs when present |
 | windows[w].closedGroups[g] | windows[w].closedGroups[g].tabs[t].state |
 | _closedWindows[w].closedGroups[g] | _closedWindows[w].closedGroups[g].tabs[t].state |
+| (same-window definition, or inferred) | windows[w]/_closedWindows[w]._closedTabs[i].state, by exact state.groupId |
+| lastSessionState.* | All of the above under the deferred previous session, path-prefixed |
+
+Firefox 147 evidence, the closed-tab and lastSessionState adapters, and the
+collapsing of the shared closed-window/savedGroups record are described in
+`firefox147-serialization.md` (adapter `collections/4`). Closed-tab candidates
+borrow metadata only from exactly one same-window `groups`/`closedGroups`
+definition (key `${definitionPath}::closed-tabs`). Otherwise they are inferred
+(key `${firstClosedTabPath}::inferred-group`, sourcePath `…_closedTabs`). Their
+collection value is the window association collection, because contract v3 has
+no closed-tab collection.
 
 Saved/wrapped groups keep their actual metadata path as group key and provenance
 sourcePath; wrapped tab keys/sourcePaths remain the real wrapper paths. A direct
@@ -136,7 +150,10 @@ always make status partial, even when every current URL is eligible.
 
 Traversal order is savedGroups, then each windows record's serialized groups
 (wrapped alternatives adjacent), inferred groups in first-tab order, closedGroups,
-and then _closedWindows in the same order. In-group tab order always follows its
+closed-tab candidates, and then _closedWindows in the same order, then
+lastSessionState. After traversal, identical copies of the shared Firefox record
+(same ID, metadata and ordered tabs) are collapsed as documented in
+firefox147-serialization.md; differing copies always remain separate. In-group tab order always follows its
 original source array, independently of metadata definition or checkbox order.
 
 The iterative JSON preflight checks grammar, object/array depth (root 1), and

@@ -1,7 +1,7 @@
 import type { ParseLimits } from '../types/recovery.js';
 import { ParseFailure, limit } from './failure.js';
 
-type Role = 'root' | 'windows' | 'window' | 'groups' | 'group' | 'tabs' |
+type Role = 'root' | 'session' | 'windows' | 'window' | 'groups' | 'group' | 'tabs' |
   'wrapped-tabs' | 'wrapped-tab' | 'tab' | 'history' | 'other';
 type Frame = { kind: 'object' | 'array'; role: Role; state: 'first' | 'key' | 'value' | 'comma'; key: string; keys: Set<string> };
 
@@ -54,13 +54,17 @@ export function scanJson(text: string, limits: ParseLimits, checkpoint: () => vo
         default: return 'other';
       }
     }
-    if (parent.role === 'root') {
+    if (parent.role === 'root' || parent.role === 'session') {
       if (parent.key === 'savedGroups') return 'groups';
       if (parent.key === 'windows' || parent.key === '_closedWindows') return 'windows';
+      // The deferred previous session has the same collections; only one level.
+      if (parent.role === 'root' && parent.key === 'lastSessionState') return 'session';
     }
     if (parent.role === 'window') {
       if (parent.key === 'groups' || parent.key === 'closedGroups') return 'groups';
       if (parent.key === 'tabs') return 'tabs';
+      // Closed-tab wrappers ({state, ...}) are read for group references.
+      if (parent.key === '_closedTabs') return 'wrapped-tabs';
     }
     if (parent.role === 'group' && parent.key === 'tabs') return 'wrapped-tabs';
     if (parent.role === 'wrapped-tab' && parent.key === 'state') return 'tab';

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "origin": "source-derived synthetic fixture",
+  "browserCapture": false,
+  "contractVersion": 3,
+  "firefoxSource": {
+    "version": "147.0.4",
+    "archive": "/usr/lib64/firefox/browser/omni.ja",
+    "archiveSha256": "8329605ea2ce6296491d322f1b44ac58ca66ba2fa18bfde7424a1b5f227c6ba8",
+    "files": [
+      "modules/sessionstore/SessionStore.sys.mjs",
+      "modules/sessionstore/TabGroupState.sys.mjs",
+      "modules/sessionstore/TabState.sys.mjs",
+      "modules/sessionstore/SessionWriter.sys.mjs",
+      "chrome/browser/content/browser/tabbrowser/tabbrowser.js"
+    ]
+  },
+  "scenario": "user-shape.json: the user-reported Firefox 147 layout (empty savedGroups/groups/closedGroups, no window tab groupId, _closedTabs closedInTabGroupId null) where groups survive only as _closedTabs[].state.groupId. deferred-session.json: open group with a closed tab and a final-write blank tab (entries [], index null), deleted group in closedGroups, closed window converted by _saveOpenTabGroupsOnClose (shared savedGroups record), and lastSessionState with a closed window's deleted group.",
+  "privateData": "None. Reserved example.invalid URLs, invented titles, IDs and timestamps; the triggering principal is Firefox's public serialized system principal constant.",
+  "expectedResults": "Asserted in tests/firefox147.test.mjs from the Firefox source rules in src/session/firefox147-serialization.md.",
+  "files": {
+    "user-shape.json": {
+      "sha256": "4594a72bb0f0857f20d95bb558125064ee3f076778ce0fc5a15c0b38d099bfde",
+      "bytes": 10608
+    },
+    "deferred-session.json": {
+      "sha256": "1dd1c9584c7e4624d95f636bad5f7217bf17d1bfa58557d377f0ac3b97e1dc41",
+      "bytes": 17229
+    }
+  },
+  "evidenceBoundary": "Field names and nesting follow the cited Firefox 147 source; no Firefox process was run (resource limit), so this is not a native capture."
+}

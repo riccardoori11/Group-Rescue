@@ -4,7 +4,7 @@ import { failureResult, limit, ParseFailure, validateLimits } from './failure.js
 import { extractSession } from './extract.js';
 import { scanJson } from './scan.js';
 
-export const ADAPTER_VERSION = 'firefox-sessionrestore-v1-collections/3';
+export const ADAPTER_VERSION = 'firefox-sessionrestore-v1-collections/4';
 
 /** Test/worker core. Production callers must use WorkerRecoveryParser: this
  * synchronous function cannot interrupt JSON.parse or a stalled event loop.

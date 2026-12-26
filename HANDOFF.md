@@ -1,6 +1,15 @@
 # Group Rescue — safe-stop handoff
 
-## Current checkpoint — 2026-12-26, false failure after a successful restore
+## Current checkpoint — 2026-12-27, release preparation
+
+The user approved the permanent ID `group-rescue@riccardoori11`, the MIT license and
+release preparation. Added: icon, minimum Firefox 140 (first desktop version with
+built-in data consent), "no data collected" declaration, `npm run package`, store
+text and screenshots (`docs/release.md`). `run-user-journey.py` passes 13/13 on the
+upload zip in Firefox 147.0.4. Not done: submission (the user does it), Mozilla's
+validator, and tests on Firefox 140, current release, Windows or macOS.
+
+## Earlier checkpoint — 2026-12-26, false failure after a successful restore
 
 Reproduced in Firefox 147.0.4: a restore finished as `complete`, then opening a
 restored tab, or closing the blank tab, republished it as `conflicted`

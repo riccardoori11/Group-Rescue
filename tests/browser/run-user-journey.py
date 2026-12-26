@@ -66,10 +66,12 @@ class Browser:
         base = self.chrome('''const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs');
           const {ExtensionParent}=ChromeUtils.importESModule('resource://gre/modules/ExtensionParent.sys.mjs');
           const f=Cc['@mozilla.org/file/local;1'].createInstance(Ci.nsIFile);f.initWithPath(arguments[0]);
-          const a=await AddonManager.installTemporaryAddon(f);return ExtensionParent.GlobalManager.getExtension(a.id).baseURI.spec;''', str(args.dist.resolve()))
+          const a=await AddonManager.installTemporaryAddon(f);const e=ExtensionParent.GlobalManager.getExtension(a.id);
+          return {base:e.baseURI.spec,id:a.id,warnings:[...(e.warnings??[]),...(e.errors??[])].map(String)};''', str(args.dist.resolve()))
+        report['package'] = {'id': base['id'], 'warnings': base['warnings']}; base = base['base']
         # Click the real toolbar action; it must open the extension's own page.
         opened = self.chrome('''const w=Services.wm.getMostRecentWindow('navigator:browser');const {CustomizableUI}=w;
-          const id='group-rescue-preview_example_invalid-browser-action';
+          const id='group-rescue_riccardoori11-browser-action';
           CustomizableUI.addWidgetToArea(id,CustomizableUI.AREA_NAVBAR);
           const node=await until(()=>CustomizableUI.getWidget(id)?.forWindow(w)?.node,'toolbar action').catch(()=>null);
           if(!node)return {button:false};
@@ -127,6 +129,7 @@ with tempfile.TemporaryDirectory(prefix='group-rescue-journey-') as directory:
 
             report['toolbarAction'] = browser.open_extension()
             check('toolbar button opens the extension page', report['toolbarAction'] == {'button': True, 'page': True}, report['toolbarAction'])
+            check('package has its permanent ID and loads without manifest warnings', report['package'] == {'id': 'group-rescue@riccardoori11', 'warnings': []}, report['package'])
             names = lambda groups: sorted(g['title'] for g in groups)
             listed = browser.load(before)
             check('backup saved before the loss lists all six groups', names(listed) == sorted(['Still open', 'Saved and closed', 'Deleted', 'Ungrouped', 'Closed one by one', 'Window closed']), listed)

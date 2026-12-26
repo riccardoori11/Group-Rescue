@@ -1,13 +1,15 @@
 {
   "name": "group-rescue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/package-extension.mjs",
+    "package": "npm run check && node scripts/create-release.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "npm run test:probe && npm run test:m1 && npm run test:app",
     "test:probe": "node tests/restore-probe.test.mjs && node tests/restore-probe-known-defects.test.mjs",

@@ -2,5 +2,6 @@
 .claude/worktrees/
 node_modules/
 dist/
+release/
 __pycache__/
 *.py[cod]
